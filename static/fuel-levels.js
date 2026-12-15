@@ -20,21 +20,20 @@
             else if(/^(?:0(?:\.\d+)?|1(?:\.0+)?)$/.test(normalized))percent=+normalized*100;
         }
         if(percent===null)return{percent:null,label:'Sin dato',tone:'unknown'};
-        return {percent:Math.round(percent*10)/10,label,tone:percent<=25?'low':percent<=50?'medium':'good'};
+        return {percent:Math.round(percent*10)/10,label,tone:percent<15?'critical':percent<30?'warning':percent<75?'medium':'good'};
     }
-    function slot(value,mode='gauge') {
-        return `<div class="hp-fuel-slot" data-fuel-unit="${escape(unit(value))}" data-fuel-mode="${mode==='bar'?'bar':'gauge'}"></div>`;
+    function slot(value) {
+        return `<div class="hp-fuel-slot" data-fuel-unit="${escape(unit(value))}"></div>`;
     }
-    function markup(value,mode) {
+    function markup(value) {
         const id=unit(value), data=parse(levels.get(id));
         const percent=data.percent, available=percent!==null;
         const label=available ? `${data.label} · ${percent}%` : ready?'Sin dato':'Consultando…';
         const note=stale?'Registro sin actualizar':'Último tanque registrado';
-        if(mode==='bar')return `<div class="hp-fuel-bar hp-fuel-${data.tone}" title="${note}"><div class="hp-fuel-bar-label"><span>Combustible</span><b>${escape(label)}</b></div><div class="hp-fuel-track" role="${available?'meter':'img'}" aria-label="Combustible registrado ${escape(id)}: ${escape(label)}" ${available?`aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"`:''}><span style="width:${percent ?? 0}%"></span></div><small>${note}</small></div>`;
-        return `<div class="hp-fuel-gauge hp-fuel-${data.tone}" role="img" aria-label="Combustible registrado ${escape(id)}: ${escape(label)}" title="${note}"><svg viewBox="0 0 120 100" aria-hidden="true"><path class="hp-fuel-arc" d="M12 64 A48 48 0 0 1 108 64" pathLength="100"/>${available?`<path class="hp-fuel-fill" d="M12 64 A48 48 0 0 1 108 64" pathLength="100" stroke-dasharray="${percent} 100"/><path class="hp-fuel-needle" d="M60 64 L22 64" transform="rotate(${percent*1.8} 60 64)"/><circle class="hp-fuel-pivot" cx="60" cy="64" r="4"/>`:''}<text x="11" y="80">E</text><text x="105" y="80">F</text><text class="hp-fuel-number" x="60" y="88">${available?percent+'%':'—'}</text></svg><strong>${escape(available?data.label:ready?'Sin dato':'Consultando…')}</strong><small>${stale?'Sin actualizar':'Tanque registrado'}</small></div>`;
+        return `<div class="hp-fuel-gauge hp-fuel-${data.tone}" role="img" aria-label="Combustible ${escape(id)}: ${escape(label)}" title="${note}"><svg viewBox="0 0 144 112" aria-hidden="true"><rect class="hp-fuel-face" width="144" height="112" rx="12"/><path class="hp-fuel-arc" d="M20 72 A52 52 0 0 1 124 72" pathLength="100"/>${available?`<path class="hp-fuel-fill" d="M20 72 A52 52 0 0 1 124 72" pathLength="100" stroke-dasharray="${percent} 100"/>`:''}<path class="hp-fuel-divisions" d="M30 30 L40 40 M72 13 L72 27 M104 40 L114 30"/><text x="23" y="23">1/4</text><text x="72" y="10">1/2</text><text x="121" y="23">3/4</text><text x="19" y="88">E</text><text x="123" y="88">Lleno</text>${available?`<path class="hp-fuel-needle" d="M72 72 L32 72" transform="rotate(${percent*1.8} 72 72)"/><circle class="hp-fuel-pivot" cx="72" cy="72" r="4"/>`:''}<text class="hp-fuel-number" x="72" y="102">${available?percent+'%':'—'}</text></svg><strong>${escape(available?data.label:ready?'Sin dato':'Consultando…')}</strong><small>Combustible</small>${stale?'<small class="hp-fuel-stale">Sin actualizar</small>':''}</div>`;
     }
     function render(container=document) {
-        container.querySelectorAll('[data-fuel-unit]').forEach(element=>{element.innerHTML=markup(element.dataset.fuelUnit,element.dataset.fuelMode);});
+        container.querySelectorAll('[data-fuel-unit]').forEach(element=>{element.innerHTML=markup(element.dataset.fuelUnit);});
     }
     async function load(mode='auto') {
         if(busy)return;
