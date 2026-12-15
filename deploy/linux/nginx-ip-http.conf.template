@@ -1,0 +1,16 @@
+# Configuración inicial para validar el certificado sin interrumpir otros sitios.
+server {
+    listen 80;
+    server_name 85.31.233.62;
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/hp-logistica-acme;
+        default_type text/plain;
+    }
+
+    # No se sirven formularios de acceso sin HTTPS.
+    location / {
+        return 503 "Configurando HTTPS para Logistica HP.\n";
+        add_header Content-Type text/plain;
+    }
+}

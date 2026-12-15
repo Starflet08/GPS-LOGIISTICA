@@ -28,6 +28,7 @@ app = Flask(__name__)
 app.secret_key = os.getenv("HP_SESSION_SECRET") or secrets.token_hex(32)
 app.extensions["hp_users_source"] = SheetsUsers()
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_SECURE=os.getenv("HP_COOKIE_SECURE", "0") == "1")
+app.config["SESSION_COOKIE_NAME"] = os.getenv("HP_SESSION_COOKIE_NAME", "session")
 
 @app.before_request
 def hp_require_login():

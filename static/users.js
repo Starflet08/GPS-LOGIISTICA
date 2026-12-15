@@ -13,9 +13,6 @@
     };
     const match = () => confirm.setCustomValidity(confirm.value && confirm.value !== password.value ? 'Las contraseñas no coinciden.' : '');
     password.addEventListener('input', match); confirm.addEventListener('input', match);
-    document.getElementById('userShowPassword').addEventListener('change', event => {
-        password.type = confirm.type = event.target.checked ? 'text' : 'password';
-    });
     form.addEventListener('submit', async event => {
         event.preventDefault(); match();
         if (busy || !form.reportValidity()) return;
@@ -131,9 +128,6 @@
     document.getElementById('passwordUserCancel').addEventListener('click',closePassword);
     passwordDialog.addEventListener('close',clearPassword);
     passwordDialog.addEventListener('cancel',event=>{if(passwordBusy)event.preventDefault();});
-    document.getElementById('passwordUserShow').addEventListener('change',event=>{
-        passwordForm.elements.password.type=passwordForm.elements.confirmPassword.type=event.target.checked?'text':'password';
-    });
     const matchPassword=()=>passwordForm.elements.confirmPassword.setCustomValidity(passwordForm.elements.confirmPassword.value && passwordForm.elements.password.value!==passwordForm.elements.confirmPassword.value?'Las contraseñas no coinciden.':'');
     passwordForm.addEventListener('input',matchPassword);
     passwordForm.addEventListener('submit',async event=>{

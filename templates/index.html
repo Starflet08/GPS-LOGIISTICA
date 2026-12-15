@@ -980,7 +980,7 @@ else {
 // ======================================================
 
 function estiloMarcadorUnidad(gps) {
-    const catalogo = {}; // Personaliza aquí los estilos si los necesitas.
+    const catalogo = {}; // Personaliza los estilos con tu configuración privada.
     if (catalogo[String(gps.imei)]) return catalogo[String(gps.imei)];
     const registered = dispositivos.find(item => String(item.imei) === String(gps.imei)) || {};
     const name = String(gps.deviceName || registered.deviceName || "").toUpperCase();

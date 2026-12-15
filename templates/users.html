@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/static/hp-shell.css"><link rel="stylesheet" href="/static/hp-navigation.css?v=responsive-google-20261214">
   <link rel="stylesheet" href="/static/pwa-design.css"><link rel="stylesheet" href="/static/brand-identity.css?v=logo-20261214">
   <link rel="stylesheet" href="/static/settings-menu.css?v=users-20261214"><link rel="stylesheet" href="/static/users.css?v=users-20261214">
+  <link rel="stylesheet" href="/static/password-visibility.css?v=eyes-20261215">
 </head>
 <body class="hp-app hp-users">
   {% include 'hp_nav.html' %}
@@ -27,11 +28,10 @@
         <div class="users-fields">
           <label>Nombre completo<input name="nombre" id="userName" autocomplete="off" maxlength="100" required placeholder="Nombre del usuario"></label>
           <label>Correo electrónico<input name="correo" id="userEmail" type="email" autocomplete="off" maxlength="254" required placeholder="nombre@empresa.com"></label>
-          <label>Contraseña<input name="password" id="userPassword" type="password" autocomplete="new-password" minlength="8" maxlength="1024" required aria-describedby="userPasswordHelp"><small id="userPasswordHelp">Al menos 8 caracteres. Se guarda de forma protegida.</small></label>
-          <label>Confirmar contraseña<input name="confirmPassword" id="userPasswordConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="1024" required></label>
+          <label>Contraseña<input name="password" id="userPassword" type="password" data-password-label="contraseña de nuevo usuario" autocomplete="new-password" minlength="8" maxlength="1024" required aria-describedby="userPasswordHelp"><small id="userPasswordHelp">Al menos 8 caracteres. Se guarda de forma protegida.</small></label>
+          <label>Confirmar contraseña<input name="confirmPassword" id="userPasswordConfirm" type="password" data-password-label="confirmación de contraseña" autocomplete="new-password" minlength="8" maxlength="1024" required></label>
           <label>Rol<select name="rol" id="userRole" required><option value="empleado">Empleado</option><option value="logistica">Logística</option><option value="direccion">Dirección</option><option value="administrador">Administrador</option></select></label>
         </div>
-        <label class="users-show-password"><input type="checkbox" id="userShowPassword"> Mostrar contraseñas</label>
         <p id="userCreateStatus" class="users-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
         <div class="users-form-actions"><a href="/">Cancelar</a><button id="userCreateSubmit" type="submit">Crear usuario</button></div>
       </form>
@@ -56,14 +56,14 @@
       <p id="passwordUserIdentity"></p>
       <p>Al guardar se cerrarán sus sesiones anteriores. Si cambias tu propia contraseña, tendrás que iniciar sesión nuevamente.</p>
       <div class="users-fields">
-        <label>Nueva contraseña<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="1024" required aria-describedby="passwordUserHelp"></label>
-        <label>Confirmar nueva contraseña<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="1024" required></label>
+        <label>Nueva contraseña<input name="password" id="newUserPassword" type="password" data-password-label="nueva contraseña" autocomplete="new-password" minlength="8" maxlength="1024" required aria-describedby="passwordUserHelp"></label>
+        <label>Confirmar nueva contraseña<input name="confirmPassword" id="newUserPasswordConfirm" type="password" data-password-label="confirmación de nueva contraseña" autocomplete="new-password" minlength="8" maxlength="1024" required></label>
       </div>
       <small id="passwordUserHelp">Al menos 8 caracteres. Se guarda de forma protegida.</small>
-      <label class="users-show-password"><input type="checkbox" id="passwordUserShow"> Mostrar contraseñas</label>
       <p id="passwordUserStatus" role="status" aria-live="polite" hidden></p>
       <div class="users-form-actions"><button type="button" id="passwordUserCancel" class="users-secondary">Cancelar</button><button type="submit" id="passwordUserSave">Guardar contraseña</button></div>
     </form>
   </dialog>
-  <script src="/static/users.js?v=users-password-20261214"></script><script src="/static/hp-shell.js"></script>
+  <script src="/static/password-visibility.js?v=eyes-20261215"></script>
+  <script src="/static/users.js?v=eyes-20261215"></script><script src="/static/hp-shell.js"></script>
 </body></html>
