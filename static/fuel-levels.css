@@ -6,14 +6,14 @@
 .hp-fuel-unknown { --fuel-color:#64748B; }
 .hp-fuel-gauge { display:flex; flex-direction:column; align-items:center; color:var(--hp-text,#27313a); line-height:1.2; text-align:center; }
 .hp-fuel-gauge svg { width:100%; max-width:112px; height:auto; overflow:visible; }
-.hp-fuel-face { fill:#0B0F17; }
+.hp-fuel-face { fill:none; }
 .hp-fuel-arc,.hp-fuel-fill { fill:none; stroke-width:10; stroke-linecap:round; }
 .hp-fuel-arc { stroke:#1E293B; }
 .hp-fuel-fill { stroke:var(--fuel-color); }
-.hp-fuel-divisions { stroke:#0B0F17; stroke-width:3; }
-.hp-fuel-needle { stroke:#E2E8F0; stroke-width:3; stroke-linecap:round; }
-.hp-fuel-pivot { fill:#E2E8F0; }
-.hp-fuel-gauge text { fill:#E2E8F0; font:10px system-ui; text-anchor:middle; }
+.hp-fuel-divisions { stroke:var(--hp-muted,#75818b); stroke-width:2; }
+.hp-fuel-needle { stroke:var(--hp-text,#27313a); stroke-width:3; stroke-linecap:round; }
+.hp-fuel-pivot { fill:var(--hp-text,#27313a); }
+.hp-fuel-gauge text { fill:var(--hp-text,#27313a); font:10px system-ui; text-anchor:middle; }
 .hp-fuel-gauge .hp-fuel-number { fill:var(--fuel-color); font-weight:700; font-size:18px; }
 .hp-fuel-gauge strong { font-size:11px; margin-top:3px; overflow-wrap:anywhere; }
 .hp-fuel-gauge small { color:var(--hp-muted,#75818b); font-size:9px; margin-top:3px; }

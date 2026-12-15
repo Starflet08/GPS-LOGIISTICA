@@ -64,4 +64,4 @@ y también con Actualizar en Control. Un cero indica vacío; los valores
 ausentes o desconocidos se muestran como Sin dato. Solo se muestran medidores,
 con divisiones en 1/4, 1/2, 3/4 y lleno. Los niveles usan esmeralda desde 75%,
 azul desde 30%, ámbar desde 15%, rojo en reserva y gris sin lectura. El dial
-tiene fondo carbón y el texto Combustible; se conserva la barra de servicio.
+tiene fondo transparente y el texto Combustible; se conserva la barra de servicio.
