@@ -150,7 +150,8 @@ body.hp-control { height:auto; min-height:100dvh; display:block; overflow:auto; 
 .control-page .activity-content { background:none; }
 .control-page .activity-card { background:var(--hp-surface); border:1px solid var(--hp-line); color:var(--hp-text); border-radius:12px; box-shadow:none; }
 .control-page .activity-card :is(p,small,dt) { color:var(--hp-muted); }
-.control-page .activity-card :is(h3,dd) { color:var(--hp-text); }
+.control-page .activity-card :is(h3,dd,b,strong) { color:var(--hp-text); }
+.control-page .activity-fields,.control-page .activity-field { border-color:var(--hp-line); }
 .control-page .bottom { gap:20px; margin-top:30px; grid-template-columns:1.25fr 1fr 1fr; }
 .control-page .bottom>div { gap:20px; }
 .control-page .panel { background:var(--hp-surface); border:1px solid var(--hp-line); border-radius:13px; box-shadow:none; }

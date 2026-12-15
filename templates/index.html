@@ -477,6 +477,7 @@
 <link rel="stylesheet" href="/static/hp-shell.css"><link rel="stylesheet" href="/static/hp-navigation.css?v=tablet-landscape-20261215">
 <link rel="stylesheet" href="/static/pwa-design.css"><link rel="stylesheet" href="/static/settings-menu.css?v=users-20261214"><link rel="stylesheet" href="/static/brand-identity.css?v=logo-20261214"><link rel="stylesheet" href="/static/vehicle-cutouts.css?v=transparent-20261214"><link rel="stylesheet" href="/static/gps-view.css?v=tablet-landscape-20261215"><link rel="stylesheet" href="/static/map-layers.css?v=tablet-landscape-20261215"><script src="/static/map-layers-ui.js?v=responsive-google-20261214"></script>
 <link rel="stylesheet" href="/static/fuel-levels.css?v=fuel-ce-20261215"><script src="/static/fuel-levels.js?v=fuel-ce-20261215"></script>
+<link rel="stylesheet" href="/static/vehicle-documents.css"><script src="/static/vehicle-documents.js"></script>
 </head>
 
 <body class="hp-app hp-monitor">
@@ -720,7 +721,7 @@
                 </div>
 
 
-                <section id="unitInformation" class="unit-information" aria-live="polite"><h3>Información del vehículo</h3><div id="unitDetails"></div></section>
+                <section id="unitInformation" class="unit-information" aria-live="polite"><h3>Información del vehículo</h3><div id="unitDetails"></div><div id="unitDocuments"></div></section>
             </div></article></div>
 
             <p class="map-caption">Activa o desactiva Windy y elige su capa meteorológica. Opacidad fija al 85%. Las camionetas permanecen por encima. Esc para salir de pantalla completa.</p></div>
@@ -1976,6 +1977,8 @@ async function seleccionarGPS(
     document.getElementById("unitMapCard").hidden = false;
     document.getElementById("unitCardPhoto").innerHTML = fotoUnidad(gps) + window.HPFuel.slot(estiloMarcadorUnidad(gps).unit);
     window.HPFuel.render(document.getElementById("unitCardPhoto"));
+    document.getElementById("unitDocuments").innerHTML = window.HPDocuments.slot(estiloMarcadorUnidad(gps).unit);
+    window.HPDocuments.render(document.getElementById("unitDocuments"));
     document.getElementById("unitDetails").textContent = "Consultando información del vehículo…";
     document.getElementById("cards").replaceChildren();
     for (const id of ["resumenEstado", "ultimoGps", "gpsAnterior", "intervaloGps", "retrasoGps"]) document.getElementById(id).textContent = "No disponible";

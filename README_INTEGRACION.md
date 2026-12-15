@@ -65,3 +65,11 @@ ausentes o desconocidos se muestran como Sin dato. Solo se muestran medidores,
 con divisiones en 1/4, 1/2, 3/4 y lleno. Los niveles usan esmeralda desde 75%,
 azul desde 30%, ámbar desde 15%, rojo en reserva y gris sin lectura. El dial
 tiene fondo transparente y el texto Combustible; se conserva la barra de servicio.
+
+Documentos de unidades: CONTROL_DOCUMENTACION vincula el económico (C) con
+la tarjeta de circulación (J, enlace enriquecido N) y póliza (P, enlace T).
+La consulta privada documentos_leer conserva los enlaces originales; los números
+abren el documento en otra pestaña para descargarlo desde su visor. Se muestran
+en la flotilla, las tarjetas de actividad y la ficha GPS. No se copian archivos ni
+se modifican permisos de los documentos. Se actualiza al entrar, cada minuto y
+mediante Actualizar. Los textos de actividad respetan los colores del tema.

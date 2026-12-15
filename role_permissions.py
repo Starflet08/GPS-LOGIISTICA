@@ -57,7 +57,7 @@ def register_role_permissions(app):
             module = "permisos"
         elif path.startswith(("/control-vehicular", "/api/control-vehicular")):
             module = "control"
-        elif path == "/api/combustible":
+        elif path in {"/api/combustible", "/api/documentos-vehiculos"}:
             if allowed("gps") or allowed("control"):
                 return
             module = "gps"

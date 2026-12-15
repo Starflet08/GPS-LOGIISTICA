@@ -110,6 +110,7 @@ function doPost(e) {
   }
   try {
     if (solicitud.accion === "usuarios_preparar") return respuestaUsuarios_(prepararUsuarios_());
+    if (solicitud.accion === "documentos_leer") return respuestaUsuarios_(leerDocumentosVehiculos_());
     if (solicitud.accion === "combustible_leer") return respuestaUsuarios_(leerCombustiblePrivado_());
     if (solicitud.accion === "usuarios_buscar") return respuestaUsuarios_(buscarUsuario_(solicitud.correo));
     if (solicitud.accion === "usuarios_password") return respuestaUsuarios_(cambiarPasswordUsuario_(solicitud));
@@ -239,4 +240,24 @@ function leerCombustiblePrivado_() {
   const ultima=hoja.getRange("BZ1").getDataRegion(SpreadsheetApp.Dimension.ROWS).getLastRow();
   const filas=hoja.getRange(1,78,ultima,6).getDisplayValues();
   return {combustible:filas.map(function(fila){return [fila[0],fila[5]];}),actualizado:new Date().toISOString()};
+}
+
+function leerDocumentosVehiculos_() {
+  const hoja=SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty("ID_HOJA")).getSheetByName("CONTROL_DOCUMENTACION");
+  if(!hoja) throw new Error("Falta CONTROL_DOCUMENTACION");
+  const ultima=hoja.getRange("C1").getDataRegion(SpreadsheetApp.Dimension.ROWS).getLastRow();
+  if(ultima<2) return {documentos:[],actualizado:new Date().toISOString()};
+  const filas=hoja.getRange(2,3,ultima-1,18).getDisplayValues();
+  const tarjetas=hoja.getRange(2,14,ultima-1,1).getRichTextValues();
+  const polizas=hoja.getRange(2,20,ultima-1,1).getRichTextValues();
+  function enlace(celda,valor) {
+    const links=celda ? [celda.getLinkUrl()].concat(celda.getRuns().map(function(run){return run.getLinkUrl();})) : [];
+    if(/^https:[/][/]/i.test(String(valor||'').trim())) links.push(String(valor).trim());
+    const unicos=links.filter(function(link,index,all){return link && /^https:[/][/]/i.test(link) && all.indexOf(link)===index;});
+    return unicos.length===1 ? unicos[0] : '';
+  }
+  return {documentos:filas.filter(function(f){return String(f[0]||'').trim();}).map(function(f){
+    const i=filas.indexOf(f);
+    return {unidad:f[0],tarjeta:f[7],tarjeta_url:enlace(tarjetas[i][0],f[11]),poliza:f[13],poliza_url:enlace(polizas[i][0],f[17])};
+  }),actualizado:new Date().toISOString()};
 }

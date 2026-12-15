@@ -82,3 +82,16 @@ const fuelResult=post({accion:'combustible_leer',token:'test-secret'});
 assert.deepEqual(fuelResult.combustible,[['UNIDAD_ID','TANQUE_LLEGADA'],['U-01','1/2'],['U-06','0']]);
 assert(!JSON.stringify(fuelResult).includes('Nombre privado'));
 console.log('Combustible privado CE: token, unidad, cero real y campos mínimos verificados.');
+
+const docsRows=[['U-01','','','','','','','001234','','','','card.pdf','','000567','','','','policy.pdf']];
+const rich=url=>({getLinkUrl:()=>url,getRuns:()=>[{getLinkUrl:()=>url}]});
+let docsReads=0;
+context.SpreadsheetApp.openById=()=>({getSheetByName:name=>name==='CONTROL_DOCUMENTACION'?{
+ getRange:(row,col)=>typeof row==='string'?{getDataRegion:()=>({getLastRow:()=>2})}:
+ col===3?{getDisplayValues:()=>{docsReads++;return docsRows;}}:
+ {getRichTextValues:()=>[[rich(col===14?'https://example.com/card.pdf':'https://example.com/policy.pdf')]]}
+}:sheet});
+assert.equal(post({accion:'documentos_leer',token:'incorrecto'}).codigo,'token_invalido');assert.equal(docsReads,0);
+const documents=post({accion:'documentos_leer',token:'test-secret'}).documentos;
+assert.deepEqual(documents,[{unidad:'U-01',tarjeta:'001234',tarjeta_url:'https://example.com/card.pdf',poliza:'000567',poliza_url:'https://example.com/policy.pdf'}]);
+console.log('Documentos privados: token, columnas C/J/N/P/T, ceros iniciales y enlaces enriquecidos verificados.');
