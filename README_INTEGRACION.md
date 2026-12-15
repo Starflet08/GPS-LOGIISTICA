@@ -69,7 +69,9 @@ tiene fondo transparente y el texto Combustible; se conserva la barra de servici
 Documentos de unidades: CONTROL_DOCUMENTACION vincula el económico (C) con
 la tarjeta de circulación (J, enlace enriquecido N) y póliza (P, enlace T).
 La consulta privada documentos_leer conserva los enlaces originales; los números
-abren el documento en otra pestaña para descargarlo desde su visor. Se muestran
+abren una ventana modal en la misma página con vista previa y cierre por botón,
+Escape o fondo. El enlace Descargar / abrir original conserva el acceso al
+archivo si SharePoint requiere iniciar sesión o bloquea el visor incrustado. Se muestran
 en la flotilla, las tarjetas de actividad y la ficha GPS. No se copian archivos ni
 se modifican permisos de los documentos. Se actualiza al entrar, cada minuto y
 mediante Actualizar. Los textos de actividad respetan los colores del tema.

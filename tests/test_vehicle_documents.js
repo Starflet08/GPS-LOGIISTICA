@@ -12,8 +12,10 @@ context.fetch=async()=>({ok:true,json:async()=>({documentos:[{unidad:'U-01',tarj
  await docs.load('initial');
  assert(element.innerHTML.includes('00123'));
  assert(element.innerHTML.includes('https://example.com/card.pdf?a=1&amp;b=2'));
- assert(element.innerHTML.includes('target="_blank" rel="noopener noreferrer"'));
+ assert(element.innerHTML.includes('data-document-open'));
+ assert(element.innerHTML.includes('aria-haspopup="dialog"'));
+ assert(!element.innerHTML.includes('target="_blank"'));
  assert(element.innerHTML.includes('&lt;script&gt;test&lt;/script&gt;'));
  assert(!element.innerHTML.includes('javascript:'));
- console.log('Documentos: asociación, números, enlaces HTTPS, apertura independiente y texto protegido verificados.');
+ console.log('Documentos: asociación, números, enlaces HTTPS, apertura en diálogo y texto protegido verificados.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
