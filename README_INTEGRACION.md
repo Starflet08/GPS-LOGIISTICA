@@ -48,3 +48,10 @@ sondeos. La animación de carga y el indicador Actualizando siguen activos;
 los datos previos se identifican como guardados y conservan su fecha real.
 La lectura completa de Google puede seguir tardando; ya no bloquea el tablero
 cuando existe una lectura guardada. Sin datos guardados se espera la fuente.
+
+Actualización (15/12/2026): tablets en horizontal usan Panel y Mapa separados.
+Panel distribuye las tarjetas por el ancho disponible; Mapa ocupa el alto libre,
+sin la columna de escritorio. La ficha queda al costado con cierre fijo y los
+controles del mapa permanecen visibles. El cambio de orientación conserva la
+vista elegida y reajusta el mapa. Se mantiene la distribución de escritorio
+en pantallas grandes con ratón.

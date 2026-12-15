@@ -30,7 +30,7 @@
 .hp-app .layer-preview svg { width:27px; height:27px; }
 .hp-app .hp-layer-grid button[aria-pressed=true] .layer-preview { outline:2px solid var(--hp-accent); outline-offset:2px; }
 .hp-app .map-layers-backdrop { position:absolute; inset:0; z-index:1050; width:100%; height:100%; margin:0; padding:0; border:0; border-radius:0; background:#0008; }
-@media(max-width:767px), (max-width:900px) and (orientation:portrait) {
+@media(max-width:767px), (max-width:900px) and (orientation:portrait), (min-width:768px) and (max-width:1180px) and (orientation:landscape), (min-width:768px) and (max-width:1600px) and (orientation:landscape) and (hover:none) and (pointer:coarse) {
     .hp-monitor .hp-top-actions { gap:5px; }
     .hp-monitor>.hp-suite { padding-left:12px; padding-right:12px; gap:12px; }
     .hp-monitor .hp-top-actions .settings-menu>summary { width:38px; height:38px; min-height:38px; padding:8px; }

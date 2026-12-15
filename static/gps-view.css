@@ -1,5 +1,5 @@
 /* Separación visual del panel y mapa GPS; los otros módulos conservan su distribución. */
-@media(max-width:767px), (max-width:900px) and (orientation:portrait) {
+@media(max-width:767px), (max-width:900px) and (orientation:portrait), (min-width:768px) and (max-width:1180px) and (orientation:landscape), (min-width:768px) and (max-width:1600px) and (orientation:landscape) and (hover:none) and (pointer:coarse) {
     body.hp-monitor.hp-gps-map-view { height:100dvh; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
     body.hp-monitor.hp-gps-map-view { padding-bottom:env(safe-area-inset-bottom); }
     .hp-gps-map-view>.nav,.hp-gps-map-view>.header,.hp-gps-map-view .hp-module-links { display:none !important; }
@@ -23,11 +23,11 @@
 .hp-monitor .unit-card-close span { font-size:23px; }
 .hp-monitor .unit-card-content { overflow:auto; overscroll-behavior:contain; min-height:0; padding:14px; }
 .hp-monitor .unit-card-content>h2 { margin:0 0 12px; font-size:15px; }
-@media (max-width:767px), (max-width:900px) and (orientation:portrait) {
+@media (max-width:767px), (max-width:900px) and (orientation:portrait), (min-width:768px) and (max-width:1180px) and (orientation:landscape), (min-width:768px) and (max-width:1600px) and (orientation:landscape) and (hover:none) and (pointer:coarse) {
  .hp-monitor .unit-map-card { top:auto; left:8px; right:8px; bottom:8px; width:auto; max-width:none; max-height:55%; border-radius:16px; box-shadow:0 -4px 24px #0004; }
  .hp-monitor .unit-card-content { padding:12px; }
 }
-@media (min-width:768px) and (orientation:landscape) {
+@media (min-width:1181px) and (orientation:landscape) and (hover:hover) and (pointer:fine), (min-width:1601px) and (orientation:landscape) {
  .hp-monitor #hpViewSwitch { display:none!important; }
  .hp-monitor #vistaMonitor .monitor-layout { display:grid; grid-template-columns:minmax(260px,30%) minmax(0,1fr); min-height:540px; }
  .hp-monitor #vistaMonitor .sidebar { display:block!important; max-height:calc(100dvh - 200px); overflow:auto; border-right:1px solid var(--hp-line); }
@@ -35,4 +35,22 @@
  .hp-monitor #mapShell { min-height:500px; }
  .hp-monitor #mapShell .monitor-map-viewport { min-height:460px; height:clamp(460px,calc(100dvh - 250px),900px); }
  .hp-monitor #vistaMonitor .fleet-overview { display:grid!important; }
+}
+
+/* Tablet horizontal: lista táctil en Panel y mapa completo en Mapa. */
+@media (min-width:768px) and (max-width:1180px) and (orientation:landscape), (min-width:768px) and (max-width:1600px) and (orientation:landscape) and (hover:none) and (pointer:coarse) {
+ .hp-monitor.hp-gps-tablet-landscape>.hp-suite { min-height:56px; padding:6px 16px; }
+ .hp-monitor.hp-gps-tablet-landscape #hpViewSwitch { padding:6px 16px; }
+ .hp-monitor.hp-gps-tablet-landscape #hpViewSwitch button { min-height:44px; }
+ .hp-monitor.hp-gps-tablet-landscape>.header { padding:14px 16px; }
+ .hp-monitor.hp-gps-tablet-landscape .header-title h1 { font-size:22px; }
+ .hp-monitor.hp-gps-tablet-landscape #vistaMonitor[data-hp-view=panel] .fleet-overview { grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; padding:12px 16px; }
+ .hp-monitor.hp-gps-tablet-landscape #vistaMonitor[data-hp-view=panel] #lista { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+ .hp-monitor.hp-gps-tablet-landscape #vistaMonitor[data-hp-view=panel] .sidebar { border:1px solid var(--hp-line); border-radius:12px; }
+ .hp-monitor.hp-gps-tablet-landscape.hp-gps-map-view #mapShell { height:100%; min-height:0; }
+ .hp-monitor.hp-gps-tablet-landscape .unit-map-card { top:60px; bottom:12px; left:auto; right:72px; width:clamp(280px,32vw,360px); max-width:calc(100% - 80px); max-height:calc(100% - 72px); border-radius:12px; box-shadow:0 4px 24px #0004; }
+ .hp-monitor.hp-gps-tablet-landscape .unit-card-bar { padding:8px 12px; }
+ .hp-monitor.hp-gps-tablet-landscape .unit-card-content { padding:12px; }
+ .hp-monitor.hp-gps-tablet-landscape #mapShell .map-floating-legend { left:50%; right:auto; top:12px; width:max-content; max-width:calc(100% - 220px); transform:translateX(-50%); display:flex; flex-wrap:wrap; justify-content:center; gap:8px; font-size:10px; }
+ .hp-monitor.hp-gps-tablet-landscape #mapShell .map-layer-panel { left:12px; bottom:84px; width:min(400px,calc(100% - 24px)); max-height:calc(100% - 100px); }
 }
