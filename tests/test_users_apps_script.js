@@ -70,3 +70,15 @@ assert.equal(post(reset).ok,true); assert.equal(rows[2][2],newHash);
 assert.equal(rows[2][0],before[0]); assert.equal(rows[2][1],before[1]); assert.equal(rows[2][3],before[3]);
 assert(!JSON.stringify(post({accion:'usuarios_listar',token:'test-secret'})).includes(newHash));
 console.log('Cambio de contraseña: permisos, hash obligatorio y demás campos conservados: OK');
+
+const fuelRows=[['UNIDAD_ID','ESTADO_UNIDAD','USUARIO','ID_VEHICULO','PROGRAMA','TANQUE_LLEGADA'],['U-01','Disponible','Nombre privado','Auto','Programa','1/2'],['U-06','Disponible','','Auto','','0']];
+let fuelReads=0;
+context.SpreadsheetApp.Dimension={ROWS:'ROWS'};
+context.SpreadsheetApp.openById=()=>({getSheetByName:name=>name==='Datos modelados'?{
+ getRange:(row)=>typeof row==='string'?{getDataRegion:()=>({getLastRow:()=>fuelRows.length})}:{getDisplayValues:()=>{fuelReads++;return fuelRows;}}
+}:sheet});
+assert.equal(post({accion:'combustible_leer',token:'incorrecto'}).codigo,'token_invalido');assert.equal(fuelReads,0);
+const fuelResult=post({accion:'combustible_leer',token:'test-secret'});
+assert.deepEqual(fuelResult.combustible,[['UNIDAD_ID','TANQUE_LLEGADA'],['U-01','1/2'],['U-06','0']]);
+assert(!JSON.stringify(fuelResult).includes('Nombre privado'));
+console.log('Combustible privado CE: token, unidad, cero real y campos mínimos verificados.');

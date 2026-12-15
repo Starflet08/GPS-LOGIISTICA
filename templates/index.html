@@ -476,6 +476,7 @@
     <link rel="stylesheet" href="/static/mobile.css">
 <link rel="stylesheet" href="/static/hp-shell.css"><link rel="stylesheet" href="/static/hp-navigation.css?v=tablet-landscape-20261215">
 <link rel="stylesheet" href="/static/pwa-design.css"><link rel="stylesheet" href="/static/settings-menu.css?v=users-20261214"><link rel="stylesheet" href="/static/brand-identity.css?v=logo-20261214"><link rel="stylesheet" href="/static/vehicle-cutouts.css?v=transparent-20261214"><link rel="stylesheet" href="/static/gps-view.css?v=tablet-landscape-20261215"><link rel="stylesheet" href="/static/map-layers.css?v=tablet-landscape-20261215"><script src="/static/map-layers-ui.js?v=responsive-google-20261214"></script>
+<link rel="stylesheet" href="/static/fuel-levels.css?v=fuel-ce-20261215"><script src="/static/fuel-levels.js?v=fuel-ce-20261215"></script>
 </head>
 
 <body class="hp-app hp-monitor">
@@ -566,7 +567,7 @@
 
                 <article id="unitMapCard" class="panel unit-map-card" aria-labelledby="tituloGPS" hidden>
                 <div class="unit-card-bar"><strong>Detalle del vehículo</strong><button id="closeUnitCard" class="unit-card-close" type="button" aria-label="Cerrar tarjeta del vehículo">Cerrar <span aria-hidden="true">×</span></button></div><div class="unit-card-content">
-                <div id="unitCardPhoto" class="unit-card-photo"></div>
+                <div id="unitCardPhoto" class="unit-card-photo hp-card-vehicle"></div>
 
                 <h2 id="tituloGPS">
                     Selecciona un GPS
@@ -1973,7 +1974,8 @@ async function seleccionarGPS(
     if (window.hpShowMonitorMap) window.hpShowMonitorMap();
     dispositivoSeleccionado = gps;
     document.getElementById("unitMapCard").hidden = false;
-    document.getElementById("unitCardPhoto").innerHTML = fotoUnidad(gps);
+    document.getElementById("unitCardPhoto").innerHTML = fotoUnidad(gps) + window.HPFuel.slot(estiloMarcadorUnidad(gps).unit);
+    window.HPFuel.render(document.getElementById("unitCardPhoto"));
     document.getElementById("unitDetails").textContent = "Consultando información del vehículo…";
     document.getElementById("cards").replaceChildren();
     for (const id of ["resumenEstado", "ultimoGps", "gpsAnterior", "intervaloGps", "retrasoGps"]) document.getElementById(id).textContent = "No disponible";

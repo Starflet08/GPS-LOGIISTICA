@@ -87,6 +87,7 @@ td{padding:7px 6px}
 .live-status{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:4px 8px;border-radius:12px;background:#e7f8ed;color:#16833b;font-size:10px;font-weight:700}.live-status.offline{background:#ffe3e5;color:#b31f2a}.live-status i{width:7px;height:7px;border-radius:50%;background:currentColor}.refresh-button{border:0;border-radius:5px;background:var(--wine);color:#fff;padding:8px 12px;font-weight:700;cursor:pointer}.refresh-button:hover{background:#7a123e}.panel-link{border:0;background:transparent;color:#fff;font-weight:700;font-size:11px;cursor:pointer;padding:0}.panel-link:hover{text-decoration:underline}.tabs .tab{border:0;cursor:pointer;font:inherit}.empty-row{text-align:center;color:#74808a;font-style:italic;padding:16px}.fuel-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #e4e7e9}.fuel-controls select{padding:5px;border:1px solid var(--line);border-radius:5px;background:#fff}.fuel-controls strong{color:var(--wine);font-size:12px;white-space:nowrap}
 @media(max-width:1100px){.activity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.activity-grid{grid-template-columns:1fr}}
 </style><style>.status.assigned{background:#00a6a6}.activity-status.assigned{background:#00a6a6}.status.inuse{background:var(--amber);color:#4b3200}.activity-status.inuse{background:var(--amber);color:#4b3200}.status.taller{background:#7b4ab5}.activity-status.taller{background:#7b4ab5}header .date{min-width:190px;text-align:center;transform:translateY(-6px);padding:6px 12px}header .date b{margin-top:2px;line-height:1.1}.live-status{margin:4px 0 0;justify-content:center}.bottom{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.bottom>.panel{height:100%;min-width:0}.bottom>div{min-width:0;display:flex;flex-direction:column;gap:12px}.bottom>div>.panel{flex:1;min-height:0;margin-top:0!important}.bottom .body{min-height:0;overflow:auto}@media(max-width:900px){.bottom{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.bottom{grid-template-columns:1fr}.bottom>div>.panel{flex:none}}</style><link rel="manifest" href="/manifest.json"><link rel="icon" type="image/svg+xml" href="/static/icons/logistica-hp.svg"><meta name="theme-color" content="#500d29"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="/static/icons/logistica-hp-180.png"><link rel="stylesheet" href="/static/hp-shell.css"><link rel="stylesheet" href="/static/hp-navigation.css?v=responsive-google-20261214"><link rel="stylesheet" href="/static/pwa-design.css"><link rel="stylesheet" href="/static/settings-menu.css?v=users-20261214"><link rel="stylesheet" href="/static/brand-identity.css?v=logo-20261214"><link rel="stylesheet" href="/static/vehicle-cutouts.css?v=transparent-20261214"><link rel="stylesheet" href="/static/control-loading.css?v=control-fast-20261214">
+<link rel="stylesheet" href="/static/fuel-levels.css?v=fuel-ce-20261215"><script src="/static/fuel-levels.js?v=fuel-ce-20261215"></script>
 </head><body class="hp-app hp-control">{% endraw %}{% include "hp_nav.html" %}{% raw %}<div id="hpStatus" role="status" hidden></div><main class="page control-page">
 <header class="control-heading"><div><h1>Control vehicular</h1><p>Disponibilidad, servicios y vigencias de tu flotilla.</p></div><div class="date"><span>Última lectura</span><b id="updateDate">Preparando tablero</b><span class="live-status" id="liveStatus"><i></i>Conectando</span></div></header>
 <div class="filters"><div class="filters-group"><span class="filters-label">Filtrar tablero</span><label>Unidad <select id="unit"><option value="">Todas</option></select></label><label>Estado <select id="state"><option value="">Todos</option><option value="Disponible">Disponible</option><option value="En servicio">Servicio Agencia</option><option value="Taller">Taller</option><option value="Asignada">Asignada</option><option value="Asignada 1">Asignada 1</option><option value="En uso">En uso</option><option value="No disponible">No disponible</option></select></label><button class="filters-clear" id="clearFilters" type="button" hidden>✕ Quitar filtros</button></div><div class="filters-actions" id="filterActions"><span class="refresh-cadence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Cada minuto</span><button class="refresh-button" id="refreshButton" type="button">↻ Actualizar</button></div></div>
@@ -1249,11 +1250,11 @@ function pintarFlotilla(flotilla) {
             <div title="Usuario: ${escapeHtml(actividad.usuario || "sin usuario")}"><small>Usuario</small>${actividad.usuario ? `<b>${escapeHtml(actividad.usuario)}</b>` : `<b class="vacio">Sin usuario</b>`}</div>
           </div>
 
-          <div class="vehicle-art">
+          <div class="vehicle-art hp-vehicle-with-fuel"><div class="hp-vehicle-photo">
             ${imagenUnidad
               ? `<img src="${imagenUnidad}" alt="Vehículo ${escapeHtml(unidad.UNIDAD_ID)}" loading="lazy">`
               : `<span aria-hidden="true">🚙</span>`}
-          </div>
+          </div>${window.HPFuel.slot(unidad.UNIDAD_ID)}</div>
 
           <div class="meta">
             <div>
@@ -1318,10 +1319,12 @@ function pintarFlotilla(flotilla) {
                   ) + " km restantes"
             }
           </div>
+          ${window.HPFuel.slot(unidad.UNIDAD_ID, 'bar')}
         </div>
       `;
     })
     .join("");
+  window.HPFuel.render(contenedor);
 }
 
 

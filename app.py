@@ -581,6 +581,8 @@ def control_vehicular():
 
 from control_vehicular import register_control_vehicular
 register_control_vehicular(app)
+from fuel_levels import register_fuel_levels
+register_fuel_levels(app)
 
 @app.route("/")
 def home():

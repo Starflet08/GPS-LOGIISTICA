@@ -110,6 +110,7 @@ function doPost(e) {
   }
   try {
     if (solicitud.accion === "usuarios_preparar") return respuestaUsuarios_(prepararUsuarios_());
+    if (solicitud.accion === "combustible_leer") return respuestaUsuarios_(leerCombustiblePrivado_());
     if (solicitud.accion === "usuarios_buscar") return respuestaUsuarios_(buscarUsuario_(solicitud.correo));
     if (solicitud.accion === "usuarios_password") return respuestaUsuarios_(cambiarPasswordUsuario_(solicitud));
     if (solicitud.accion === "usuarios_listar") return respuestaUsuarios_(listarUsuarios_());
@@ -230,4 +231,12 @@ function cambiarPasswordUsuario_(datos) {
     hoja.getRange(matches[0].numero,3,1,1).setValues([[hash]]);
     return {ok:true};
   } finally {lock.releaseLock();}
+}
+
+function leerCombustiblePrivado_() {
+  const hoja=SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty("ID_HOJA")).getSheetByName("Datos modelados");
+  if(!hoja) throw new Error("Falta Datos modelados");
+  const ultima=hoja.getRange("BZ1").getDataRegion(SpreadsheetApp.Dimension.ROWS).getLastRow();
+  const filas=hoja.getRange(1,78,ultima,6).getDisplayValues();
+  return {combustible:filas.map(function(fila){return [fila[0],fila[5]];}),actualizado:new Date().toISOString()};
 }

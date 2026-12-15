@@ -55,3 +55,11 @@ sin la columna de escritorio. La ficha queda al costado con cierre fijo y los
 controles del mapa permanecen visibles. El cambio de orientación conserva la
 vista elegida y reajusta el mapa. Se mantiene la distribución de escritorio
 en pantallas grandes con ratón.
+
+Combustible (15/12/2026): el medidor de la ficha GPS y las tarjetas de Control
+Vehicular leen TANQUE_LLEGADA (CE) por UNIDAD_ID (BZ), mediante la consulta
+privada combustible_leer de Apps Script. Es el último tanque registrado,
+no una medición en tiempo real del GPS. Se consulta al entrar y cada minuto,
+y también con Actualizar en Control. Un cero indica vacío; los valores
+ausentes o desconocidos se muestran como Sin dato. La barra se ubica debajo
+del kilometraje y conserva los indicadores existentes de servicio.

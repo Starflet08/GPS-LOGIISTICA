@@ -57,6 +57,10 @@ def register_role_permissions(app):
             module = "permisos"
         elif path.startswith(("/control-vehicular", "/api/control-vehicular")):
             module = "control"
+        elif path == "/api/combustible":
+            if allowed("gps") or allowed("control"):
+                return
+            module = "gps"
         elif path.startswith("/api/flotas"):
             # El filtro de flota de GPS necesita la lista, sin habilitar su administración.
             if path == "/api/flotas" and request.method == "GET" and allowed("gps"):

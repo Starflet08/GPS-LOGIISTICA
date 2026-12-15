@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const vm=require('node:vm');
+const fs=require('node:fs');
+const context={window:{}};vm.createContext(context);
+vm.runInContext(fs.readFileSync('static/fuel-levels.js','utf8'),context);
+const fuel=context.window.HPFuel;
+for(const [value,expected] of [['1/2',50],['Lleno',100],['3/4',75],['1/4',25],['0',0],['½',50],['12,5%',12.5],['0.5',50]])assert.equal(fuel.parse(value).percent,expected,value);
+for(const value of ['',null,'no disponible','2/0','5/4','110%','50 litros','<img src=x onerror=alert(1)>'])assert.equal(fuel.parse(value).percent,null);
+assert.equal(fuel.parse('0').tone,'low');
+assert.equal(fuel.unit('U 01-VL8995D-L200'),'U-01');
+assert.equal(fuel.unit('U-06 VL-8996-D L200'),'U-06');
+assert.equal(fuel.unit('sin unidad'),'');
+assert(!fuel.slot('" onclick="alert(1)','unknown').includes('onclick'));
+console.log('Combustible: fracciones, lleno, cero, sin dato y asociación por unidad verificados.');

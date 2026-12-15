@@ -1,0 +1,30 @@
+.hp-fuel-slot { min-width:0; }
+.hp-fuel-good { --fuel-color:var(--hp-success,#237949); }
+.hp-fuel-medium { --fuel-color:var(--hp-warning,#b47b14); }
+.hp-fuel-low { --fuel-color:var(--hp-danger,#bd3a48); }
+.hp-fuel-unknown { --fuel-color:var(--hp-muted,#75818b); }
+.hp-fuel-gauge { display:flex; flex-direction:column; align-items:center; color:var(--hp-text,#27313a); line-height:1.2; text-align:center; }
+.hp-fuel-gauge svg { width:100%; max-width:104px; height:auto; overflow:visible; }
+.hp-fuel-arc,.hp-fuel-fill { fill:none; stroke-width:10; stroke-linecap:round; }
+.hp-fuel-arc { stroke:var(--hp-line,#dce4e9); }
+.hp-fuel-fill { stroke:var(--fuel-color); }
+.hp-fuel-needle { stroke:var(--hp-text,#27313a); stroke-width:3; stroke-linecap:round; }
+.hp-fuel-pivot { fill:var(--hp-text,#27313a); }
+.hp-fuel-gauge text { fill:var(--hp-muted,#75818b); font:10px system-ui; text-anchor:middle; }
+.hp-fuel-gauge .hp-fuel-number { fill:var(--hp-text,#27313a); font-weight:700; font-size:17px; }
+.hp-fuel-gauge strong { font-size:11px; margin-top:-3px; overflow-wrap:anywhere; }
+.hp-fuel-gauge small { color:var(--hp-muted,#75818b); font-size:9px; margin-top:3px; }
+.hp-vehicle-with-fuel { display:flex!important; align-items:center; gap:6px; }
+.hp-vehicle-with-fuel .hp-vehicle-photo { flex:1; min-width:0; height:100%; display:grid; place-items:center; }
+.hp-vehicle-with-fuel .hp-vehicle-photo img { width:100%; height:100%; max-width:100%; object-fit:contain; transform:none; }
+.hp-vehicle-with-fuel .hp-fuel-slot { flex:0 0 76px; max-width:44%; }
+.hp-monitor #unitCardPhoto.hp-card-vehicle { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+.hp-monitor #unitCardPhoto.hp-card-vehicle .unit-photo { flex:1; min-width:0; max-width:calc(100% - 112px); height:80px; margin:0; object-fit:contain; }
+.hp-monitor #unitCardPhoto.hp-card-vehicle .hp-fuel-slot { flex:0 0 102px; }
+.hp-fuel-bar { margin-top:10px; padding-top:9px; border-top:1px solid var(--hp-line,#dce4e9); }
+.vehicle>.hp-fuel-slot[data-fuel-mode="bar"] { margin:0 12px 12px; }
+.hp-fuel-bar-label { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px; font-size:10px; color:var(--hp-muted,#75818b); }
+.hp-fuel-bar-label b { color:var(--hp-text,#27313a); font-size:11px; font-weight:600; }
+.hp-fuel-track { height:5px; margin-top:7px; border-radius:4px; overflow:hidden; background:var(--hp-line,#dce4e9); }
+.hp-fuel-track>span { display:block; height:100%; background:var(--fuel-color); border-radius:inherit; }
+.hp-fuel-bar>small { display:block; margin-top:5px; color:var(--hp-muted,#75818b); font-size:9px; }

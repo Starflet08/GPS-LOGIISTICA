@@ -82,10 +82,11 @@ class Snapshot:
 
 
 class DashboardSource:
-    def __init__(self, cache_dir, fetcher=fetch_dashboard, clock=time.time):
+    def __init__(self, cache_dir, fetcher=fetch_dashboard, clock=time.time, table_key="flotilla"):
         self.cache_dir = Path(cache_dir)
         self.fetcher = fetcher
         self.clock = clock
+        self.table_key = table_key
         self.lock = threading.RLock()
         self.entries = {}
 
@@ -93,7 +94,7 @@ class DashboardSource:
         try:
             path = self.cache_dir / (key + ".json")
             saved = json.loads(path.read_text(encoding="utf-8"))
-            if isinstance(saved["data"].get("flotilla"), list) and isinstance(saved["fetched_at"], (int, float)):
+            if isinstance(saved["data"].get(self.table_key), list) and isinstance(saved["fetched_at"], (int, float)):
                 return Snapshot(data=saved["data"], fetched_at=saved["fetched_at"],
                                 requested_at=saved.get("requested_at", saved["fetched_at"]),
                                 revision=self._revision(saved["data"]), disk_modified=path.stat().st_mtime_ns)
