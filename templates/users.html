@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><script src="/static/hp-theme.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171c20"><title>Usuarios | Logística HP</title>
+  <link rel="manifest" href="/manifest.json"><link rel="icon" type="image/svg+xml" href="/static/icons/logistica-hp.svg">
+  <link rel="apple-touch-icon" href="/static/icons/logistica-hp-180.png">
+  <link rel="stylesheet" href="/static/hp-shell.css"><link rel="stylesheet" href="/static/hp-navigation.css?v=responsive-google-20261214">
+  <link rel="stylesheet" href="/static/pwa-design.css"><link rel="stylesheet" href="/static/brand-identity.css?v=logo-20261214">
+  <link rel="stylesheet" href="/static/settings-menu.css?v=users-20261214"><link rel="stylesheet" href="/static/users.css?v=users-20261214">
+</head>
+<body class="hp-app hp-users">
+  {% include 'hp_nav.html' %}
+  <div id="hpStatus" role="status" hidden></div>
+  <main class="users-page">
+    <a class="users-back" href="/">← Volver a Monitoreo GPS</a>
+    <header class="users-heading"><div><span class="users-eyebrow">CONFIGURACIÓN</span><h1>Usuarios</h1><p>Crea los accesos del equipo y asigna su rol.</p></div><span class="users-admin-badge">Solo administradores</span></header>
+    <section class="users-card users-directory" aria-labelledby="usersListTitle">
+      <div class="users-directory-heading"><div><h2 id="usersListTitle">Usuarios registrados <span id="usersCount"></span></h2><p>Administra los datos y roles de tu equipo.</p></div><button type="button" id="usersReload">Actualizar lista</button></div>
+      <p id="usersListStatus" role="status" aria-live="polite">Consultando usuarios…</p>
+      <div id="usersList" class="users-list"></div>
+    </section>
+    <section class="users-card" aria-labelledby="createUserTitle">
+      <div class="users-card-heading"><h2 id="createUserTitle">Crear usuario</h2><p>Los usuarios se guardan en la hoja Usuarios.</p></div>
+      <form id="createUserForm" data-csrf="{{ session.hp_csrf }}">
+        <div class="users-fields">
+          <label>Nombre completo<input name="nombre" id="userName" autocomplete="off" maxlength="100" required placeholder="Nombre del usuario"></label>
+          <label>Correo electrónico<input name="correo" id="userEmail" type="email" autocomplete="off" maxlength="254" required placeholder="nombre@empresa.com"></label>
+          <label>Contraseña<input name="password" id="userPassword" type="password" autocomplete="new-password" minlength="8" maxlength="1024" required aria-describedby="userPasswordHelp"><small id="userPasswordHelp">Al menos 8 caracteres. Se guarda de forma protegida.</small></label>
+          <label>Confirmar contraseña<input name="confirmPassword" id="userPasswordConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="1024" required></label>
+          <label>Rol<select name="rol" id="userRole" required><option value="empleado">Empleado</option><option value="logistica">Logística</option><option value="direccion">Dirección</option><option value="administrador">Administrador</option></select></label>
+        </div>
+        <label class="users-show-password"><input type="checkbox" id="userShowPassword"> Mostrar contraseñas</label>
+        <p id="userCreateStatus" class="users-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+        <div class="users-form-actions"><a href="/">Cancelar</a><button id="userCreateSubmit" type="submit">Crear usuario</button></div>
+      </form>
+    </section>
+  </main>
+  <dialog id="userEditDialog" class="users-dialog" aria-labelledby="editUserTitle">
+    <form id="editUserForm">
+      <div class="users-dialog-heading"><h2 id="editUserTitle">Editar usuario</h2><button type="button" id="editUserClose" aria-label="Cerrar edición">×</button></div>
+      <p>La contraseña actual se conserva.</p>
+      <div class="users-fields">
+        <label>Nombre completo<input name="nombre" maxlength="100" required></label>
+        <label>Correo electrónico<input name="correo" type="email" maxlength="254" required></label>
+        <label>Rol<select name="rol" required><option value="empleado">Empleado</option><option value="logistica">Logística</option><option value="direccion">Dirección</option><option value="administrador">Administrador</option></select></label>
+      </div>
+      <p id="editUserStatus" role="status" aria-live="polite" hidden></p>
+      <div class="users-form-actions"><button type="button" id="editUserCancel" class="users-secondary">Cancelar</button><button type="submit" id="editUserSave">Guardar cambios</button></div>
+    </form>
+  </dialog>
+  <dialog id="userPasswordDialog" class="users-dialog" aria-labelledby="passwordUserTitle">
+    <form id="passwordUserForm">
+      <div class="users-dialog-heading"><h2 id="passwordUserTitle">Cambiar contraseña</h2><button type="button" id="passwordUserClose" aria-label="Cerrar cambio de contraseña">×</button></div>
+      <p id="passwordUserIdentity"></p>
+      <p>Al guardar se cerrarán sus sesiones anteriores. Si cambias tu propia contraseña, tendrás que iniciar sesión nuevamente.</p>
+      <div class="users-fields">
+        <label>Nueva contraseña<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="1024" required aria-describedby="passwordUserHelp"></label>
+        <label>Confirmar nueva contraseña<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="1024" required></label>
+      </div>
+      <small id="passwordUserHelp">Al menos 8 caracteres. Se guarda de forma protegida.</small>
+      <label class="users-show-password"><input type="checkbox" id="passwordUserShow"> Mostrar contraseñas</label>
+      <p id="passwordUserStatus" role="status" aria-live="polite" hidden></p>
+      <div class="users-form-actions"><button type="button" id="passwordUserCancel" class="users-secondary">Cancelar</button><button type="submit" id="passwordUserSave">Guardar contraseña</button></div>
+    </form>
+  </dialog>
+  <script src="/static/users.js?v=users-password-20261214"></script><script src="/static/hp-shell.js"></script>
+</body></html>

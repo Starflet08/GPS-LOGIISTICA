@@ -1,0 +1,4 @@
+/* Fotos recortadas con alfa real; no se tiñen con el color del tema. */
+.hp-app .unit-photo { background:transparent; object-fit:contain; }
+.hp-app .vehicle-art { background:transparent; }
+.hp-app :is(.vehicle-art img,.activity-card-head img,.rt-veh-head img,.rt-veh-celda img) { background:transparent; mix-blend-mode:normal; }

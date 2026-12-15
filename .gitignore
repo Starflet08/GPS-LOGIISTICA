@@ -1,0 +1,31 @@
+# Credenciales y configuración local
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.crt
+# Datos y sesiones locales
+data/**
+!data/.gitkeep
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.log
+static/certs/
+# Entorno y archivos de trabajo
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.publish/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+# Capturas locales con datos operativos
+/*.png

@@ -1,0 +1,38 @@
+/* Separación visual del panel y mapa GPS; los otros módulos conservan su distribución. */
+@media(max-width:767px), (max-width:900px) and (orientation:portrait) {
+    body.hp-monitor.hp-gps-map-view { height:100dvh; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
+    body.hp-monitor.hp-gps-map-view { padding-bottom:env(safe-area-inset-bottom); }
+    .hp-gps-map-view>.nav,.hp-gps-map-view>.header,.hp-gps-map-view .hp-module-links { display:none !important; }
+    .hp-gps-map-view #hpViewSwitch,.hp-gps-map-view>.hp-suite,.hp-gps-map-view>.header,.hp-gps-map-view>.nav { flex-shrink:0; }
+    .hp-gps-map-view #vistaMonitor.activa { display:flex !important; flex:1; flex-direction:column; min-height:0; overflow:hidden !important; }
+    .hp-gps-map-view #vistaMonitor .fleet-overview,.hp-gps-map-view #vistaMonitor .sidebar { display:none !important; }
+    .hp-gps-map-view #vistaMonitor .monitor-layout { display:flex; flex:1; min-height:0; margin:0 !important; gap:0; }
+    .hp-gps-map-view #vistaMonitor .principal { display:flex; flex:1; flex-direction:column; width:100%; height:100% !important; min-height:0; }
+    .hp-gps-map-view #mapShell { display:flex; flex:1; flex-direction:column; min-height:0; border:0; border-radius:0; }
+    .hp-gps-map-view #mapShell .monitor-map-viewport { flex:1; height:auto !important; min-height:0 !important; }
+    .hp-gps-map-view #mapaMonitor { height:100%; min-height:0; }
+    .hp-gps-map-view #mapShell .map-caption { display:none; }
+}
+
+/* La cabecera permanece fuera del área desplazable, también con teclado táctil. */
+.hp-monitor .unit-map-card { display:flex; flex-direction:column; padding:0; overflow:hidden; z-index:1000; }
+.hp-monitor .unit-map-card[hidden] { display:none; }
+.hp-monitor .unit-card-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; border-bottom:1px solid var(--hp-line); background:var(--hp-surface); flex-shrink:0; }
+.hp-monitor .unit-card-bar strong { font-size:12px; }
+.hp-monitor .unit-card-close { position:static; float:none; display:flex; align-items:center; justify-content:center; gap:8px; flex-shrink:0; min-width:92px; width:auto; height:44px; padding:8px 12px; border-radius:8px; background:var(--hp-raised); color:var(--hp-text); font-size:13px; z-index:auto; }
+.hp-monitor .unit-card-close span { font-size:23px; }
+.hp-monitor .unit-card-content { overflow:auto; overscroll-behavior:contain; min-height:0; padding:14px; }
+.hp-monitor .unit-card-content>h2 { margin:0 0 12px; font-size:15px; }
+@media (max-width:767px), (max-width:900px) and (orientation:portrait) {
+ .hp-monitor .unit-map-card { top:auto; left:8px; right:8px; bottom:8px; width:auto; max-width:none; max-height:55%; border-radius:16px; box-shadow:0 -4px 24px #0004; }
+ .hp-monitor .unit-card-content { padding:12px; }
+}
+@media (min-width:768px) and (orientation:landscape) {
+ .hp-monitor #hpViewSwitch { display:none!important; }
+ .hp-monitor #vistaMonitor .monitor-layout { display:grid; grid-template-columns:minmax(260px,30%) minmax(0,1fr); min-height:540px; }
+ .hp-monitor #vistaMonitor .sidebar { display:block!important; max-height:calc(100dvh - 200px); overflow:auto; border-right:1px solid var(--hp-line); }
+ .hp-monitor #vistaMonitor .principal { display:flex!important; flex-direction:column; min-width:0; }
+ .hp-monitor #mapShell { min-height:500px; }
+ .hp-monitor #mapShell .monitor-map-viewport { min-height:460px; height:clamp(460px,calc(100dvh - 250px),900px); }
+ .hp-monitor #vistaMonitor .fleet-overview { display:grid!important; }
+}

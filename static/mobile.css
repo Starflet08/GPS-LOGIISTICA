@@ -1,0 +1,44 @@
+html { -webkit-text-size-adjust:100%; }
+body { padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px); }
+#pwaConnection,#pwaInstallHelp { flex-shrink:0; padding:10px 16px; background:#fff5d7; color:#704600; font-size:13px; line-height:1.5; }
+#installPWA[hidden],#pwaConnection[hidden],#pwaInstallHelp[hidden] { display:none; }
+#installPWA { min-height:44px; }
+@media (max-width:900px) {
+ .nav { flex-wrap:wrap; }
+ .nav button,.settings-menu>summary,.boton,.tab,.traffic-button { min-height:44px; }
+ .header-title,.estado-api,.fleet-kpi,.rec-sidebar,.fleet-manager-editor { min-width:0; overflow-wrap:anywhere; }
+ input:not([type=checkbox]):not([type=range]),select,textarea,.sidebar-header input,.rec-sidebar input,.rec-sidebar select { font-size:16px; max-width:100%; }
+ .tabla-wrap { max-width:100%; overflow-x:auto; }
+ .map-floating-actions button { width:44px; height:44px; }
+ .map-layer-panel { max-height:55dvh; overflow:auto; }
+ .rec-player { max-height:70%; overflow:auto; }
+ .rec-map-tools,.rec-actions,.tracksolid-toolbar,.toolbar { flex-wrap:wrap; }
+}
+@media (max-width:750px) {
+ .header { gap:8px; padding:12px; }
+ .header-title h1 { font-size:19px; }
+ .fleet-kpi { padding:10px; gap:7px; }
+ .fleet-symbol { flex-shrink:0; }
+ .monitor-layout .sidebar { max-height: min(42dvh,360px); }
+ #lista { grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); }
+ .unit-photo { width: min(110px,35%); flex-basis:min(110px,35%); }
+ #mapShell .monitor-map-viewport { height: max(420px,65dvh); min-height:0; }
+ .unit-map-card { right:8px; bottom:8px; max-width:calc(100% - 62px); padding:12px; }
+ .map-floating-legend { max-width:calc(100% - 70px); }
+ .map-layer-panel { max-width:calc(100vw - 64px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)); }
+ .rec-map-area { min-height:520px; }
+ .rec-player { left:48px; max-width:calc(100% - 58px); padding:8px; }
+ .rec-options { flex-wrap:wrap; }
+ .tracksolid-panel { min-height:560px; }
+ .tracksolid-stage { min-height:450px; }
+ .fleet-manager-layout { grid-template-columns:minmax(0,1fr); }
+}
+@media (orientation:landscape) and (max-height:500px) {
+ body { height:auto; overflow:auto; }
+ #vistaMonitor.activa { overflow:visible; }
+ .monitor-layout { min-height:420px; }
+ .rec-layout { height:auto; }
+ .rec-map-area { min-height:420px; }
+}
+.map-shell.expanded,.rec-map-shell.expanded,.tracksolid-panel.expanded { padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px); }
+#mapShell.expanded .monitor-map-viewport,#mapShell:fullscreen .monitor-map-viewport { height:auto; min-height:0; }

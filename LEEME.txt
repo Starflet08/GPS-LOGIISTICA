@@ -1,0 +1,175 @@
+GPS Control Center - Tracksolid Pro
+
+1. Abre el archivo .env con Bloc de notas o Visual Studio Code.
+2. Sustituye TU_CUENTA, TU_APP_KEY, TU_APP_SECRET y TU_USER_PWD_MD5 por tus credenciales.
+3. Verifica la URL de la API con la documentacion de tu cuenta Tracksolid.
+4. Guarda el archivo .env.
+5. En Windows haz doble clic en iniciar.bat (requiere Python instalado).
+6. Abre http://localhost:5000 en el navegador.
+7. Para comprobar la conexion abre http://localhost:5000/api/test.
+
+No compartas .env: contiene credenciales. Para usarlo fuera de tu red local,
+configura HTTPS, autenticacion y un servidor de produccion antes de exponerlo.
+
+Nota: el funcionamiento de endpoints y los campos de kilometraje dependen de
+los permisos y del formato de respuesta de tu API Tracksolid.
+
+Mapa de monitoreo:
+- Usa el marcador de vehículo proporcionado: verde en movimiento,
+  amarillo detenido y rojo sin conexión. Gira según la dirección del GPS.
+- Windy se muestra encima del mapa base y debajo de los vehículos.
+- Puedes ocultar Windy o ajustar su opacidad sin cambiar los datos de la API.
+- El selector Capa permite elegir viento, lluvia y tormentas, nubes,
+  temperatura, rachas de viento y presión atmosférica, incluso en pantalla
+  completa. La capa elegida se conserva al mover y acercar el mapa.
+- Al terminar de mover o acercar el mapa, Windy vuelve a cargar esa zona.
+  La vista incrustada puede tardar en actualizarse y sus etiquetas pueden
+  superponerse a las del mapa base.
+- Pantalla completa amplía el mapa con sus controles; Esc permite salir.
+- Ver vehículos vuelve a encuadrar las ubicaciones recibidas de Tracksolid.
+
+Kilometraje diario / recorridos:
+- Selecciona un vehículo, fecha y hora de inicio, y fecha y hora de fin; pulsa
+  Buscar recorrido. El intervalo puede abarcar varios días.
+- El resumen de toda la flota consulta el mismo intervalo. Ver ruta conserva
+  las fechas y horas del resumen consultado.
+- Reproduce o pausa el trayecto y usa la barra para ir a un punto registrado.
+- 300× reproduce 300 segundos del historial por cada segundo transcurrido.
+- Puedes seguir al vehículo, colorear el trayecto por velocidad y mostrar
+  paradas estimadas. No se interpolan posiciones que la API no reportó.
+- Las paradas se calculan a partir de puntos consecutivos a 1 km/h o menos,
+  dentro de 80 metros y sin huecos de reporte mayores a 15 minutos.
+- La lista de viajes y su kilometraje provienen de Tracksolid. Si la API no
+  devuelve el kilometraje oficial, la distancia estimada queda identificada.
+- El resumen de toda la flota sigue disponible al pie de esta pantalla.
+
+Google Maps superpuesto:
+- Google Maps está disponible en Recorridos y como Google · Calles en el
+  menú de capas de Monitoreo; en Monitoreo es opcional y se muestra al 100%.
+- En Monitoreo, Windy inicia apagado y usa una opacidad fija del 85%, sin deslizador.
+- Vista permite elegir calles o satélite con calles sin quitar las camionetas.
+- El botón Google Maps muestra su mapa público de calles encima del mapa GPS.
+- Puedes ajustar la opacidad, ocultarlo y usarlo en pantalla completa.
+- Los marcadores de vehículos y los recorridos permanecen por encima.
+- Google actualiza el centro y zoom cuando termina el movimiento del mapa.
+- En las pruebas, la incrustación pública de Google no conservó el tráfico.
+  Abrir tráfico Google abre la página completa en la misma zona con tráfico.
+- Si Google no responde, el mapa GPS sigue disponible.
+- Para activar TrafficLayer integrado, configura GOOGLE_MAPS_API_KEY con
+  Maps JavaScript API y facturación habilitadas y reinicia el servidor.
+
+Mapa de Tracksolid:
+- La pestaña Mapa de Tracksolid muestra la página original de Tracksolid Pro.
+- Inicia sesión dentro de esa vista y usa sus controles originales del mapa
+  para activar el tráfico. No reutiliza automáticamente las credenciales API.
+- Puedes ampliar la vista a pantalla completa y alternar entre las pestañas
+  sin recargar la página de Tracksolid ni perder su sesión.
+- Monitoreo y Kilometraje diario siguen usando la API del proyecto.
+- Si tu navegador impide iniciar sesión dentro de la vista, usa Abrir Tracksolid.
+- Esta pestaña muestra únicamente la aplicación original de Tracksolid, sin
+  superposición de Windy. El visor tiene un mínimo de 640 píxeles de alto y
+  se puede ampliar a pantalla completa.
+
+Diseño de la interfaz:
+- Paleta guinda, blanco y gris claro basada en la referencia de Logística HP.
+- Las tarjetas de monitoreo usan las imágenes de L200, Outlander, Ignis e
+  Hilux de la referencia, según el nombre del vehículo registrado en la API.
+- El resumen de unidades y sus estados se actualiza con los datos GPS.
+  Los estados GPS no representan disponibilidad operativa o de mantenimiento.
+
+Tarjeta de unidad en el mapa:
+- Pulsa una unidad en la lista o su marcador para abrir su tarjeta sobre el mapa.
+- La tarjeta muestra la foto, estado GPS, telemetría y datos del vehículo con
+  etiquetas legibles. El kilometraje se muestra con hasta dos decimales.
+- La información del vehículo se consulta al seleccionar una unidad y aparece
+  directamente en la tarjeta, sin botones de Información, Ubicación, Comandos o Alarmas.
+- El botón × cierra la tarjeta. También funciona en pantalla completa.
+- Se retiró el visor JSON de la pantalla de monitoreo.
+
+Menú de capas de Monitoreo:
+- Capas, abajo a la izquierda dentro del mapa, abre las tarjetas de mapa y clima.
+- Mapa desactiva Windy; las tarjetas meteorológicas lo activan con la capa elegida.
+- El interruptor Windy permite desactivarlo y activarlo con la última capa elegida.
+- Ver vehículos y pantalla completa son controles flotantes sobre el mapa.
+- En pantalla completa se oculta la nota inferior y no hay barra superior.
+
+Ajuste de pantalla en Monitoreo:
+- En escritorio, mapa y listado ocupan el alto restante de la ventana, sin
+  un máximo fijo de altura. El tamaño se recalcula al cambiar ventana o zoom.
+- El alejamiento máximo se adapta al tamaño visible y no se repite el mundo.
+- En móvil se mantiene un mapa amplio y desplazamiento vertical normal.
+
+Satélite:
+- En Capas puedes alternar entre Mapa y Satélite (Esri World Imagery).
+- Elegir un mapa base apaga Windy; después puedes volver a activar el clima.
+
+Flotas por base:
+- En Configuración > Flotas por base escribe libremente el nombre de la base.
+  Puedes buscar, renombrar y eliminar bases, sin seleccionar un estado.
+- Las flotas anteriores conservan su nombre y sus vehículos asignados.
+- Agregar vehículo permite asignar equipos que ya existen en tu cuenta de
+  Tracksolid y todavía no pertenecen a ninguna flota.
+- Un vehículo solo puede pertenecer a una flota; la base de datos impide
+  duplicados incluso ante solicitudes simultáneas.
+- Quitar de la flota libera la unidad. Eliminar una flota libera sus unidades.
+  Ninguna de estas operaciones elimina los GPS de Tracksolid.
+- Las flotas se guardan localmente en data/flotas.sqlite3. Conserva ese archivo
+  al respaldar o mover el proyecto.
+- En Recorridos elige Base / flota y después Vehículo, fechas y horas. También hay
+  opciones Todas las unidades y Sin flota.
+- El resumen de kilometraje consulta únicamente la flota seleccionada.
+
+Simbología y tarjeta GPS:
+- La franja, las tarjetas y el resumen siguen la misma simbología:
+  verde en movimiento; amarillo ralentí (velocidad 0 y ACC encendido);
+  rojo estacionado (velocidad 0 y ACC apagado); gris oscuro sin conexión.
+  El letrero mantiene su color de identificación.
+- Si faltan datos de conexión, velocidad o ACC, se indica Estado no disponible.
+- La tarjeta incluye estado/ACC, coordenadas, ubicación reportada si existe,
+  GNSS, satélites, señal celular, última comunicación y última posición GPS.
+- Kilometraje de hoy se consulta al seleccionar la unidad y se actualiza con
+  la telemetría; las consultas se reutilizan durante 60 segundos.
+- Dirección, duración del estado, combustible o voltaje se muestran como
+  No disponible cuando la API no los entrega. No se infieren esos datos.
+
+Prioridad del estado GPS:
+- Sin conexión tiene prioridad si status=0.
+- En línea con ACC apagado se muestra Estacionado, aunque el último punto
+  GPS conserve una velocidad positiva. No se reemplaza esa velocidad por cero.
+- En línea con ACC encendido y velocidad positiva: En movimiento.
+- En línea con ACC encendido y velocidad cero: Ralentí.
+- Velocidad se identifica como la del último reporte GPS; no es una lectura
+  independiente del encendido actual.
+
+Google Maps con calles en Monitoreo:
+- Abre Capas y selecciona Google · Calles para ver el mapa público de Google.
+- Los marcadores, su simbología y las tarjetas de unidad permanecen encima.
+- Se actualiza la zona al terminar de mover o acercar el mapa.
+- Mapa y Satélite desactivan Google. Windy puede volver a superponerse.
+- Si Google no responde, sigue disponible el mapa base.
+
+Capas en Recorridos:
+- La barra superior muestra solo el nombre de la unidad y pantalla completa.
+  El intervalo consultado puede verse al pasar el puntero sobre el nombre.
+- Capas se encuentra dentro del mapa, abajo a la izquierda, igual que Monitoreo.
+- Incluye Mapa, Google Calles, Satélite y las seis capas de Windy al 85%.
+- El botón flotante Ver recorrido vuelve a encuadrar la ruta.
+
+Intervalo de actualización en Monitoreo:
+- Dentro del mapa, junto a Capas, puedes elegir 5s, 10s, 30s, 60s o 120s.
+- La opción — Pausado detiene las consultas automáticas. Al abrir la página
+  se consulta una vez para mostrar las unidades, aunque se conserve la pausa.
+- La elección se guarda en ese navegador y funciona en pantalla completa.
+- No se superponen solicitudes: el intervalo cuenta desde que termina la
+  consulta anterior. Ante un error se reintenta con el intervalo elegido.
+- Este ajuste controla la consulta de la aplicación; no reprograma la
+  frecuencia con que el equipo GPS envía sus reportes a Tracksolid.
+
+Seguimiento automático en Monitoreo:
+- Mientras la tarjeta de una unidad esté abierta, cada actualización centra
+  el mapa en su última posición GPS y conserva el nivel de zoom elegido.
+- El seguimiento también se recupera al volver a Monitoreo o cambiar el
+  tamaño del mapa. Se detiene al cerrar la tarjeta.
+- No se interpolan posiciones entre reportes ni se usan coordenadas inválidas.
+- Las posiciones nuevas dependen del intervalo de consulta y de los reportes
+  que el GPS haya enviado a Tracksolid.

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><script src="/static/hp-theme.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171c20"><title>Flotas | Logística HP</title>
+  <link rel="manifest" href="/manifest.json"><link rel="icon" type="image/svg+xml" href="/static/icons/logistica-hp.svg">
+  <link rel="apple-touch-icon" href="/static/icons/logistica-hp-180.png">
+  <link rel="stylesheet" href="/static/hp-shell.css"><link rel="stylesheet" href="/static/hp-navigation.css?v=responsive-google-20261214">
+  <link rel="stylesheet" href="/static/pwa-design.css"><link rel="stylesheet" href="/static/brand-identity.css?v=logo-20261214">
+  <link rel="stylesheet" href="/static/settings-menu.css?v=users-20261214"><link rel="stylesheet" href="/static/users.css?v=users-20261214">
+<link rel="stylesheet" href="/static/recorridos.css"><link rel="stylesheet" href="/static/flotas-page.css"></head>
+<body class="hp-app hp-users">
+  {% include 'hp_nav.html' %}
+  <div id="hpStatus" role="status" hidden></div>
+  <main class="users-page"><header class="users-heading"><div><span class="users-eyebrow">CONFIGURACIÓN</span><h1>Flotas por base</h1></div></header>
+{% include 'fleet_section.html' %}
+  </main>
+  <script>
+  let dispositivos=[];
+  async function cargarDispositivos() {
+    const response=await fetch('/api/flotas/dispositivos',{cache:'no-store'});
+    if(!response.ok)throw new Error('No se pudieron cargar los vehículos.');
+    dispositivos=(await response.json()).dispositivos;
+  }
+  </script>
+  <script src="/static/flotas.js"></script>
+  <script>cargarDispositivos().catch(()=>{document.getElementById('fleetManagerStatus').textContent='No se pudieron cargar los vehículos. Recarga para reintentar.';});</script>
+  <script src="/static/hp-shell.js"></script></body></html>

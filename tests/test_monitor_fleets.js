@@ -1,0 +1,23 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const events = {};
+let refreshes=0, fits=0;
+class Option { constructor(text,value) {this.text=text;this.value=value;} }
+const select={value:'',options:[],replaceChildren(...options){this.options=options;this.value='';},add(option){this.options.push(option);},addEventListener(name,fn){events[name]=fn;}};
+const box={hidden:true},card={hidden:false};
+const document={getElementById(id){return {monitorFleetFilter:box,monitorFleet:select,unitMapCard:card,buscar:{value:''}}[id];},addEventListener(name,fn){events[name]=fn;}};
+const window={fleetStore:{ready:true,items:[]}};
+const devices=[{imei:'1'},{imei:'2'}];
+const state={selected:{imei:'2'}};
+const scope={window,document,Option,Event:class {},dispositivos:devices,filtrarFlotaMonitor:()=>select.value?devices.filter(v=>v.imei==='1'):devices,mostrarLista(){refreshes++;},limpiarSeleccionMonitor(){card.hidden=true;state.selected=null;},actualizarFlotaVisual(){},actualizarMarcadoresMonitor(){},encuadrarVehiculos(){fits++;}};
+Object.defineProperty(scope,'dispositivoSeleccionado',{get(){return state.selected;},set(v){state.selected=v;}});
+require('node:vm').runInNewContext(fs.readFileSync('static/monitor-fleets.js','utf8'),scope);
+assert.equal(box.hidden,true);
+window.fleetStore.items=[{id:1,nombre:'Base vacía',vehiculos:[]}];events.fleetschanged();assert.equal(box.hidden,true);
+window.fleetStore.items.push({id:2,nombre:'Base Norte',vehiculos:[{imei:'1'}]});events.fleetschanged();assert.equal(box.hidden,false);assert.equal(select.options.length,2);
+select.value='2';events.change();assert.equal(card.hidden,true);assert.equal(state.selected,null);assert.equal(fits,1);
+state.selected={imei:'1'};card.hidden=false;events.fleetschanged();assert.equal(select.value,'2');assert.equal(card.hidden,false,'Una actualización de flotas conserva la selección');
+select.value='';events.change();assert.equal(state.selected,null,'Todas las unidades limpia la selección aunque la unidad siga visible');assert.equal(card.hidden,true);
+window.fleetStore.items=[];events.fleetschanged();assert.equal(select.value,'');assert.equal(box.hidden,true);
+assert.ok(refreshes>=6);
+console.log('Filtro verificado: sin flotas, flotas vacías, asignaciones, selección, cierre de tarjeta y eliminación de flota.');

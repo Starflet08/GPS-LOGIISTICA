@@ -1,0 +1,5 @@
+/* Animación durante la carga inicial y la actualización en segundo plano. */
+.control-page .sk { background:linear-gradient(90deg,var(--hp-raised) 25%,var(--hp-surface) 50%,var(--hp-raised) 75%); background-size:200% 100%; animation:sk-brillo 1.3s ease-in-out infinite; }
+.control-page .refresh-button[data-actualizando="1"] svg { animation:control-giro 1s linear infinite; }
+@keyframes control-giro { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) { .control-page .sk,.control-page .refresh-button[data-actualizando="1"] svg { animation:none; } }

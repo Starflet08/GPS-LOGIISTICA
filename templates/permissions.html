@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><script src="/static/hp-theme.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171c20"><title>Permisos por rol | Logística HP</title>
+  <link rel="manifest" href="/manifest.json"><link rel="icon" type="image/svg+xml" href="/static/icons/logistica-hp.svg">
+  <link rel="apple-touch-icon" href="/static/icons/logistica-hp-180.png">
+  <link rel="stylesheet" href="/static/hp-shell.css"><link rel="stylesheet" href="/static/hp-navigation.css?v=responsive-google-20261214">
+  <link rel="stylesheet" href="/static/pwa-design.css"><link rel="stylesheet" href="/static/brand-identity.css?v=logo-20261214">
+  <link rel="stylesheet" href="/static/settings-menu.css?v=users-20261214"><link rel="stylesheet" href="/static/users.css?v=users-20261214">
+</head>
+<body class="hp-app hp-users">
+  {% include 'hp_nav.html' %}
+  <div id="hpStatus" role="status" hidden></div>
+  <main class="users-page">
+    <header class="users-heading"><div><span class="users-eyebrow">CONFIGURACIÓN</span><h1>Permisos por rol</h1><p>Elige los módulos que cada rol puede ver y usar.</p></div><span class="users-admin-badge">Solo administradores</span></header>
+    <section class="users-card"><p>Los cambios se aplican al abrir un módulo o consultar sus datos. Usuarios y Permisos están reservados a administradores.</p>
+    <form id="permissionsForm" data-csrf="{{ session.hp_csrf }}">
+    <div class="permissions-scroll"><table class="permissions-table"><thead><tr><th scope="col">Módulo</th>{% for role,label in roles %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for module,label in modules.items() %}<tr><th scope="row">{{ label }}</th>{% for role,role_label in roles %}<td><input type="checkbox" data-role="{{ role }}" data-module="{{ module }}" aria-label="{{ role_label }}: {{ label }}" {% if permissions[role][module] %}checked{% endif %} {% if role == 'administrador' or module in ['usuarios','permisos'] %}disabled{% endif %}></td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+    <p id="permissionsStatus" role="status" aria-live="polite" hidden></p><div class="users-form-actions"><button type="submit" id="permissionsSave">Guardar permisos</button></div></form>
+    </section>
+  </main><script src="/static/permissions.js"></script><script src="/static/hp-shell.js"></script></body></html>

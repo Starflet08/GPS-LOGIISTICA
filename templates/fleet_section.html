@@ -1,0 +1,9 @@
+<section id="vistaFlotas" class="vista{% if fleet_standalone %} activa{% endif %}">
+    <div class="rec-heading"><div><h2>Flotas por base</h2><p>Escribe el nombre de cada base y asigna sus unidades. Cada vehículo puede pertenecer a una sola flota.</p></div></div>
+    <p id="fleetManagerStatus" class="fleet-manager-status" role="status"></p>
+    <div class="fleet-manager-layout">
+        <aside class="fleet-manager-list"><button id="newFleet" class="boton boton-verde" type="button">＋ Crear flota</button><label for="fleetBaseFilter">Buscar base</label><input id="fleetBaseFilter" type="text" placeholder="Nombre de la base"><div id="fleetList">Cargando flotas…</div></aside>
+        <main class="fleet-manager-editor">
+            <form id="fleetEditor"><h3 id="fleetEditorTitle">Crear flota</h3><label for="fleetName">Nombre de la base</label><input id="fleetName" type="text" maxlength="80" placeholder="Ej. Plaza Bugambilia" required><div class="fleet-editor-actions"><button type="submit" class="boton boton-verde">Guardar flota</button><button id="deleteFleet" type="button" class="boton" hidden>Eliminar flota</button></div></form>
+            <section id="fleetMembersSection" hidden><h3>Vehículos de la flota</h3><p class="muted">Solo puedes agregar vehículos sin flota. Quitar una unidad de aquí no elimina su GPS de Tracksolid.</p><form id="addFleetVehicle"><label for="availableFleetVehicle">Vehículo disponible</label><div class="fleet-add-row"><select id="availableFleetVehicle" required></select><button class="boton boton-verde" type="submit">Agregar vehículo</button></div></form><div id="fleetMembers"></div></section>
+        </main></div></section>

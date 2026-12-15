@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <script src="/static/hp-theme.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171c20">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Logística HP">
+  <link rel="manifest" href="/manifest.json"><link rel="icon" type="image/svg+xml" href="/static/icons/logistica-hp.svg">
+  <link rel="apple-touch-icon" href="/static/icons/logistica-hp-180.png">
+  <link rel="stylesheet" href="/static/pwa-design.css"><link rel="stylesheet" href="/static/brand-identity.css?v=logo-20261214"><link rel="stylesheet" href="/static/login-reference.css?v=login-both-20261214">
+  <title>HP Logística | Acceso</title>
+</head>
+<body class="hp-auth">
+  <main class="login-screen">
+    <section class="login-hero" aria-label="HP Logística">
+      <div class="login-reference-brand">HIGH<br>PERFORMANCE<small>LOGÍSTICA-HP · by Dev / Data Science Area</small></div>
+      <div class="login-hero-copy"><img class="login-logistics-icon" src="/static/icons/logistica-hp.svg" width="58" height="58" alt=""><small class="login-reference-kicker">PLATAFORMA DE CONTROL LOGÍSTICO</small>
+        <h1 class="login-reference-title">Logística HP</h1>
+        <p>Monitoreo GPS, servicios, vigencias y combustible en un mismo espacio de trabajo.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Control actualizado de unidades</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Alertas de mantenimiento y vigencias</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Trazabilidad operativa</li>
+        </ul>
+      </div>
+      <div class="login-confidential">Uso interno · High Performance</div>
+    </section>
+    <section class="login-side" aria-label="Acceso a la plataforma">
+      <button type="button" id="hpTheme" aria-label="Cambiar tema"></button>
+      <form class="login-card" id="loginForm" method="post" action="/login">
+        <img class="login-mark" src="/static/icons/logistica-hp.svg" width="46" height="46" alt="Logística HP"><small class="login-kicker">BIENVENIDO</small>
+        <h2>Iniciar sesión</h2>
+        <p>Ingresa tus credenciales para continuar.</p>
+        <label for="loginEmail">Correo electrónico</label>
+        <input id="loginEmail" name="user" type="email" autocomplete="username" placeholder="usuario@empresa.com" required>
+        <label for="loginPassword">Contraseña</label>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+        <button class="login-submit" type="submit">Ingresar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        <div class="login-error" id="loginError" role="alert">{{ error }}</div>
+        <div class="login-help">Acceso exclusivo para personal autorizado.</div>
+      </form>
+    </section>
+  </main>
+  <script>if(isSecureContext && 'serviceWorker' in navigator) navigator.serviceWorker.register('/service-worker.js').catch(console.warn);</script>
+</body>
+</html>

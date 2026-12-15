@@ -1,0 +1,16 @@
+.fleet-manager-layout { display:grid; grid-template-columns:260px minmax(0,1fr); gap:20px; align-items:start; }
+.fleet-manager-list,.fleet-manager-editor { min-width:0; border:1px solid var(--hp-line); border-radius:12px; padding:20px; background:var(--hp-surface); }
+.fleet-manager-list>button { width:100%; margin-bottom:20px; }
+.fleet-manager-layout label { display:block; margin:16px 0 8px; font-size:13px; }
+.fleet-manager-layout :is(input,select) { width:100%; min-height:46px; padding:10px; }
+.fleet-list-item { display:flex; flex-direction:column; gap:6px; width:100%; margin-top:10px; text-align:left; }
+.fleet-list-item.selected { border-color:var(--hp-accent); }
+.fleet-editor-actions,.fleet-add-row,.fleet-member { display:flex; gap:10px; margin-top:18px; align-items:center; flex-wrap:wrap; }
+.fleet-member { justify-content:space-between; padding:14px 0; border-top:1px solid var(--hp-line); }
+.fleet-member small { display:block; color:var(--hp-muted); margin-top:5px; }
+.fleet-manager-layout button { min-height:44px; padding:10px 14px; border:1px solid var(--hp-line); border-radius:8px; background:var(--hp-raised); color:var(--hp-text); cursor:pointer; }
+.fleet-manager-layout .boton-verde { background:var(--hp-action); color:#fff; }
+.fleet-manager-layout button:disabled { opacity:.6; cursor:wait; }
+.fleet-manager-status.error { color:var(--hp-danger); }
+#fleetMembersSection { margin-top:30px; }
+@media(max-width:750px) { .fleet-manager-layout { grid-template-columns:minmax(0,1fr); }.fleet-member,.fleet-add-row { align-items:stretch;flex-direction:column; } }

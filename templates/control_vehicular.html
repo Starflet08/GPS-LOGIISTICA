@@ -1,0 +1,3069 @@
+{% raw %}<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<script src="/static/hp-theme.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Control Vehicular</title>
+<style>
+.login-screen{position:fixed;inset:0;z-index:9999;display:grid;grid-template-columns:1fr 1fr;background:#24343b;color:#fff}
+.login-hero{position:relative;overflow:hidden;padding:38px 10%;display:flex;flex-direction:column;background:linear-gradient(145deg,#650b30,#7b123e 56%,#4f0927)}
+.login-hero:before{content:"";position:absolute;width:520px;height:520px;right:-220px;bottom:-280px;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 34px #ffffff08,0 0 0 70px #ffffff06,0 0 0 108px #ffffff04}
+.login-brand{position:relative;z-index:1;font-weight:800;font-size:20px;line-height:.95}.login-brand small{display:block;margin-top:9px;font-size:10px;font-weight:400}.login-hero-copy{position:relative;z-index:1;max-width:560px;margin:auto 0}.login-hero-copy>small,.login-kicker{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#ffcadb}.login-hero-copy h1{margin:20px 0 22px;font-size:clamp(38px,4vw,68px);line-height:.98;letter-spacing:-1.8px}.login-hero-copy p{max-width:470px;font-size:15px;line-height:1.6;color:#f8e9ef}.login-hero-copy ul{list-style:none;padding:0;margin:26px 0}.login-hero-copy li{margin:14px 0;font-size:14px}.login-hero-copy li:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:12px;border-radius:50%;background:#ffffff20}.login-confidential{position:relative;z-index:1;font-size:11px;color:#f4d7e2}.login-side{display:grid;place-items:center;padding:32px;background:#24343b}.login-card{width:min(100%,430px);padding:40px;border:1px solid #b4c2c855;border-radius:18px;background:#334a53;box-shadow:0 24px 70px #0e171c55}.login-mark{display:grid;place-items:center;width:46px;height:46px;margin-bottom:34px;border-radius:12px;background:#c51d55;font-weight:900}.login-card h2{margin:12px 0 8px;font-size:30px}.login-card>p{margin:0 0 28px;color:#c6d1d5;line-height:1.5}.login-card label{display:block;margin:14px 0 7px;font-size:12px;font-weight:700}.login-card input{width:100%;border:1px solid #aabcc333;border-radius:7px;padding:12px 13px;background:#405a64;color:#fff;font:inherit;outline:none}.login-card input:focus{border-color:#e6497b;box-shadow:0 0 0 3px #e6497b22}.login-options{display:flex;justify-content:space-between;align-items:center;margin:18px 0 22px;font-size:11px}.login-options label{display:flex;align-items:center;gap:6px;margin:0}.login-options input{width:auto}.login-options a{color:#ff9fba;font-weight:700;text-decoration:none}.login-submit{width:100%;border:0;border-radius:8px;padding:13px;background:#c51d55;color:#fff;font-weight:800;font-size:14px;cursor:pointer}.login-submit:hover{background:#dc2d68}.login-error{min-height:18px;margin-top:12px;color:#ffb5c8;font-size:12px}.login-demo{display:block;margin-top:14px;text-align:center;color:#b7c4c8;font-size:10px}.login-hidden{display:none!important}@media(max-width:800px){.login-screen{grid-template-columns:1fr;overflow:auto}.login-hero{min-height:390px;padding:28px 8%}.login-hero-copy{margin:48px 0 0}.login-hero-copy h1{font-size:40px}.login-side{min-height:560px;padding:24px}.login-card{padding:30px}}
+.login-logistics-icon{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;margin-bottom:20px;border:1px solid #ffffff55;border-radius:16px;background:#ffffff14;color:#fff}
+.login-side{background:#D7DDE1}
+.login-card{background:#FFFFFF;color:#27313a;border-color:#c5cdd3;box-shadow:0 24px 70px #24343b33}
+.login-card>p{color:#53616a}
+.login-card label{color:#27313a}
+.login-card input{background:#FFFFFF;color:#27313a;border-color:#c5cdd3}
+.login-options a{color:#650b30}
+.login-demo{color:#68747c}
+.login-submit{background:#650b30}
+.login-submit:hover{background:#4f0927}
+.login-mark{background:#650b30;color:#fff}
+.logout-button{border:1px solid #650b30;border-radius:6px;background:#fff;color:#650b30;padding:8px 12px;font-weight:700;cursor:pointer}
+.logout-button:hover{background:#650b30;color:#fff}
+.reports-button{border:1px solid #650b30;border-radius:6px;background:#650b30;color:#fff;padding:8px 12px;font-weight:700;cursor:pointer}
+.reports-button:hover{background:#4f0927}
+.reports-actions{display:flex;gap:8px;align-items:center}.reports-print{border:1px solid #fff;background:#fff;color:#650b30;border-radius:6px;padding:8px 12px;font-weight:800;cursor:pointer}.reports-print:hover{background:#f4d7e2}.reports-chart-list{display:grid;gap:9px}.reports-chart-row{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 70px;gap:9px;align-items:center;color:#36434c;font-size:11px;font-weight:700}.reports-chart-track{height:12px;background:#e9edef;border-radius:8px;overflow:hidden}.reports-chart-track i{display:block;height:100%;background:#1689cb;border-radius:8px}.reports-chart-empty{color:#68747c;font-style:italic}.reports-dashboard-title{margin:0 0 14px;color:#36434c;font-size:18px}
+@media print{body{background:#fff}.reports-overlay{position:static!important;display:block!important;background:#fff;padding:0}.reports-shell{min-height:0}.reports-head{print-color-adjust:exact;-webkit-print-color-adjust:exact}.reports-tabs,.reports-groups,.reports-actions{display:none!important}.reports-body{padding:12px;background:#fff;min-height:0}.reports-table-wrap,.reports-card,.report-kpi{box-shadow:none;break-inside:avoid}.reports-table-wrap{margin-top:12px}.reports-table{font-size:9px}.reports-table th{position:static}}
+.dashboard-nav{display:flex;gap:4px;align-items:center;margin:0 0 12px;padding:4px;border-bottom:1px solid #c5cdd3}.dashboard-nav button{border:0;border-bottom:3px solid transparent;background:transparent;color:#36434c;padding:9px 18px;font-weight:800;cursor:pointer}.dashboard-nav button.active{border-bottom-color:#650b30;color:#650b30}.dashboard-nav button:hover{background:#ffffff88}
+.reports-overlay{position:fixed;inset:0;z-index:9000;display:none;overflow:auto;background:#D7DDE1;padding:0}
+.reports-overlay.open{display:block}
+.reports-shell{width:100%;min-height:100vh;margin:0;background:#fff;border:0;border-radius:0;box-shadow:none;overflow:hidden}
+.reports-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;background:#650b30;color:#fff}
+.reports-head h2{margin:0;font-size:20px}.reports-head small{display:block;margin-top:4px;color:#f4d7e2}
+.reports-close{border:1px solid #ffffff88;border-radius:6px;background:transparent;color:#fff;padding:8px 12px;font-weight:700;cursor:pointer}.reports-close:hover{background:#ffffff18}
+.reports-groups{display:flex;gap:8px;flex-wrap:wrap;padding:14px 18px 0;background:#fff}.reports-group{border:1px solid #d5dbe0;border-radius:18px;background:#eef1f3;color:#36434c;padding:8px 14px;font-weight:700;cursor:pointer}.reports-group.active{background:#650b30;border-color:#650b30;color:#fff}.reports-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px 0;background:#fff}.reports-tab{border:1px solid #d5dbe0;border-radius:6px 6px 0 0;background:#eef1f3;color:#36434c;padding:9px 13px;font-weight:700;cursor:pointer}.reports-tab.active{background:#650b30;border-color:#650b30;color:#fff}.reports-controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;padding:14px 18px;background:#fff;border-top:1px solid #edf0f2}.reports-control{display:grid;gap:5px;color:#36434c;font-size:11px;font-weight:800}.reports-control select,.reports-control input{min-width:150px;padding:8px 10px;border:1px solid #cbd3d8;border-radius:6px;background:#fff;color:#36434c}.reports-control input{min-width:220px}.reports-clear{padding:8px 12px;border:1px solid #650b30;border-radius:6px;background:#fff;color:#650b30;font-weight:800;cursor:pointer}
+.reports-body{padding:24px;overflow:auto;background:#D7DDE1;min-height:calc(100vh - 132px)}.reports-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.report-kpi{background:#fff;border:1px solid #d5dbe0;border-radius:10px;padding:16px;box-shadow:0 2px 8px #24344716}.report-kpi small{display:block;color:#68747c;font-weight:700;text-transform:uppercase;letter-spacing:.4px}.report-kpi b{display:block;margin-top:8px;font-size:28px;color:#650b30}.report-kpi span{display:block;margin-top:4px;color:#53616a;font-size:11px}.reports-summary{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.reports-summary span{padding:7px 10px;border-radius:6px;background:#eef1f3;color:#36434c;font-size:12px;font-weight:700}.reports-insights{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,2fr);gap:14px;margin-bottom:18px}.reports-card{background:#fff;border:1px solid #d5dbe0;border-radius:10px;padding:16px;box-shadow:0 2px 8px #24344716}.reports-card h3{margin:0 0 14px;color:#36434c;font-size:15px}.report-bars{display:grid;gap:10px}.report-bar-row{display:grid;grid-template-columns:105px 1fr 34px;gap:8px;align-items:center;color:#36434c;font-size:11px;font-weight:700}.report-bar{height:10px;border-radius:8px;background:#e9edef;overflow:hidden}.report-bar i{display:block;height:100%;background:#650b30;border-radius:8px}.reports-table-wrap{background:#fff;border:1px solid #d5dbe0;border-radius:10px;padding:16px;box-shadow:0 2px 8px #24344716;overflow:auto}.reports-table-wrap h3{margin:0 0 12px;color:#36434c;font-size:15px}.reports-table{min-width:760px}.reports-table th{position:sticky;top:0;background:#36434c;color:#fff}.reports-table td{font-size:11px;max-width:240px;overflow:hidden;text-overflow:ellipsis}.reports-empty{text-align:center;padding:32px;color:#68747c;font-style:italic}@media(max-width:900px){.reports-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.reports-insights{grid-template-columns:1fr}}@media(max-width:560px){.reports-body{padding:14px}.reports-overview{grid-template-columns:1fr}.reports-head{align-items:flex-start;flex-direction:column}}
+:root{--wine:#650b30;--green:#39bd58;--blue:#1689cb;--red:#ed3038;--gray:#8a8d91;--amber:#ffb300;--line:#dfe2e5;--bg:#f5f6f7}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:12px Arial;color:#2d3035}.page{max-width:1600px;margin:auto;padding:0 18px 16px}header{height:76px;background:var(--wine);color:#fff;margin:0 -18px 15px;padding:10px 24px;display:grid;grid-template-columns:280px 1fr 210px;align-items:center;border-bottom:5px solid #777}header .brand{font-size:18px;font-weight:bold;line-height:1}header .brand small{display:block;font-size:10px;font-weight:normal;margin-top:6px}header .title{text-align:center;font-size:28px;font-weight:bold;letter-spacing:1px}header .title small{display:block;font-size:12px;letter-spacing:3px;font-weight:normal;margin-top:4px}header .date{justify-self:end;border:1px solid #fff8;border-radius:8px;padding:8px 12px;text-align:right;font-size:10px}header .date b{display:block;font-size:14px;margin-top:4px}.filters{text-align:right;margin:-5px 0 8px}.filters select{padding:6px;border:1px solid var(--line);border-radius:5px;background:#fff;margin-left:5px}.kpis{display:grid;grid-template-columns:1.1fr repeat(6,1fr);gap:10px;margin-bottom:13px}.kpi,.panel{background:#fff;border:1px solid var(--line);box-shadow:0 2px 6px #24344718;border-radius:8px}.kpi{min-height:74px;padding:11px;display:flex;align-items:center;gap:11px}.kpi .icon{width:42px;height:42px;border-radius:9px;background:#fafafa;display:grid;place-items:center;font-size:24px}.kpi b{display:block;font-size:25px;line-height:1}.kpi span{font-size:11px;line-height:1.15}.green b{color:#0c9d45}.amber b{color:#e99a00}.red b{color:#d92330}.bar-title{background:var(--wine);color:#fff;border-radius:7px 7px 0 0;padding:7px 12px;font-size:15px;font-weight:bold;display:flex;justify-content:space-between}.legend{font-size:11px;font-weight:normal}.legend i{width:11px;height:11px;border-radius:50%;display:inline-block;margin:0 4px 0 10px;vertical-align:-1px}.fleet{padding:9px 6px;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 7px 7px}.fleet-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.vehicle{border:1px solid var(--line);border-radius:5px;overflow:hidden}.unit{background:#707276;color:#fff;text-align:center;font-weight:bold;font-size:15px;padding:4px}.status{color:#fff;text-align:center;padding:4px;font-weight:bold}.available{background:var(--green)}.service{background:var(--blue)}.unavailable{background:var(--gray)}.vehicle-art{height:66px;display:grid;place-items:center;font-size:43px;background:linear-gradient(#fff,#f6f6f6)}.vehicle-art small{font-size:9px;display:block}.meta{padding:4px 6px}.meta div{display:grid;grid-template-columns:56px 1fr;border-bottom:1px solid #e5e5e5;padding:4px 2px}.meta b{font-weight:normal;color:#6e747b}.km{display:grid;grid-template-columns:1fr 1fr;margin:4px;border-top:1px solid #999;border-bottom:1px solid #999;text-align:center}.km div{padding:4px 1px}.km div+div{border-left:1px solid #ccc}.km b{display:block;font-size:14px}.progress{height:12px;background:#edf0f1;margin:5px;overflow:hidden;border-radius:3px}.progress span{display:block;height:100%;background:var(--green)}.progress .warn{background:var(--amber)}.progress .bad{background:var(--red)}.remain{text-align:center;font-weight:bold;padding:2px 0 8px}.remain.warn{color:#a56b00}.remain.bad{color:#c91d28}.bottom{display:grid;grid-template-columns:1.25fr 1.05fr 1fr;gap:12px;margin-top:13px}.panel{overflow:hidden}.body{padding:8px}.tabs{display:flex;gap:4px;margin-bottom:7px}.tab{flex:1;text-align:center;background:#eee;padding:7px 2px;border-radius:5px}.tab.active{background:var(--wine);color:#fff}table{width:100%;border-collapse:collapse}th{background:#f2f3f4;text-align:left;padding:5px;font-size:11px}td{padding:5px;border-bottom:1px solid #e2e4e6;white-space:nowrap}.badge{display:inline-block;border-radius:10px;padding:3px 8px;font-size:10px;font-weight:bold}.badge.red{background:#ff3d43;color:#fff}.badge.orange{background:#ff9016;color:#fff}.badge.yellow{background:#ffd400}.badge.green{background:#d8f3dc;color:#16833b}.barrow{display:grid;grid-template-columns:40px 1fr 55px;gap:5px;align-items:center;margin:8px 0;font-weight:bold}.bar{height:14px;background:#e9ecee;border-radius:3px;overflow:hidden}.bar span{display:block;height:100%}.donut-wrap{display:flex;gap:18px;align-items:center;padding:12px 15px}.donut{width:105px;height:105px;border-radius:50%;background:conic-gradient(var(--green) 0 71%,var(--blue) 71% 100%);position:relative;display:grid;place-items:center}.donut:after{content:"";position:absolute;width:60px;height:60px;border-radius:50%;background:#fff}.donut b,.donut small{z-index:1;position:absolute}.donut b{font-size:18px}.donut small{margin-top:29px;font-size:9px}.status-list{line-height:2}.status-list i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.status-list b{float:right;margin-left:18px}@media(max-width:1200px){.kpis{grid-template-columns:repeat(4,1fr)}.fleet-grid{grid-template-columns:repeat(4,1fr)}.bottom{grid-template-columns:1fr 1fr}.bottom>div:last-child{grid-column:1/-1}}@media(max-width:760px){header{height:auto;grid-template-columns:1fr;text-align:center;gap:9px}.date{justify-self:center!important}.kpis,.fleet-grid,.bottom{grid-template-columns:1fr}.bottom>div:last-child{grid-column:auto}.page{padding:0 8px 12px}}
+</style>
+<style>
+html,body{width:100%;min-height:100%;overflow-x:hidden}
+body{background:#D7DDE1;color:#27313a;font-size:13px}
+.page{width:100%;max-width:none;margin:0;padding:0 24px 28px}
+header{height:88px;margin:0 -24px 20px;padding:12px 34px;grid-template-columns:minmax(220px,300px) minmax(0,1fr) minmax(190px,230px);border-bottom:4px solid #8e9195;box-shadow:0 4px 14px #1f293718}
+header .brand{font-size:20px;letter-spacing:.4px}
+header .brand small{font-size:11px;letter-spacing:.1px}
+header .title{font-size:clamp(24px,2.5vw,36px);line-height:1.05}
+header .title small{font-size:clamp(10px,1vw,13px);letter-spacing:clamp(1px,.25vw,4px)}
+header .date{font-size:11px;padding:10px 14px;background:#4e0825aa}
+header .date b{font-size:15px}
+.filters{margin:0 0 12px;display:flex;justify-content:flex-end;align-items:center;gap:8px;color:#5d6872;font-weight:600}
+.filters select{min-width:120px;padding:8px 28px 8px 10px;border-color:#cbd2d8;box-shadow:0 1px 2px #2434470d}
+.kpis{grid-template-columns:repeat(6,minmax(145px,1fr));gap:12px;margin-bottom:18px}
+.kpi{min-height:88px;padding:14px 16px;border:0;box-shadow:0 4px 12px #24344714;transition:transform .15s ease,box-shadow .15s ease}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 7px 18px #24344720}
+.kpi .icon{width:46px;height:46px;font-size:25px;background:#f4f6f8}
+.kpi b{font-size:29px}
+.kpi span{font-size:12px;color:#56616b}
+.bar-title{min-height:42px;padding:10px 15px;border-radius:8px 8px 0 0;letter-spacing:.15px;box-shadow:0 2px 6px #24344712}
+.legend{font-size:12px}
+.fleet{padding:12px 10px;border-radius:0 0 8px 8px;box-shadow:0 4px 12px #24344712}
+.fleet-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.vehicle{background:#fff;border-color:#d7dde2;box-shadow:0 2px 7px #24344710;transition:transform .15s ease,box-shadow .15s ease}
+.vehicle:hover{transform:translateY(-3px);box-shadow:0 7px 18px #24344720}
+.unit{padding:6px;font-size:16px;letter-spacing:.4px}
+.status{padding:6px;font-size:12px}
+.vehicle-art{height:82px;font-size:48px}
+.meta{padding:7px 8px 3px}
+.meta div{padding:5px 2px}
+.km{margin:6px;border-color:#c1c7cc}
+.progress{height:10px;margin:7px 6px 5px}
+.remain{padding:3px 0 10px;font-size:12px}
+.bottom{grid-template-columns:minmax(0,1.25fr) minmax(0,1.05fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.panel{border:0;box-shadow:0 4px 12px #24344714}
+.body{padding:10px}
+.tabs{gap:6px;margin-bottom:9px}
+.tab{padding:8px 4px;color:#5b646c}
+th{padding:7px 6px;font-size:11px;color:#5c6670}
+td{padding:7px 6px}
+.barrow{grid-template-columns:44px minmax(0,1fr) 62px;margin:10px 0}
+.donut-wrap{padding:18px}
+.small-note{font-size:11px;color:var(--hp-muted);padding:10px 2px}
+@media(max-width:1400px){.kpis{grid-template-columns:repeat(3,minmax(180px,1fr))}.fleet-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.page{padding:0 14px 20px}header{margin:0 -14px 16px;padding:12px 20px;grid-template-columns:1fr 1.3fr 180px}.bottom{grid-template-columns:1fr 1fr}.bottom>div:last-child{grid-column:1/-1}}
+@media(max-width:620px){header{margin:0 -14px 14px;grid-template-columns:1fr;height:auto;padding:16px;text-align:center;gap:12px}header .date{justify-self:center}.filters{justify-content:flex-start;flex-wrap:wrap}.kpis,.fleet-grid,.bottom{grid-template-columns:1fr}.bottom>div:last-child{grid-column:auto}.bar-title{font-size:13px}.legend{display:none}}
+.activity-tab{margin-top:10px;background:#fff;border:1px solid #d8dee3;border-radius:7px;box-shadow:0 2px 7px #24344710;overflow:hidden}
+.activity-toggle{width:100%;border:0;background:#fff;color:var(--wine);padding:11px 15px;text-align:left;font-weight:700;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.activity-toggle:hover{background:#faf5f7}.activity-toggle .chevron{font-size:18px;transition:transform .2s ease}.activity-toggle.open .chevron{transform:rotate(180deg)}
+.activity-content{display:none;border-top:1px solid #e3e7ea;padding:12px}.activity-content.open{display:block}.activity-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.activity-card{border:1px solid #dfe4e8;border-radius:7px;padding:11px;background:#fbfcfd}.activity-card h3{margin:0 0 8px;color:var(--wine);font-size:14px}.activity-card p{margin:5px 0;color:#5e6871}.activity-card b{color:#29343c}.activity-empty{color:#75808a;font-style:italic}.activity-status{display:inline-block;border-radius:12px;padding:4px 8px;font-weight:700;font-size:10px;color:#fff}.activity-status.available{background:var(--green)}.activity-status.service{background:var(--blue)}.activity-status.unavailable{background:var(--gray)}.activity-fields{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e1e5e8;margin-top:8px;padding-top:6px}.activity-field{padding:5px 4px;border-bottom:1px solid #edf0f2}.activity-field small{display:block;color:#78838c;font-size:10px}.activity-field strong{display:block;color:#29343c;font-size:12px;margin-top:2px}
+.live-status{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:4px 8px;border-radius:12px;background:#e7f8ed;color:#16833b;font-size:10px;font-weight:700}.live-status.offline{background:#ffe3e5;color:#b31f2a}.live-status i{width:7px;height:7px;border-radius:50%;background:currentColor}.refresh-button{border:0;border-radius:5px;background:var(--wine);color:#fff;padding:8px 12px;font-weight:700;cursor:pointer}.refresh-button:hover{background:#7a123e}.panel-link{border:0;background:transparent;color:#fff;font-weight:700;font-size:11px;cursor:pointer;padding:0}.panel-link:hover{text-decoration:underline}.tabs .tab{border:0;cursor:pointer;font:inherit}.empty-row{text-align:center;color:#74808a;font-style:italic;padding:16px}.fuel-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #e4e7e9}.fuel-controls select{padding:5px;border:1px solid var(--line);border-radius:5px;background:#fff}.fuel-controls strong{color:var(--wine);font-size:12px;white-space:nowrap}
+@media(max-width:1100px){.activity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.activity-grid{grid-template-columns:1fr}}
+</style><style>.status.assigned{background:#00a6a6}.activity-status.assigned{background:#00a6a6}.status.inuse{background:var(--amber);color:#4b3200}.activity-status.inuse{background:var(--amber);color:#4b3200}.status.taller{background:#7b4ab5}.activity-status.taller{background:#7b4ab5}header .date{min-width:190px;text-align:center;transform:translateY(-6px);padding:6px 12px}header .date b{margin-top:2px;line-height:1.1}.live-status{margin:4px 0 0;justify-content:center}.bottom{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.bottom>.panel{height:100%;min-width:0}.bottom>div{min-width:0;display:flex;flex-direction:column;gap:12px}.bottom>div>.panel{flex:1;min-height:0;margin-top:0!important}.bottom .body{min-height:0;overflow:auto}@media(max-width:900px){.bottom{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.bottom{grid-template-columns:1fr}.bottom>div>.panel{flex:none}}</style><link rel="manifest" href="/manifest.json"><link rel="icon" type="image/svg+xml" href="/static/icons/logistica-hp.svg"><meta name="theme-color" content="#500d29"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="/static/icons/logistica-hp-180.png"><link rel="stylesheet" href="/static/hp-shell.css"><link rel="stylesheet" href="/static/hp-navigation.css?v=responsive-google-20261214"><link rel="stylesheet" href="/static/pwa-design.css"><link rel="stylesheet" href="/static/settings-menu.css?v=users-20261214"><link rel="stylesheet" href="/static/brand-identity.css?v=logo-20261214"><link rel="stylesheet" href="/static/vehicle-cutouts.css?v=transparent-20261214"><link rel="stylesheet" href="/static/control-loading.css?v=control-fast-20261214">
+</head><body class="hp-app hp-control">{% endraw %}{% include "hp_nav.html" %}{% raw %}<div id="hpStatus" role="status" hidden></div><main class="page control-page">
+<header class="control-heading"><div><h1>Control vehicular</h1><p>Disponibilidad, servicios y vigencias de tu flotilla.</p></div><div class="date"><span>Última lectura</span><b id="updateDate">Preparando tablero</b><span class="live-status" id="liveStatus"><i></i>Conectando</span></div></header>
+<div class="filters"><div class="filters-group"><span class="filters-label">Filtrar tablero</span><label>Unidad <select id="unit"><option value="">Todas</option></select></label><label>Estado <select id="state"><option value="">Todos</option><option value="Disponible">Disponible</option><option value="En servicio">Servicio Agencia</option><option value="Taller">Taller</option><option value="Asignada">Asignada</option><option value="Asignada 1">Asignada 1</option><option value="En uso">En uso</option><option value="No disponible">No disponible</option></select></label><button class="filters-clear" id="clearFilters" type="button" hidden>✕ Quitar filtros</button></div><div class="filters-actions" id="filterActions"><span class="refresh-cadence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Cada minuto</span><button class="refresh-button" id="refreshButton" type="button">↻ Actualizar</button></div></div>
+<section class="kpis" id="kpis"></section>
+<section><div class="bar-title">▣ &nbsp; FLOTILLA DE VEHÍCULOS <span class="legend"><i style="background:var(--green)"></i>Disponible <i style="background:var(--blue)"></i>Servicio Agencia <i style="background:#7b4ab5"></i>Taller <i style="background:#00a6a6"></i>Asignada <i style="background:var(--amber)"></i>En uso <i style="background:var(--gray)"></i>No disponible</span></div><div class="fleet"><div class="fleet-grid" id="fleet"></div></div><div class="activity-tab"><button class="activity-toggle" id="activityToggle" type="button"><span>Ver actividad de cada vehículo</span><span class="chevron">⌄</span></button><div class="activity-content" id="activityContent"><div class="activity-grid" id="activityGrid"></div></div></div></section>
+<section class="bottom"><div class="panel"><div class="bar-title">♟ &nbsp; PRÓXIMAS ALERTAS <button class="panel-link" data-expand="alerts">Ver todas →</button></div><div class="body"><div class="tabs" id="alertTabs"><button class="tab active" data-alert-filter="all">Todas</button><button class="tab" data-alert-filter="service">Servicios</button><button class="tab" data-alert-filter="insurance">Seguros</button><button class="tab" data-alert-filter="gps">GPS/SIM</button><button class="tab" data-alert-filter="card">Tarjetas</button></div><table><thead><tr><th>Estado</th><th>Unidad</th><th>Concepto</th><th>Vence</th><th>Cuándo</th></tr></thead><tbody id="alerts"></tbody></table></div></div><div><div class="panel"><div class="bar-title">⛽ &nbsp; RECARGAS DE COMBUSTIBLE</div><div class="body" id="fuelLoads"><div class="fuel-controls"><label>Unidad <select id="fuelUnitFilter"><option value="">Todas</option></select></label><strong id="fuelTotal">Total: 0</strong></div><div class="activity-empty">Cargando recargas…</div></div></div><div class="panel" style="margin-top:12px"><div class="bar-title">⚒ &nbsp; KILOMETRAJE: PRÓXIMO SERVICIO</div><div class="body" id="bars"></div></div></div><div><div class="panel"><div class="bar-title">▣ &nbsp; VIGENCIA DE TARJETAS DE COMBUSTIBLE <button class="panel-link" data-expand="cards">Ver todas →</button></div><div class="body"><table><thead><tr><th>Tarjeta</th><th>Vence</th><th>Cuándo</th><th>Estatus</th></tr></thead><tbody id="cards"></tbody></table></div></div><div class="panel" style="margin-top:12px"><div class="bar-title">♨ &nbsp; VIGENCIA SIM / LICENCIA GPS <button class="panel-link" data-expand="connectivity">Ver todas →</button></div><div class="body"><table><thead><tr><th>Unidad</th><th>SIM vence</th><th>Cuándo</th><th>GPS vence</th><th>Cuándo</th></tr></thead><tbody id="connectivity"></tbody></table></div></div></div></section>
+<div class="small-note" role="status">Conectando con Google Sheets…</div></main>
+<style>
+.status.assigned-one,.activity-status.assigned-one{background:#8b5e34;color:#fff}
+.refresh-button:disabled{opacity:.7;cursor:wait}
+.kpi span{color:#27313a}
+.vehicle-art{height:86px;padding:4px 6px;background:linear-gradient(145deg,#eef1f3,#dfe4e8);border:0;border-radius:0;outline:0;box-shadow:none;overflow:hidden;display:grid;place-items:center}
+.vehicle-art img{display:block;width:80%;height:80%;object-fit:contain;background:transparent;border:0;border-radius:0;outline:0;mix-blend-mode:multiply;filter:none;transition:transform .2s ease}
+.vehicle.overdue{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 0 0 4px #ed303826,0 4px 12px #24344720}
+.vehicle.overdue .unit{background:#b91f2a}
+.unit{line-height:18px;height:30px;display:flex;align-items:center;justify-content:center;gap:4px}
+.barrow>span{text-align:center}
+.bar-title .section-title-text{flex:1;text-align:center}
+.bar-title .legend,.bar-title .panel-link{flex:0 0 auto}
+.meta div{grid-template-columns:1fr 1fr;text-align:center}
+.meta b,.meta span{display:block;text-align:center}
+.km div{text-align:center}
+.vehicle:hover .vehicle-art img{transform:scale(1.04)}
+.activity-card-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.activity-card-head img{width:68px;height:40px;object-fit:contain;background:transparent;border-radius:6px;mix-blend-mode:multiply;filter:drop-shadow(0 2px 2px #1d273022)}
+.activity-card h3{margin:0}
+/* Filtros a la izquierda, acciones a la derecha */
+.filters{justify-content:space-between;flex-wrap:wrap;gap:10px}
+.filters-group,.filters-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filters-group label{display:flex;align-items:center;gap:4px}
+.filters-label{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#650b30}
+.filters-clear{border:1px solid #c5cdd3;border-radius:6px;background:#fff;color:#36434c;padding:7px 10px;font-weight:700;cursor:pointer}
+.filters-clear:hover{border-color:#650b30;color:#650b30}
+.filters select.activo{border-color:#650b30;box-shadow:0 0 0 2px #650b3022}
+/* KPIs: vencidos y por vencer por separado; clic filtra las alertas */
+.kpi{cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.kpi:focus-visible{outline:3px solid #650b3055;outline-offset:2px}
+.kpi.green b{color:#16833b}
+.kpi small{display:block;margin-top:3px;font-size:11px;color:#5d6872}
+.kpi small span{font-size:inherit;color:inherit}
+.kpi small .v{color:#c91d28;font-weight:700}
+.kpi small .p{color:#a56b00;font-weight:700}
+.kpi.selected{box-shadow:0 0 0 2px #650b30,0 4px 12px #24344714}
+/* Tarjeta de vehículo: quién lo tiene y qué está haciendo */
+.vehicle-who{display:grid;gap:4px;padding:7px 9px;background:#f7f1f4;border-bottom:1px solid #eadde3;font-size:11px;line-height:1.3}
+.vehicle-who div{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:baseline;gap:6px;min-width:0}
+.vehicle-who small{color:#7a6670;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.vehicle-who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#2d3035}
+.vehicle-who .vacio{color:#8a8d91;font-weight:400;font-style:italic}
+.meta span.bad{color:#c91d28;font-weight:700}
+.meta span.warn{color:#a56b00;font-weight:700}
+/* Alertas, tarjetas y SIM/GPS */
+.badge.amber{background:#ffd400;color:#3d3000}
+.cuando-vencida{color:#c91d28;font-weight:700}
+.cuando-pronto{color:#a56b00;font-weight:700}
+.alerts-note{margin:8px 2px 0;color:#68747c;font-size:11px}
+.alerts-ok{padding:18px 8px;text-align:center;color:#16833b;font-weight:700}
+/* Kilometraje para el próximo servicio */
+.km-nota{margin:0 0 4px;color:#68747c;font-size:11px}
+.barrow.km-row{grid-template-columns:44px minmax(0,1fr) 128px}
+.barrow.km-row>span:last-child{text-align:right;font-size:11px;white-space:nowrap}
+.barrow.km-row .bad{color:#c91d28}.barrow.km-row .warn{color:#a56b00}
+/* Recargas */
+.fuel-controls strong{white-space:normal;text-align:right;line-height:1.3}
+.fuel-controls strong small{display:block;font-weight:400;color:#68747c;font-size:10px}
+.fuel-scroll{overflow:auto;max-height:230px}
+.small-note:empty{display:none}
+/* Carga inicial */
+.sk{display:block;border-radius:5px;background:linear-gradient(90deg,#e6eaed 25%,#f4f6f7 50%,#e6eaed 75%);background-size:200% 100%;animation:sk-brillo 1.3s ease-in-out infinite}
+.sk-col{display:grid;gap:7px;flex:1;min-width:0}
+.sk-kpi{cursor:default}
+.sk-kpi:hover,.sk-vehicle:hover{transform:none}
+.sk-vehicle{display:grid;gap:6px;padding-bottom:8px}
+.sk-vehicle>.sk{border-radius:0}
+.sk-meta{padding:4px 8px}
+@keyframes sk-brillo{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.live-status.cached{background:#fff4d6;color:#8a5a00}
+@media(max-width:620px){.vehicle-art{height:96px}.vehicle-art img{width:82%;height:82%}.activity-card-head img{width:78px;height:46px}}
+</style>
+{% endraw %}<script id="controlInitialData" type="application/json">{{ control_initial_data | tojson }}</script>{% raw %}
+<script src="/static/control-refresh.js?v=control-fast-20261214"></script>
+<script>
+const API_URL = "/api/control-vehicular";
+const DB_REFRESH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 7a7 7 0 0 1 11.6-1L20 9M4 15l2.3 3A7 7 0 0 0 18 17"/></svg>';
+let dbRevision = '', controlRefresh;
+
+const VEHICLE_IMAGES = {
+  "U-01": "/static/control/assets/vehicles/cutouts/l200.png",
+  "U-02": "/static/control/assets/vehicles/cutouts/l200.png",
+  "U-03": "/static/control/assets/vehicles/cutouts/outlander.png",
+  "U-04": "/static/control/assets/vehicles/cutouts/l200.png",
+  "U-05": "/static/control/assets/vehicles/cutouts/ignis.png",
+  "U-06": "/static/control/assets/vehicles/cutouts/l200.png",
+  "U-07": "/static/control/assets/vehicles/cutouts/hilux.png"
+};
+
+
+let datosDashboard = {
+  flotilla: [],
+  alertas: [],
+  simGps: [],
+  tarjetas: [],
+  mantenimiento: [],
+  cargas: [],
+  cargasResumen: [],
+  kpis: [],
+  estados: [],
+  reportes: []
+};
+
+let filtroAlertas = "all";
+let fuelUnitSeleccionada = "";
+const mostrarTodo = {
+  alerts: false,
+  cards: false,
+  connectivity: false
+};
+
+
+const $ = id =>
+  document.getElementById(id);
+
+
+function convertirObjetos(matriz) {
+  if (!matriz || matriz.length < 2) {
+    return [];
+  }
+
+  const encabezados = matriz[0];
+
+  return matriz
+    .slice(1)
+    .filter(fila =>
+      fila.some(valor =>
+        String(valor).trim() !== ""
+      )
+    )
+    .map(fila => {
+      const objeto = {};
+
+      encabezados.forEach((encabezado, indice) => {
+        if (encabezado) {
+          objeto[String(encabezado).trim()] =
+            fila[indice] ?? "";
+        }
+      });
+
+      return objeto;
+    });
+}
+
+function convertirBloquesReporte(fuente) {
+  if (!fuente) {
+    return {};
+  }
+
+  if (Array.isArray(fuente)) {
+    return { Reportes: convertirObjetos(fuente) };
+  }
+
+  return Object.entries(fuente).reduce((bloques, [nombre, matriz]) => {
+    bloques[nombre] = convertirBloqueConTitulo(nombre, matriz);
+    return bloques;
+  }, {});
+}
+
+// Los bloques de la hoja Reportes llegan como [titulo], [encabezados de QUERY opcionales], datos...
+// sin encabezados reales; se nombran las columnas según su contenido.
+function convertirBloqueConTitulo(nombre, matriz) {
+  if (!matriz || matriz.length < 2) {
+    return [];
+  }
+
+  const celdasLlenas = fila => (fila || []).filter(valor => String(valor ?? "").trim() !== "").length;
+
+  if (celdasLlenas(matriz[0]) !== 1) {
+    return convertirObjetos(matriz);
+  }
+
+  const filas = matriz.slice(1).filter(fila => celdasLlenas(fila));
+  let encabezadoQuery = [];
+
+  if (filas.length && filas[0].some(valor => /\(\)$/.test(String(valor).trim()))) {
+    encabezadoQuery = filas.shift();
+  }
+
+  const nombreNormalizado = textoNormalizado(nombre);
+  const metrica = nombreNormalizado.includes("carga")
+    ? "CARGA_TARJETA"
+    : (nombreNormalizado.includes("km") ? "KM_RECORRIDOS" : "VALOR");
+  const totalColumnas = Math.max(0, ...filas.map(fila => fila.length));
+  const usadas = [...Array(totalColumnas).keys()].filter(i =>
+    filas.some(fila => String(fila[i] ?? "").trim() !== "")
+  );
+  const esFecha = valor => /^\d{1,2}[-\/]\d{1,2}[-\/]\d{2,4}$/.test(valor) || /^\d{4}-\d{2}-\d{2}/.test(valor);
+
+  const encabezados = usadas.map((i, posicion) => {
+    const query = textoNormalizado(encabezadoQuery[i] || "");
+    const valores = filas.map(fila => String(fila[i] ?? "").trim()).filter(Boolean);
+
+    if (posicion === 0) return "UNIDAD";
+    if (query.startsWith("year")) return "AÑO";
+    if (query.startsWith("month")) return "MES";
+    if (query.startsWith("week")) return "SEMANA";
+    if (valores.every(esFecha)) return "FECHA";
+    if (posicion === usadas.length - 1) return metrica;
+    if (valores.every(valor => /^(19|20)\d{2}$/.test(valor))) return "AÑO";
+    if (nombreNormalizado.includes("semana")) return "SEMANA";
+    if (nombreNormalizado.includes("mes")) return "MES";
+    return "COLUMNA_" + (posicion + 1);
+  });
+
+  const dosDigitos = valor => String(valor).padStart(2, "0");
+
+  return filas.map(fila => {
+    const objeto = {};
+    usadas.forEach((i, posicion) => {
+      objeto[encabezados[posicion]] = fila[i] ?? "";
+    });
+
+    const anio = Number(objeto.AÑO);
+    if (!objeto.FECHA && anio) {
+      if (objeto.MES !== undefined && objeto.MES !== "") {
+        // month() de QUERY es base 0
+        objeto.MES = Number(objeto.MES) + 1;
+        objeto.FECHA = `01-${dosDigitos(objeto.MES)}-${anio}`;
+      } else if (objeto.SEMANA !== undefined && objeto.SEMANA !== "") {
+        const inicio = new Date(anio, 0, 1 + (Number(objeto.SEMANA) - 1) * 7);
+        inicio.setDate(inicio.getDate() - ((inicio.getDay() + 6) % 7));
+        objeto.FECHA = `${dosDigitos(inicio.getDate())}-${dosDigitos(inicio.getMonth() + 1)}-${inicio.getFullYear()}`;
+      }
+    }
+
+    return objeto;
+  });
+}
+
+
+function numero(valor) {
+  if (
+    valor === null ||
+    valor === undefined ||
+    valor === ""
+  ) {
+    return 0;
+  }
+
+  let texto = String(valor)
+    .trim()
+    .replace(/\s/g, "")
+    .replace(/[^0-9,.-]/g, "");
+
+  if (!texto) {
+    return 0;
+  }
+
+  const ultimaComa = texto.lastIndexOf(",");
+  const ultimoPunto = texto.lastIndexOf(".");
+
+  if (ultimaComa >= 0 && ultimoPunto >= 0) {
+    if (ultimaComa > ultimoPunto) {
+      texto = texto.replace(/\./g, "").replace(",", ".");
+    } else {
+      texto = texto.replace(/,/g, "");
+    }
+  } else if (ultimaComa >= 0) {
+    const decimales = texto.length - ultimaComa - 1;
+    texto = decimales === 3
+      ? texto.replace(/,/g, "")
+      : texto.replace(",", ".");
+  }
+
+  return Number(texto) || 0;
+}
+
+
+function formatoNumero(valor) {
+  return numero(valor).toLocaleString("es-MX");
+}
+
+
+function escapeHtml(valor) {
+  return String(valor ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+
+function textoNormalizado(valor) {
+  return String(valor ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+
+function claveUnidadRegistro(registro) {
+  return Object.keys(registro || {}).find(clave => {
+    const nombre = textoNormalizado(clave);
+    return nombre.includes("unidad") ||
+      nombre.includes("vehiculo") ||
+      nombre === "id";
+  });
+}
+
+
+function coincideUnidadRegistro(registro, unidadSeleccionada) {
+  if (!unidadSeleccionada) {
+    return true;
+  }
+
+  const clave = claveUnidadRegistro(registro);
+
+  return !clave ||
+    tdUnidad(registro[clave]) === tdUnidad(unidadSeleccionada);
+}
+
+
+function valorVerdadero(valor) {
+  return ["true", "1", "si", "sí", "x", "activo", "activa"].includes(
+    textoNormalizado(valor)
+  );
+}
+
+
+function normalizarEstado(valor) {
+  const estado = textoNormalizado(valor);
+
+  if (estado.includes("servicio")) {
+    return "En servicio";
+  }
+
+  if (estado.includes("en uso") || estado.includes("usando")) {
+    return "En uso";
+  }
+
+  if (estado.includes("asign")) {
+    return "Asignada";
+  }
+
+  if (estado.includes("taller")) {
+    return "Taller";
+  }
+
+  if (estado === "disponible" || estado === "disponibles") {
+    return "Disponible";
+  }
+
+  if (estado.includes("asign")) {
+    return "Asignada";
+  }
+
+  if (
+    estado.includes("no disponible") ||
+    estado.includes("sinies")
+  ) {
+    return "No disponible";
+  }
+
+  return String(valor ?? "").trim();
+}
+
+
+function aplicarEstadosBZCC() {
+  const filas = datosDashboard.estados || [];
+  const mapaEstados = new Map();
+
+  filas.forEach(fila => {
+    const claves = Object.keys(fila);
+    const claveUnidad = claves.find(clave => {
+      const nombre = textoNormalizado(clave);
+      return (
+        nombre.includes("unidad") ||
+        nombre.includes("vehiculo") ||
+        nombre === "id"
+      );
+    });
+
+    if (!claveUnidad) {
+      return;
+    }
+
+    const unidad = String(fila[claveUnidad] ?? "").trim();
+
+    if (!unidad) {
+      return;
+    }
+
+    const claveEstado = claves.find(clave => {
+      const nombre = textoNormalizado(clave);
+      return (
+        nombre.includes("estado") ||
+        nombre.includes("status") ||
+        nombre.includes("situacion")
+      );
+    });
+
+    let estado = claveEstado
+      ? normalizarEstado(fila[claveEstado])
+      : "";
+
+    if (!estado) {
+      const claveServicio = claves.find(clave =>
+        textoNormalizado(clave).includes("en servicio")
+      );
+
+      const claveDisponible = claves.find(clave =>
+        textoNormalizado(clave) === "disponible"
+      );
+
+      if (
+        claveServicio &&
+        valorVerdadero(fila[claveServicio])
+      ) {
+        estado = "En servicio";
+      } else if (
+        claveDisponible &&
+        valorVerdadero(fila[claveDisponible])
+      ) {
+        estado = "Disponible";
+      }
+    }
+
+    // En BZ:CC, "Asignada" puede venir dentro de Usuario
+    // u otra columna de actividad, no necesariamente en Estado.
+    if (
+      filaValoresContienen(fila, "en uso") ||
+      filaValoresContienen(fila, "usando")
+    ) {
+      estado = "En uso";
+    } else if (filaValoresContienen(fila, "asignada 1")) {
+      estado = "Asignada 1";
+    } else if (filaValoresContienen(fila, "asign")) {
+      estado = "Asignada";
+    } else if (filaValoresContienen(fila, "taller")) {
+      estado = "Taller";
+    } else if (filaValoresContienen(fila, "servicio")) {
+      estado = "En servicio";
+    }
+
+    if (estado) {
+      mapaEstados.set(unidad, estado);
+    }
+  });
+
+  datosDashboard.flotilla.forEach(unidad => {
+    const clavesUnidad = [
+      unidad.UNIDAD_ID,
+      unidad.UNIDAD,
+      unidad.ID,
+      unidad.VEHICULO
+    ].map(valor => String(valor ?? "").trim()).filter(Boolean);
+
+    const estadoNuevo = clavesUnidad
+      .map(clave => mapaEstados.get(clave))
+      .find(Boolean);
+
+    if (estadoNuevo) {
+      unidad.ESTADO_UNIDAD = estadoNuevo;
+    }
+  });
+}
+
+
+function etiquetaEstado(estado) {
+  if (estado === "Asignada 1") {
+    return "Asignada 1";
+  }
+
+  if (estado === "Asignada") {
+    return "Asignada";
+  }
+
+  if (estado === "En uso") {
+    return "En uso";
+  }
+
+  if (estado === "En servicio") {
+    return "Servicio Agencia";
+  }
+
+  return estado;
+}
+
+
+function filaValoresContienen(fila, texto) {
+  // PROGRAMA es texto libre (p. ej. "Servicio de los 80,000"), no debe cambiar el estado
+  return Object.entries(fila).some(([clave, valor]) =>
+    !textoNormalizado(clave).includes("programa") &&
+    textoNormalizado(valor).includes(texto)
+  );
+}
+
+
+// El servidor conserva la última lectura; no se guardan datos operativos en el navegador.
+
+// Bloques grises animados con la forma del tablero, para la primera visita (sin datos guardados)
+function dbPintarCargando() {
+  const bloque = (alto, ancho = "100%") => `<span class="sk" style="height:${alto}px;width:${ancho}"></span>`;
+  const repetir = (veces, html) => Array.from({ length: veces }, () => html).join("");
+  const filas = (veces, columnas) => repetir(veces, `<tr>${repetir(columnas, `<td>${bloque(10, "80%")}</td>`)}</tr>`);
+
+  if ($("kpis")) {
+    $("kpis").innerHTML = repetir(6, `<div class="kpi sk-kpi">${bloque(46, "46px")}<div class="sk-col">${bloque(24, "40px")}${bloque(10, "90%")}${bloque(10, "70%")}</div></div>`);
+  }
+  if ($("fleet")) {
+    $("fleet").innerHTML = repetir(7, `<div class="vehicle sk-vehicle">${bloque(28)}${bloque(24)}${bloque(38)}${bloque(82)}<div class="sk-col sk-meta">${repetir(5, bloque(10))}</div>${bloque(36)}</div>`);
+  }
+  if ($("alerts")) $("alerts").innerHTML = filas(8, 5);
+  if ($("cards")) $("cards").innerHTML = filas(4, 4);
+  if ($("connectivity")) $("connectivity").innerHTML = filas(7, 5);
+  if ($("bars")) $("bars").innerHTML = repetir(7, `<div class="barrow km-row">${bloque(12, "30px")}${bloque(12)}${bloque(10, "90px")}</div>`);
+  if ($("fuelLoads")) {
+    $("fuelLoads").innerHTML = `<div class="fuel-controls">${bloque(26, "180px")}${bloque(14, "110px")}</div><table><tbody>${filas(6, 3)}</tbody></table>`;
+  }
+}
+
+function dbMostrarInicio() {
+  if (datosDashboard.flotilla.length) return;
+  dbPintarCargando();
+}
+
+
+function aplicarRespuesta(respuestaJson, desdeCache) {
+    const revision = respuestaJson._conexion?.revision;
+    if (!revision || revision !== dbRevision) {
+      datosDashboard = {
+        flotilla: convertirObjetos(
+          respuestaJson.flotilla
+        ),
+        alertas: convertirObjetos(
+          respuestaJson.alertas
+        ),
+        simGps: convertirObjetos(
+          respuestaJson.simGps
+        ),
+        tarjetas: convertirObjetos(
+          respuestaJson.tarjetas
+        ),
+        mantenimiento: convertirObjetos(
+          respuestaJson.mantenimiento
+        ),
+        cargas: convertirObjetos(
+          respuestaJson.cargas
+        ),
+        cargasResumen: convertirObjetos(
+          respuestaJson.cargasResumen
+        ),
+        kpis: convertirObjetos(
+          respuestaJson.kpis
+        ),
+        estados: convertirObjetos(
+          // Si CD (5.ª columna) llega sin encabezado, se nombra PROGRAMA para no perderla
+          (respuestaJson.estados || []).map((fila, i) =>
+            i === 0 && fila.length >= 5 && !String(fila[4] ?? "").trim()
+              ? [...fila.slice(0, 4), "PROGRAMA", ...fila.slice(5)]
+              : fila
+          )
+        ),
+        reportes: convertirBloquesReporte(
+          respuestaJson.reportes || respuestaJson.Reportes
+        )
+      };
+
+    aplicarEstadosBZCC();
+
+      llenarFiltroUnidades();
+      actualizarDashboard();
+
+      if (
+        window.actualizarReportes &&
+        document.querySelector("#reportsOverlay.open")
+      ) {
+        window.actualizarReportes();
+      }
+      dbRevision = revision || '';
+    }
+
+      const estado = document.querySelector(
+        ".small-note"
+      );
+
+      if (estado) {
+        estado.textContent = respuestaJson._conexion?.error || "";
+      }
+
+      const fecha = $("updateDate");
+      if (fecha) {
+        const fechaApi = new Date(respuestaJson.actualizado || respuestaJson._conexion?.obtenido || Date.now());
+        fecha.textContent = Number.isNaN(fechaApi.getTime())
+          ? "Actualizado"
+          : fechaApi.toLocaleString("es-MX", {
+              day: "2-digit",
+              month: "short",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit"
+            });
+      }
+
+      const indicador = $("liveStatus");
+
+      if (indicador) {
+        indicador.classList.remove("offline");
+        indicador.classList.toggle("cached", desdeCache);
+        indicador.innerHTML = desdeCache
+          ? (respuestaJson._conexion?.actualizando ? "<i></i> Datos guardados · Actualizando…" : "<i></i> Datos guardados")
+          : "<i></i> Conectado";
+      }
+}
+
+
+async function cargarDatos(modo = 'initial') {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 45000);
+  try {
+    const query = modo === 'initial' ? '?actualizar=inicial' : modo === 'manual' ? '?actualizar=1' : modo === 'auto' ? '?actualizar=auto' : '';
+    const response = await fetch(API_URL + query, {
+      credentials: "same-origin", cache: "no-store", signal: controller.signal,
+      headers: {Accept: "application/json"}
+    });
+    if (response.status === 401) throw new Error("Tu sesión terminó. Vuelve a iniciar sesión en la aplicación.");
+    function mostrar(data) {
+      if (!response.ok || data.error) throw new Error(data.error || "No se pudo consultar Control Vehicular.");
+      if (!Array.isArray(data.flotilla)) throw new Error("La fuente no devolvió una tabla flotilla válida.");
+      aplicarRespuesta(data, Boolean(data._conexion?.desactualizado || data._conexion?.actualizando));
+      return data;
+    }
+    if (response.headers?.get('Content-Type')?.includes('application/x-ndjson')) {
+      const reader = response.body.getReader(), decoder = new TextDecoder();
+      let buffer = '', ultimo;
+      while (true) {
+        const {done, value} = await reader.read();
+        buffer += decoder.decode(value, {stream:!done});
+        const lineas = buffer.split('\n'); buffer = lineas.pop();
+        for (const linea of lineas) if (linea.trim()) ultimo = mostrar(JSON.parse(linea));
+        if (done) break;
+      }
+      if (buffer.trim()) ultimo = mostrar(JSON.parse(buffer));
+      if (!ultimo) throw new Error("La fuente no devolvió datos.");
+      return ultimo;
+    }
+    return mostrar(await response.json());
+  } catch (error) {
+    if (error.name === "AbortError") throw new Error("La fuente tardó demasiado. Puedes volver a actualizar sin perder los datos visibles.");
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+
+function llenarFiltroUnidades() {
+  const filtro = $("unit");
+
+  if (!filtro) {
+    return;
+  }
+
+  const valorActual = filtro.value;
+
+  const unidades =
+    datosDashboard.flotilla
+      .map(u => u.UNIDAD_ID)
+      .filter(Boolean);
+
+  const unicas = [...new Set(unidades)];
+
+  filtro.innerHTML =
+    '<option value="">Todas</option>';
+
+  unicas.forEach(unidad => {
+    const opcion =
+      document.createElement("option");
+
+    opcion.value = unidad;
+    opcion.textContent = unidad;
+
+    filtro.appendChild(opcion);
+  });
+
+  filtro.value = valorActual;
+}
+
+
+function actualizarDashboard() {
+  const unidadSeleccionada =
+    $("unit")?.value || "";
+
+  const estadoSeleccionado =
+    $("state")?.value || "";
+
+  const flotilla =
+    datosDashboard.flotilla.filter(unidad => {
+      const coincideUnidad =
+        !unidadSeleccionada ||
+        unidad.UNIDAD_ID === unidadSeleccionada;
+
+      const coincideEstado =
+        !estadoSeleccionado ||
+        unidad.ESTADO_UNIDAD === estadoSeleccionado;
+
+      return coincideUnidad && coincideEstado;
+    });
+
+
+  const idsVisibles = new Set(flotilla.map(unidad => unidad.UNIDAD_ID));
+  // Las tarjetas de combustible no tienen unidad: solo se cuentan sin filtros.
+  dbFiltroActual = item => item.unidad
+    ? idsVisibles.has(item.unidad)
+    : !unidadSeleccionada && !estadoSeleccionado;
+
+  const simGps =
+    datosDashboard.simGps.filter(item =>
+      idsVisibles.has(item.UNIDAD)
+    );
+
+  $("unit")?.classList.toggle("activo", Boolean(unidadSeleccionada));
+  $("state")?.classList.toggle("activo", Boolean(estadoSeleccionado));
+  if ($("clearFilters")) $("clearFilters").hidden = !unidadSeleccionada && !estadoSeleccionado;
+
+  pintarKpis(flotilla);
+  pintarFlotilla(flotilla);
+  pintarActividad(flotilla);
+  pintarAlertas();
+  pintarTarjetas();
+  pintarSimGps(simGps);
+  pintarKilometraje(flotilla);
+  pintarRecargas(unidadSeleccionada);
+}
+
+
+function iconoKpi(tipo) {
+  const base = 'viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  const iconos = {
+    vehicle: `<svg ${base}><path d="M5 16h14l-1.2-5H6.2L5 16Z"/><path d="M7 11 8.5 7h7l1.5 4"/><circle cx="8" cy="17" r="1.7"/><circle cx="16" cy="17" r="1.7"/><path d="M3.5 14h1.2M19.3 14h1.2"/></svg>`,
+    service: `<svg ${base}><path d="m14.7 6.3 3-3a4.2 4.2 0 0 0-5.5 5.5L5 16a2.1 2.1 0 1 0 3 3l7.2-7.2a4.2 4.2 0 0 0 5.5-5.5l-3 3-3-3Z"/></svg>`,
+    insurance: `<svg ${base}><path d="M12 3 19 6v5c0 4.7-3 8-7 10-4-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>`,
+    card: `<svg ${base}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>`,
+    sim: `<svg ${base}><path d="M8 3h6l4 4v14H6V5a2 2 0 0 1 2-2Z"/><path d="M9 9h6v7H9zM10 18h.01M12 18h.01M14 18h.01"/></svg>`,
+    gps: `<svg ${base}><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>`
+  };
+
+  return iconos[tipo] || iconos.vehicle;
+}
+
+
+function iconoSeccion(tipo) {
+  const base = 'viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  const iconos = {
+    fleet: `<svg ${base}><path d="M5 16h14l-1.2-5H6.2L5 16Z"/><path d="M7 11 8.5 7h7l1.5 4"/><circle cx="8" cy="17" r="1.5"/><circle cx="16" cy="17" r="1.5"/></svg>`,
+    alerts: `<svg ${base}><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></svg>`,
+    cards: `<svg ${base}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>`,
+    summary: `<svg ${base}><path d="M4 19V5M4 19h16"/><path d="m7 15 3-4 3 2 4-6"/></svg>`,
+    connectivity: `<svg ${base}><path d="M4 10a12 12 0 0 1 16 0"/><path d="M7 13a7.5 7.5 0 0 1 10 0"/><path d="M10 16a3 3 0 0 1 4 0"/><circle cx="12" cy="19" r="1"/></svg>`,
+    fuel: `<svg ${base}><path d="M6 21V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v17"/><path d="M6 9h10M9 6h4"/><path d="M16 6h2l2 3v8a2 2 0 0 1-2 2h-1"/></svg>`
+  };
+
+  return iconos[tipo] || iconos.fleet;
+}
+
+
+function insertarIconosSeccion() {
+  document.querySelectorAll(".bar-title").forEach(barra => {
+    const primerNodo = barra.firstChild;
+    if (!primerNodo || primerNodo.nodeType !== Node.TEXT_NODE) {
+      return;
+    }
+
+    const texto = primerNodo.textContent || "";
+    const tipo = texto.includes("FLOTILLA")
+      ? "fleet"
+      : texto.includes("ALERTAS")
+      ? "alerts"
+      : texto.includes("TARJETAS")
+      ? "cards"
+      : texto.includes("KILOMETRAJE")
+      ? "summary"
+      : texto.includes("SIM")
+      ? "connectivity"
+      : texto.includes("RECARGAS")
+      ? "fuel"
+      : "";
+
+    if (!tipo) {
+      return;
+    }
+
+    const titulo = document.createElement("span");
+    titulo.className = "section-title-text";
+    titulo.textContent = ({fleet:'Flotilla de vehículos', alerts:'Próximas alertas', cards:'Vigencia de tarjetas',
+      summary:'Próximo servicio', connectivity:'Vigencia SIM / GPS', fuel:'Recargas de combustible'})[tipo] || texto.trim();
+    primerNodo.replaceWith(titulo);
+    barra.insertAdjacentHTML(
+      "afterbegin",
+      `<span class="section-icon" style="display:inline-flex;align-items:center;justify-content:center;margin-right:8px;flex:0 0 auto;line-height:1">${iconoSeccion(tipo)}</span>`
+    );
+  });
+}
+
+
+// ---- Vencimientos del dashboard ----
+// La hoja mezcla formatos de fecha (4/1/2027 es 4 de enero, pero 1/14/2027 es 14 de enero),
+// así que la fecha se calcula con "hoy + días restantes" y siempre se muestra igual: "4 ene 2027".
+const DB_DIAS_PRONTO = 30;
+const DB_DIAS_RADAR = 90;
+const DB_KM_PRONTO = 2500;
+// Mismos estados y límites que en Reportes → Vencimientos
+const DB_PRIORIDADES = [
+  { texto: "✕ Vencido", clase: "red" },
+  { texto: "! Por vencer", clase: "orange" },
+  { texto: "◷ Próximo", clase: "amber" },
+  { texto: "✓ Al día", clase: "green" }
+];
+const DB_TIPOS = {
+  service: { titulo: "Servicios", vencido: ["excedido", "excedidos"], ventana: "≤ 2,500 km" },
+  insurance: { titulo: "Pólizas de seguro", vencido: ["vencida", "vencidas"], ventana: "≤ 30 días" },
+  card: { titulo: "Tarjetas combustible", vencido: ["vencida", "vencidas"], ventana: "≤ 30 días" },
+  sim: { titulo: "SIM", vencido: ["vencida", "vencidas"], ventana: "≤ 30 días" },
+  gps: { titulo: "Licencias GPS", vencido: ["vencida", "vencidas"], ventana: "≤ 30 días" }
+};
+let dbFiltroActual = () => true;
+
+function dbHoy() {
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+  return hoy;
+}
+
+function dbTieneValor(valor) {
+  return String(valor ?? "").trim() !== "";
+}
+
+function dbFechaPorDias(dias) {
+  const fecha = dbHoy();
+  fecha.setDate(fecha.getDate() + dias);
+  return fecha;
+}
+
+function dbFechaTexto(fecha) {
+  return fecha
+    ? fecha.toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" }).replace(/\./g, "")
+    : "—";
+}
+
+function dbDuracion(dias) {
+  const d = Math.abs(dias);
+  if (d < 60) return `${d} ${d === 1 ? "día" : "días"}`;
+  if (d < 730) return `${Math.round(d / 30.4)} meses`;
+  return `${Math.round(d / 365)} años`;
+}
+
+function dbKm(km) {
+  return formatoNumero(Math.abs(km)) + " km";
+}
+
+// "en 2 meses", "venció hace 7 días", "faltan 396 km", "15,461 km excedidos"
+function dbCuando(item) {
+  if (item.km !== undefined) {
+    return item.km < 0 ? `${dbKm(item.km)} excedidos` : `faltan ${dbKm(item.km)}`;
+  }
+  if (item.dias < 0) return `venció hace ${dbDuracion(item.dias)}`;
+  if (item.dias === 0) return "vence hoy";
+  return `en ${dbDuracion(item.dias)}`;
+}
+
+function dbCuandoHtml(item) {
+  const clase = item.vencido ? "cuando-vencida" : item.pronto ? "cuando-pronto" : "";
+  return `<span class="${clase}">${escapeHtml(dbCuando(item))}</span>`;
+}
+
+function dbClasificar(item) {
+  item.vencido = item.km !== undefined ? item.km < 0 : item.dias < 0;
+  item.pronto = !item.vencido && (item.km !== undefined ? item.km <= DB_KM_PRONTO : item.dias <= DB_DIAS_PRONTO);
+  const enRadar = !item.vencido && !item.pronto && item.dias !== undefined && item.dias <= DB_DIAS_RADAR;
+  item.nivel = item.vencido ? 0 : item.pronto ? 1 : enRadar ? 2 : 3;
+  item.fecha = item.dias !== undefined ? dbFechaPorDias(item.dias) : null;
+  return item;
+}
+
+function dbVencimientos() {
+  const items = [];
+
+  datosDashboard.alertas.forEach(alerta => {
+    const faltan = alerta["FALTAN (KM / DÍAS)"];
+    if (!dbTieneValor(faltan)) return;
+    const texto = textoNormalizado(`${alerta.CONCEPTO || ""} ${alerta.CATEGORIA || ""}`);
+    if (texto.includes("servicio") || texto.includes("mantenimiento")) {
+      items.push(dbClasificar({
+        tipo: "service",
+        unidad: alerta.UNIDAD,
+        concepto: "Servicio de mantenimiento",
+        km: numero(faltan),
+        limite: `a los ${dbKm(numero(alerta.VENCIMIENTO))}`
+      }));
+    } else if (texto.includes("seguro") || texto.includes("poliza")) {
+      items.push(dbClasificar({
+        tipo: "insurance",
+        unidad: alerta.UNIDAD,
+        concepto: "Póliza de seguro",
+        dias: numero(faltan)
+      }));
+    }
+  });
+
+  datosDashboard.simGps.forEach(item => {
+    if (dbTieneValor(item.DIAS_RESTANTES_SIM)) {
+      items.push(dbClasificar({ tipo: "sim", unidad: item.UNIDAD, concepto: "SIM", dias: numero(item.DIAS_RESTANTES_SIM) }));
+    }
+    if (dbTieneValor(item.DIAS_RESTANTES_TRACKSOLID)) {
+      items.push(dbClasificar({ tipo: "gps", unidad: item.UNIDAD, concepto: "Licencia GPS (TrackSolid)", dias: numero(item.DIAS_RESTANTES_TRACKSOLID) }));
+    }
+  });
+
+  datosDashboard.tarjetas.forEach(tarjeta => {
+    if (!dbTieneValor(tarjeta.DIAS_RESTANTES_TARJETA)) return;
+    items.push(dbClasificar({
+      tipo: "card",
+      unidad: "",
+      concepto: `Tarjeta de combustible ${tarjeta.TARJETA_TERMINACION || ""}`.trim(),
+      tarjeta: tarjeta.TARJETA_TERMINACION,
+      dias: numero(tarjeta.DIAS_RESTANTES_TARJETA)
+    }));
+  });
+
+  items.forEach(item => {
+    item.limite = item.limite || dbFechaTexto(item.fecha);
+  });
+
+  return items;
+}
+
+function dbOrdenUrgencia(a, b) {
+  return a.nivel - b.nivel ||
+    (a.dias ?? a.km / 50) - (b.dias ?? b.km / 50);
+}
+
+function dbElegirFiltroAlertas(filtro) {
+  filtroAlertas = filtro;
+  document.querySelectorAll("[data-alert-filter]").forEach(item =>
+    item.classList.toggle("active", item.dataset.alertFilter === filtro)
+  );
+}
+
+
+function pintarKpis(flotilla) {
+  const contenedor = $("kpis");
+
+  if (!contenedor) {
+    return;
+  }
+
+  const disponibles =
+    flotilla.filter(u =>
+      u.ESTADO_UNIDAD === "Disponible"
+    ).length;
+
+  const items = dbVencimientos().filter(dbFiltroActual);
+
+  const tarjetaUnidades = `
+    <button type="button" class="kpi" data-kpi="fleet" title="Ir a la flotilla">
+      <div class="icon" style="font-size:0">${iconoKpi("vehicle").replace('<svg ', '<svg width="28" height="28" ')}</div>
+      <div>
+        <b>${flotilla.length}</b>
+        <span>Unidades</span>
+        <small>${disponibles} ${disponibles === 1 ? "disponible" : "disponibles"}</small>
+      </div>
+    </button>`;
+
+  const tarjetasTipo = Object.entries(DB_TIPOS).map(([tipo, info]) => {
+    const propios = items.filter(item => item.tipo === tipo);
+    const vencidos = propios.filter(item => item.vencido).length;
+    const pronto = propios.filter(item => item.pronto).length;
+    const clase = vencidos ? "red" : pronto ? "amber" : "green";
+    const palabra = info.vencido[vencidos === 1 ? 0 : 1];
+    const filtro = tipo === "sim" ? "gps" : tipo;
+
+    return `
+      <button type="button" class="kpi ${clase} ${filtroAlertas === filtro && filtro !== "all" ? "selected" : ""}" data-kpi="${filtro}" title="Ver estas alertas">
+        <div class="icon" style="font-size:0">${iconoKpi(tipo).replace('<svg ', '<svg width="28" height="28" ')}</div>
+        <div>
+          <b>${vencidos + pronto}</b>
+          <span>${escapeHtml(info.titulo)}</span>
+          <small><span class="${vencidos ? "v" : ""}">${vencidos} ${palabra}</span> · <span class="${pronto ? "p" : ""}">${pronto} por vencer</span> (${info.ventana})</small>
+        </div>
+      </button>`;
+  });
+
+  contenedor.innerHTML = tarjetaUnidades + tarjetasTipo.join("");
+
+  contenedor.querySelectorAll("[data-kpi]").forEach(boton => {
+    boton.addEventListener("click", () => {
+      const destino = boton.dataset.kpi;
+      if (destino === "fleet") {
+        document.querySelector(".fleet")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      // Un segundo clic en la misma tarjeta regresa a "Todas"
+      dbElegirFiltroAlertas(filtroAlertas === destino ? "all" : destino);
+      actualizarDashboard();
+      $("alerts")?.closest(".panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+}
+
+
+// Usuario y programa (columnas BZ:CD) de una unidad
+function dbActividadUnidad(unidadId) {
+  const fila = (datosDashboard.estados || []).find(registro =>
+    tdUnidad(registro[claveUnidadRegistro(registro)]) === unidadId
+  );
+  if (!fila) return { usuario: "", programa: "" };
+  const claves = Object.keys(fila);
+  const claveUsuario = claves.find(clave => textoNormalizado(clave).includes("usuario"));
+  const clavePrograma = claves.find(clave => textoNormalizado(clave).includes("programa"));
+  let usuario = String(fila[claveUsuario] ?? "").trim();
+  // "SERVICIO", "Asignada", "Taller"... son estados, no personas; el estado ya se ve arriba.
+  if (["servicio", "asignada", "asignada 1", "taller", "en uso", "disponible", "-"].includes(textoNormalizado(usuario))) {
+    usuario = "";
+  }
+  return { usuario, programa: String(fila[clavePrograma] ?? "").trim() };
+}
+
+
+function pintarFlotilla(flotilla) {
+  const contenedor = $("fleet");
+
+  if (!contenedor) {
+    return;
+  }
+
+  const vencimientos = dbVencimientos();
+
+  contenedor.innerHTML =
+    flotilla.map(unidad => {
+      const kmActual =
+        numero(unidad.KM_ACTUAL);
+
+      const kmProximo =
+        numero(unidad.PROXIMO_SERVICIO_KM);
+
+      const kmFaltantes =
+        numero(unidad.KM_FALTANTES);
+
+      const porcentaje =
+        kmProximo > 0
+          ? Math.max(
+              2,
+              Math.min(
+                100,
+                kmActual / kmProximo * 100
+              )
+            )
+          : 2;
+
+      let claseEstado =
+        "unavailable";
+
+      if (
+        unidad.ESTADO_UNIDAD ===
+        "Disponible"
+      ) {
+        claseEstado = "available";
+      }
+
+      if (
+        unidad.ESTADO_UNIDAD ===
+        "En servicio"
+      ) {
+        claseEstado = "service";
+      }
+
+      if (
+        unidad.ESTADO_UNIDAD ===
+        "Taller"
+      ) {
+        claseEstado = "taller";
+      }
+
+      if (
+        unidad.ESTADO_UNIDAD ===
+        "Asignada 1"
+      ) {
+        claseEstado = "assigned-one";
+      }
+
+      if (
+        unidad.ESTADO_UNIDAD ===
+        "Asignada"
+      ) {
+        claseEstado = "assigned";
+      }
+
+      if (
+        unidad.ESTADO_UNIDAD ===
+        "En uso"
+      ) {
+        claseEstado = "inuse";
+      }
+
+      const claseKm =
+        kmFaltantes < 0
+          ? "bad"
+          : kmFaltantes <= 2500
+          ? "warn"
+          : "";
+
+      const propios = vencimientos.filter(item => item.unidad === unidad.UNIDAD_ID);
+      const seguro = propios.find(item => item.tipo === "insurance");
+      const sim = propios.find(item => item.tipo === "sim");
+      const gps = propios.find(item => item.tipo === "gps");
+      // En rojo si ya venció (el detalle va en el globo de ayuda para no partir la línea)
+      const textoSeguro = seguro
+        ? dbFechaTexto(seguro.fecha)
+        : dbFechaTexto(tdFecha(unidad.VIGENCIA_SEGURO));
+      const claseSeguro = seguro?.vencido ? "bad" : seguro?.pronto ? "warn" : "";
+
+      const conectividadVencida = [sim, gps].filter(item => item?.vencido);
+      const conectividadPronto = [sim, gps].filter(item => item?.pronto);
+      const textoConectividad = conectividadVencida.length === 2
+        ? "Ambas vencidas"
+        : conectividadVencida.length
+        ? `${conectividadVencida[0].tipo === "sim" ? "SIM" : "GPS"} vencida`
+        : conectividadPronto.length
+        ? `${conectividadPronto[0].tipo === "sim" ? "SIM" : "GPS"} ${dbCuando(conectividadPronto[0])}`
+        : sim || gps
+        ? "Al día"
+        : "—";
+      const claseConectividad = conectividadVencida.length ? "bad" : conectividadPronto.length ? "warn" : "";
+
+      // El encabezado se pone rojo si algo de la unidad ya venció o se excedió.
+      const pendientes = [
+        kmFaltantes < 0 ? "servicio excedido" : "",
+        seguro?.vencido ? "seguro vencido" : "",
+        sim?.vencido ? "SIM vencida" : "",
+        gps?.vencido ? "GPS vencido" : ""
+      ].filter(Boolean);
+
+      const actividad = dbActividadUnidad(unidad.UNIDAD_ID);
+      const imagenUnidad = VEHICLE_IMAGES[unidad.UNIDAD_ID];
+
+      return `
+        <div class="vehicle ${pendientes.length ? "overdue" : ""}" ${pendientes.length ? `title="Atención: ${escapeHtml(pendientes.join(", "))}"` : ""}>
+          <div class="unit">
+            ${pendientes.length ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>' : ""}${escapeHtml(unidad.UNIDAD_ID)}
+          </div>
+
+          <div class="status ${claseEstado}">
+            ${escapeHtml(
+              etiquetaEstado(unidad.ESTADO_UNIDAD)
+            )}
+          </div>
+
+          <div class="vehicle-who">
+            <div title="Usuario: ${escapeHtml(actividad.usuario || "sin usuario")}"><small>Usuario</small>${actividad.usuario ? `<b>${escapeHtml(actividad.usuario)}</b>` : `<b class="vacio">Sin usuario</b>`}</div>
+          </div>
+
+          <div class="vehicle-art">
+            ${imagenUnidad
+              ? `<img src="${imagenUnidad}" alt="Vehículo ${escapeHtml(unidad.UNIDAD_ID)}" loading="lazy">`
+              : `<span aria-hidden="true">🚙</span>`}
+          </div>
+
+          <div class="meta">
+            <div>
+              <b>Placa</b>
+              <span>${escapeHtml(
+                unidad.PLACA
+              )}</span>
+            </div>
+
+            <div>
+              <b>Seguro</b>
+              <span>${escapeHtml(
+                unidad.ASEGURADORA
+              )}</span>
+            </div>
+
+            <div>
+              <b>Vig. seguro</b>
+              <span class="${claseSeguro}" ${seguro ? `title="Póliza: ${escapeHtml(dbCuando(seguro))}"` : ""}>${seguro?.vencido ? "✕ " : ""}${escapeHtml(textoSeguro)}</span>
+            </div>
+
+            <div>
+              <b>SIM / GPS</b>
+              <span class="${claseConectividad}">${escapeHtml(textoConectividad)}</span>
+            </div>
+
+            <div>
+              <b>Últ. mant.</b>
+              <span>${escapeHtml(
+                dbFechaTexto(tdFecha(unidad.ULTIMO_SERVICIO))
+              )}</span>
+            </div>
+          </div>
+
+          <div class="km">
+            <div>
+              KM Actual
+              <b>${formatoNumero(kmActual)}</b>
+            </div>
+
+            <div>
+              Próx. Servicio
+              <b>${formatoNumero(kmProximo)}</b>
+            </div>
+          </div>
+
+          <div class="progress">
+            <span
+              class="${claseKm}"
+              style="width:${porcentaje}%"
+            ></span>
+          </div>
+
+          <div class="remain ${claseKm}">
+            ${
+              kmFaltantes < 0
+                ? formatoNumero(
+                    Math.abs(kmFaltantes)
+                  ) + " km excedidos"
+                : formatoNumero(
+                    kmFaltantes
+                  ) + " km restantes"
+            }
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+
+function pintarActividad(flotilla) {
+  const contenedor = $("activityGrid");
+
+  if (!contenedor) {
+    return;
+  }
+
+  const filasActividad = datosDashboard.estados || [];
+
+  function obtenerFilaActividad(unidadId) {
+    return filasActividad.find(fila => {
+      const claveUnidad = Object.keys(fila).find(clave => {
+        const nombre = textoNormalizado(clave);
+        return (
+          nombre.includes("unidad") ||
+          nombre.includes("vehiculo") ||
+          nombre === "id"
+        );
+      });
+
+      return claveUnidad &&
+        String(fila[claveUnidad] ?? "").trim() ===
+        String(unidadId ?? "").trim();
+    });
+  }
+
+  contenedor.innerHTML = flotilla.map(unidad => {
+    const kmFaltantes = numero(unidad.KM_FALTANTES);
+    const claseEstado =
+      unidad.ESTADO_UNIDAD === "Disponible"
+        ? "available"
+        : unidad.ESTADO_UNIDAD === "En servicio"
+        ? "service"
+        : unidad.ESTADO_UNIDAD === "Taller"
+        ? "taller"
+        : unidad.ESTADO_UNIDAD === "Asignada 1"
+        ? "assigned-one"
+        : unidad.ESTADO_UNIDAD === "Asignada"
+        ? "assigned"
+        : unidad.ESTADO_UNIDAD === "En uso"
+        ? "inuse"
+        : "unavailable";
+
+    const filaActividad = obtenerFilaActividad(
+      unidad.UNIDAD_ID
+    );
+
+    // PROGRAMA siempre se muestra, aunque la hoja todavía no lo envíe o venga vacío
+    const entradasActividad = filaActividad ? Object.entries(filaActividad) : [];
+    // El programa es la columna CD: la 5.ª del rango BZ:CD, se llame como se llame su encabezado
+    const indicePrograma = entradasActividad.findIndex(([clave]) => textoNormalizado(clave).includes("programa"));
+    if (indicePrograma < 0 && entradasActividad.length >= 5) entradasActividad[4] = ["PROGRAMA", entradasActividad[4][1]];
+    else if (indicePrograma < 0) entradasActividad.push(["PROGRAMA", ""]);
+    entradasActividad.forEach(entrada => {
+      if (textoNormalizado(entrada[0]).includes("programa") && !String(entrada[1] ?? "").trim()) entrada[1] = "Sin programa";
+    });
+
+    const camposActividad = filaActividad
+      ? entradasActividad
+          .filter(([clave, valor]) =>
+            String(valor ?? "").trim() !== "" &&
+            !["unidad", "unidad_id", "vehiculo", "vehículo", "id"].includes(
+              textoNormalizado(clave)
+            )
+          )
+          .map(([clave, valor]) => `
+            <div class="activity-field">
+              <small>${escapeHtml(clave)}</small>
+              <strong>${escapeHtml(valor)}</strong>
+            </div>
+          `)
+          .join("")
+      : `<p class="activity-empty">No existe registro de actividad para esta unidad.</p>`;
+
+    return `
+      <article class="activity-card">
+        <div class="activity-card-head">
+          ${VEHICLE_IMAGES[unidad.UNIDAD_ID]
+            ? `<img src="${VEHICLE_IMAGES[unidad.UNIDAD_ID]}" alt="Vehículo ${escapeHtml(unidad.UNIDAD_ID)}" loading="lazy">`
+            : ""}
+          <h3>${escapeHtml(unidad.UNIDAD_ID)} · ${escapeHtml(unidad.PLACA)}</h3>
+        </div>
+        <p><span class="activity-status ${claseEstado}">${escapeHtml(etiquetaEstado(unidad.ESTADO_UNIDAD))}</span></p>
+        <p><b>Datos de actividad</b></p>
+        <div class="activity-fields">${camposActividad}</div>
+      </article>
+    `;
+  }).join("");
+}
+
+
+function pintarAlertas() {
+  const contenedor = $("alerts");
+
+  if (!contenedor) {
+    return;
+  }
+
+  const filtros = {
+    service: ["service"],
+    insurance: ["insurance"],
+    gps: ["sim", "gps"],
+    card: ["card"]
+  };
+
+  const todas = dbVencimientos()
+    .filter(dbFiltroActual)
+    .filter(item => filtroAlertas === "all" || (filtros[filtroAlertas] || []).includes(item.tipo))
+    .sort(dbOrdenUrgencia);
+
+  // Por defecto solo lo que requiere atención: vencido, por vencer o en los próximos 90 días.
+  const alertas = mostrarTodo.alerts ? todas : todas.filter(item => item.nivel <= 2);
+  const ocultas = todas.length - alertas.length;
+  const nota = !mostrarTodo.alerts && ocultas
+    ? `<tr><td colspan="5" class="alerts-note">${ocultas} ${ocultas === 1 ? "elemento está" : "elementos están"} al día. Usa "Ver todas →" para verlos.</td></tr>`
+    : "";
+
+  if (!alertas.length) {
+    contenedor.innerHTML = todas.length
+      ? `<tr><td colspan="5" class="alerts-ok">✓ Nada vencido ni por vencer en los próximos 90 días.</td></tr>${nota}`
+      : '<tr><td colspan="5" class="empty-row">No hay alertas para este filtro.</td></tr>';
+    return;
+  }
+
+  contenedor.innerHTML =
+    alertas.map(item => {
+      const prioridad = DB_PRIORIDADES[item.nivel];
+      const textoEstado = item.vencido && item.km !== undefined ? "✕ Excedido" : prioridad.texto;
+
+      return `
+        <tr>
+          <td>
+            <span class="badge ${prioridad.clase}">
+              ${textoEstado}
+            </span>
+          </td>
+          <td>${escapeHtml(item.unidad || "Flotilla")}</td>
+          <td>${escapeHtml(item.concepto)}</td>
+          <td>${escapeHtml(item.limite)}</td>
+          <td>${dbCuandoHtml(item)}</td>
+        </tr>
+      `;
+    })
+    .join("") + nota;
+}
+
+
+function pintarTarjetas() {
+  const contenedor = $("cards");
+
+  if (!contenedor) {
+    return;
+  }
+
+  // Las tarjetas no están asignadas a una unidad: siempre se muestran todas.
+  const tarjetasFiltradas = dbVencimientos()
+    .filter(item => item.tipo === "card")
+    .sort((a, b) => a.dias - b.dias);
+
+  const tarjetas = mostrarTodo.cards
+    ? tarjetasFiltradas
+    : tarjetasFiltradas.slice(0, 5);
+
+  if (!tarjetas.length) {
+    contenedor.innerHTML =
+      '<tr><td colspan="4" class="empty-row">No hay tarjetas registradas.</td></tr>';
+    return;
+  }
+
+  contenedor.innerHTML =
+    tarjetas.map(item => {
+      const estatus = item.vencido
+        ? '<span class="badge red">Vencida</span>'
+        : item.pronto
+        ? '<span class="badge orange">Por vencer</span>'
+        : '<span class="badge green">● Vigente</span>';
+
+      return `
+        <tr>
+          <td><b>${escapeHtml(item.tarjeta)}</b></td>
+          <td>${escapeHtml(dbFechaTexto(item.fecha))}</td>
+          <td>${dbCuandoHtml(item)}</td>
+          <td>${estatus}</td>
+        </tr>
+      `;
+    }).join("");
+}
+
+
+function pintarSimGps(simGps) {
+  const contenedor =
+    $("connectivity");
+
+  if (!contenedor) {
+    return;
+  }
+
+  const registros = mostrarTodo.connectivity
+    ? simGps
+    : simGps.slice(0, 7);
+
+  if (!registros.length) {
+    contenedor.innerHTML =
+      '<tr><td colspan="5" class="empty-row">No hay registros SIM/GPS.</td></tr>';
+    return;
+  }
+
+  const celdas = valor => {
+    if (!dbTieneValor(valor)) return "<td>—</td><td>—</td>";
+    const item = dbClasificar({ dias: numero(valor) });
+    const cuando = item.vencido
+      ? `<span class="badge red">Vencida</span> <span class="cuando-vencida">hace ${dbDuracion(item.dias)}</span>`
+      : dbCuandoHtml(item);
+    return `<td>${escapeHtml(dbFechaTexto(item.fecha))}</td><td>${cuando}</td>`;
+  };
+
+  contenedor.innerHTML =
+    registros.map(item => `
+        <tr>
+          <td><b>${escapeHtml(item.UNIDAD)}</b></td>
+          ${celdas(item.DIAS_RESTANTES_SIM)}
+          ${celdas(item.DIAS_RESTANTES_TRACKSOLID)}
+        </tr>
+      `)
+    .join("");
+}
+
+
+function pintarKilometraje(flotilla) {
+  const contenedor = $("bars");
+
+  if (!contenedor) {
+    return;
+  }
+
+  // La barra mide cuánto falta para el próximo servicio: más corta = más urgente.
+  const ordenadas = [...flotilla].sort((a, b) =>
+    numero(a.KM_FALTANTES) - numero(b.KM_FALTANTES)
+  );
+  const maximo = Math.max(1, ...ordenadas.map(u => numero(u.KM_FALTANTES)));
+
+  contenedor.innerHTML =
+    `<p class="km-nota">Km que faltan para el próximo servicio, del más urgente al menos urgente.</p>` +
+    ordenadas.map(unidad => {
+      const kmFaltantes =
+        numero(unidad.KM_FALTANTES);
+
+      const clase =
+        kmFaltantes < 0
+          ? "bad"
+          : kmFaltantes <= DB_KM_PRONTO
+          ? "warn"
+          : "";
+
+      const color =
+        kmFaltantes < 0
+          ? "var(--red)"
+          : kmFaltantes <= DB_KM_PRONTO
+          ? "var(--amber)"
+          : "var(--green)";
+
+      const porcentaje = kmFaltantes < 0
+        ? 100
+        : Math.max(3, Math.min(100, kmFaltantes / maximo * 100));
+
+      return `
+        <div class="barrow km-row" title="${escapeHtml(unidad.UNIDAD_ID)} · odómetro ${formatoNumero(unidad.KM_ACTUAL)} km · próximo servicio a los ${formatoNumero(unidad.PROXIMO_SERVICIO_KM)} km">
+          <span>${escapeHtml(
+            unidad.UNIDAD_ID
+          )}</span>
+
+          <div class="bar">
+            <span
+              style="
+                width:${porcentaje}%;
+                background:${color}
+              "
+            ></span>
+          </div>
+
+          <span class="${clase}">${
+            kmFaltantes < 0
+              ? dbKm(kmFaltantes) + " excedidos"
+              : "faltan " + dbKm(kmFaltantes)
+          }</span>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+
+function pintarRecargas(unidadSeleccionada = $("unit")?.value || "") {
+  const contenedor = $("fuelLoads");
+
+  if (!contenedor) {
+    return;
+  }
+
+  const recargas = datosDashboard.cargas || [];
+
+  if (!recargas.length) {
+    contenedor.innerHTML =
+      '<div class="fuel-controls"><label>Unidad <select id="fuelUnitFilter"><option value="">Todas</option></select></label><strong id="fuelTotal">Total: 0</strong></div><p class="activity-empty">No hay recargas registradas.</p>';
+    return;
+  }
+
+  const columnas = Object.keys(recargas[0]);
+  const claveUnidad = columnas.find(columna => {
+    const nombre = textoNormalizado(columna);
+    return nombre.includes("unidad") ||
+      nombre.includes("vehiculo") ||
+      nombre === "id";
+  }) || columnas[0];
+
+  const recargasGlobales = recargas.filter(recarga =>
+    coincideUnidadRegistro(recarga, unidadSeleccionada)
+  );
+
+  const unidades = [...new Set(
+    recargasGlobales.map(recarga =>
+      String(recarga[claveUnidad] ?? "").trim()
+    ).filter(Boolean)
+  )];
+
+  const filtroCombustible = unidadSeleccionada || fuelUnitSeleccionada;
+
+  const filtradas = filtroCombustible
+    ? recargasGlobales.filter(recarga =>
+        // "U-06 VL-8996-D L200" de la hoja de cargas es la unidad "U-06" del filtro
+        tdUnidad(recarga[claveUnidad]) === tdUnidad(filtroCombustible)
+      )
+    : recargasGlobales;
+
+  const columnasNumericas = columnas.filter(columna => {
+    const nombre = textoNormalizado(columna);
+    if (
+      nombre.includes("fecha") ||
+      nombre.includes("vigencia") ||
+      nombre.includes("dia")
+    ) {
+      return false;
+    }
+
+    return filtradas.some(recarga => {
+      const valor = String(recarga[columna] ?? "")
+        .replace(/[$,\s]/g, "");
+      return valor !== "" && !Number.isNaN(Number(valor));
+    });
+  });
+
+  const totales = columnasNumericas.map(columna => ({
+    columna,
+    total: filtradas.reduce(
+      (suma, recarga) => suma + numero(recarga[columna]),
+      0
+    )
+  }));
+
+  const resumen = totales.length
+    ? totales.map(item =>
+        "$" + formatoNumero(item.total)
+      ).join(" · ")
+    : "$0";
+
+  // Recargas en orden cronológico, de la primera a la última fecha
+  const claveFecha = columnas.find(columna =>
+    textoNormalizado(columna).includes("fecha")
+  );
+  const ordenadasPorFecha = claveFecha
+    ? [...filtradas].sort((a, b) =>
+        (tdFecha(a[claveFecha]) || 0) - (tdFecha(b[claveFecha]) || 0)
+      )
+    : filtradas;
+
+  const fechasValidas = claveFecha
+    ? ordenadasPorFecha.map(recarga => tdFecha(recarga[claveFecha])).filter(Boolean)
+    : [];
+  const periodo = fechasValidas.length
+    ? `${dbFechaTexto(fechasValidas[0])} – ${dbFechaTexto(fechasValidas[fechasValidas.length - 1])}`
+    : "";
+  const nombreColumna = columna => {
+    const nombre = textoNormalizado(columna);
+    if (nombre.includes("fecha")) return "Fecha";
+    if (nombre.includes("unidad") || nombre.includes("vehiculo")) return "Unidad";
+    if (nombre.includes("carga") || nombre.includes("importe") || nombre.includes("monto")) return "Importe";
+    return columna.replace(/_/g, " ");
+  };
+  const valorCelda = (columna, valor) => {
+    if (columna === claveFecha) return dbFechaTexto(tdFecha(valor));
+    if (columnasNumericas.includes(columna) && dbTieneValor(valor)) return "$" + formatoNumero(valor);
+    return valor;
+  };
+
+  contenedor.innerHTML = `
+    <div class="fuel-controls">
+      <label>Unidad
+        <select id="fuelUnitFilter">
+          <option value="">Todas</option>
+          ${unidades.map(unidad => `
+            <option value="${escapeHtml(unidad)}" ${
+              unidad === fuelUnitSeleccionada ? "selected" : ""
+            }>${escapeHtml(unidad)}</option>
+          `).join("")}
+        </select>
+      </label>
+      <strong id="fuelTotal">Total: ${resumen}<small>${filtradas.length} ${filtradas.length === 1 ? "carga" : "cargas"}${periodo ? " · " + periodo : ""} · la más reciente al final</small></strong>
+    </div>
+    <div class="fuel-scroll" id="fuelScroll">
+      <table>
+        <thead>
+          <tr>
+            ${columnas.map(columna =>
+              `<th>${escapeHtml(nombreColumna(columna))}</th>`
+            ).join("")}
+          </tr>
+        </thead>
+        <tbody>
+          ${ordenadasPorFecha.length ? "" : `<tr><td colspan="${columnas.length}" class="empty-row">Sin cargas registradas para esta unidad.</td></tr>`}
+          ${ordenadasPorFecha.map(recarga => `
+            <tr>
+              ${columnas.map(columna =>
+                `<td>${escapeHtml(valorCelda(columna, recarga[columna]))}</td>`
+              ).join("")}
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  // Se muestra la carga más reciente (al final de la lista cronológica).
+  const desplazable = $("fuelScroll");
+  if (desplazable) desplazable.scrollTop = desplazable.scrollHeight;
+
+  $("fuelUnitFilter").addEventListener("change", evento => {
+    fuelUnitSeleccionada = evento.target.value;
+    pintarRecargas($("unit")?.value || "");
+  });
+
+}
+
+
+$("unit").addEventListener(
+  "change",
+  actualizarDashboard
+);
+
+$("state").addEventListener(
+  "change",
+  actualizarDashboard
+);
+
+
+document.querySelectorAll("[data-expand]").forEach(boton => {
+  boton.addEventListener("click", () => {
+    const clave = boton.dataset.expand;
+    mostrarTodo[clave] = !mostrarTodo[clave];
+    boton.textContent = mostrarTodo[clave]
+      ? "Ver menos ↑"
+      : "Ver todas →";
+
+    actualizarDashboard();
+  });
+});
+
+
+document.querySelectorAll("[data-alert-filter]").forEach(boton => {
+  boton.addEventListener("click", () => {
+    dbElegirFiltroAlertas(boton.dataset.alertFilter);
+    actualizarDashboard();
+  });
+});
+
+
+$("clearFilters").addEventListener("click", () => {
+  $("unit").value = "";
+  $("state").value = "";
+  actualizarDashboard();
+});
+
+
+$("activityToggle").addEventListener(
+  "click",
+  () => {
+    const boton = $("activityToggle");
+    const contenido = $("activityContent");
+    const abierto = contenido.classList.toggle("open");
+    boton.classList.toggle("open", abierto);
+  }
+);
+
+
+function consultarYMostrarError(modo = 'manual') {
+  const botonActualizar = $("refreshButton");
+  const indicadorCarga = $("liveStatus");
+
+  if (botonActualizar && botonActualizar.dataset.actualizando === "1") {
+    return;
+  }
+
+  if (botonActualizar) {
+    botonActualizar.dataset.actualizando = "1";
+    botonActualizar.disabled = true;
+    if (modo !== 'auto') botonActualizar.innerHTML = DB_REFRESH_ICON + '<span>Actualizando…</span>';
+  }
+
+  if (indicadorCarga && (modo !== 'auto' || !datosDashboard.flotilla.length)) {
+    indicadorCarga.classList.remove("offline");
+    if (!indicadorCarga.classList.contains("cached")) {
+      indicadorCarga.innerHTML = "<i></i> Actualizando…";
+    }
+  }
+
+  if (modo === 'initial') { dbRevision = null; dbPintarCargando(); }
+  return cargarDatos(modo).catch(error => {
+    console.error(
+      "Error al cargar Google Sheets:",
+      error
+    );
+
+    const estado = document.querySelector(
+      ".small-note"
+    );
+
+    if (estado) {
+      estado.textContent =
+        "No se pudieron cargar datos: " + error.message;
+    }
+
+    const indicador = $("liveStatus");
+
+    const fecha = $("updateDate");
+    if (modo === 'initial' && !datosDashboard.flotilla.length) {
+      try {
+        const guardado = JSON.parse(document.getElementById('controlInitialData').textContent);
+        if (Array.isArray(guardado?.flotilla)) aplicarRespuesta(guardado, true);
+      } catch (_) {}
+    }
+    const hayDatos = datosDashboard.flotilla.length > 0;
+    if (fecha && !hayDatos) {
+      fecha.textContent = "Sin conexión";
+    }
+
+    if (!hayDatos || modo === 'initial') actualizarDashboard();
+
+    if (indicador) {
+      indicador.classList.remove("cached");
+      indicador.classList.add("offline");
+      indicador.innerHTML = hayDatos
+        ? "<i></i> Sin conexión · datos guardados"
+        : "<i></i> Sin conexión";
+    }
+  }).finally(() => {
+    if (botonActualizar) {
+      botonActualizar.dataset.actualizando = "0";
+      botonActualizar.disabled = false;
+      botonActualizar.innerHTML = DB_REFRESH_ICON + '<span>Actualizar</span>';
+    }
+  });
+}
+
+
+$("refreshButton").addEventListener(
+  "click",
+  () => controlRefresh?.refresh()
+);
+
+
+function crearReportes() {
+  const filtros = document.querySelector(".filters");
+  if (!filtros || document.querySelector("#reportsOverlay")) return;
+
+  const navegacion = document.createElement("nav");
+  navegacion.className = "dashboard-nav";
+  navegacion.innerHTML = `<button class="active" id="dashboardTab" type="button">Tablero</button><button id="reportsTab" type="button">Reportes</button>`;
+  filtros.parentNode.insertBefore(navegacion, filtros);
+
+  const overlay = document.createElement("section");
+  overlay.id = "reportsOverlay";
+  overlay.className = "reports-overlay";
+  overlay.innerHTML = `
+    <div class="reports-shell">
+      <div class="reports-head"><div><h2>Reportes de Logística HP</h2><small id="reportsSubtitle">Cargando datos…</small></div><div class="reports-actions"><button class="reports-print" id="reportsPrint" type="button">Generar PDF</button><button class="reports-close" id="reportsClose" type="button">Volver al dashboard</button></div></div>
+      <div class="reports-groups" id="reportsGroups"></div>
+      <div class="reports-tabs" id="reportsTabs"></div>
+      <div class="reports-body" id="reportsBody"></div>
+    </div>`;
+  document.body.appendChild(overlay);
+
+  let grupoActivo = "Resumen";
+
+  // Cada tema (Cargas, Kilometraje, Vencimientos) tiene su propio reporte.
+  function pintarReporte() {
+    const body = $("reportsBody");
+    const tabs = $("reportsTabs");
+    const grupos = $("reportsGroups");
+    if (!body) return;
+
+    const gruposDisponibles = ["Resumen", "Cargas", "Kilometraje", "Vencimientos"];
+    if (grupos) {
+      grupos.innerHTML = gruposDisponibles.map(grupo => `<button class="reports-group ${grupo === grupoActivo ? "active" : ""}" data-group="${grupo}" type="button">${grupo}</button>`).join("");
+      grupos.querySelectorAll("[data-group]").forEach(boton => boton.addEventListener("click", () => {
+        grupoActivo = boton.dataset.group;
+        pintarReporte();
+      }));
+    }
+    if (tabs) tabs.innerHTML = "";
+
+    pintarReporteTema(grupoActivo, body);
+  }
+
+  // Si en el dashboard ya se eligió una unidad, los reportes abren filtrados a esa unidad.
+  const tomarUnidadDelDashboard = () => {
+    if ($("unit")?.value) RT.unidades = [tdUnidad($("unit").value)];
+  };
+
+  $("reportsPrint").addEventListener("click", () => window.print());
+
+  // El PDF contiene solo la sección seleccionada (Resumen, Cargas, Kilometraje o Vencimientos).
+  const nombresReporte = { Resumen: "Resumen", Cargas: "Cargas de combustible", Kilometraje: "Kilometraje", Vencimientos: "Vencimientos" };
+  let tituloAntesDeImprimir = "";
+  const animacionAntesDeImprimir = typeof Chart !== "undefined" ? Chart.defaults.animation : undefined;
+  window.addEventListener("beforeprint", () => {
+    if (!overlay.classList.contains("open")) return;
+    const body = $("reportsBody");
+    const textoFecha = id => $(id)?.value ? rtFecha(tdFecha($(id).value)) : "";
+    const desde = textoFecha("rtDesde");
+    const hasta = textoFecha("rtHasta");
+    const fechas = desde || hasta ? `Del ${desde || "inicio"} al ${hasta || "último registro"}` : "Todas las fechas";
+    body.querySelector(".rt-impresion")?.remove();
+    body.insertAdjacentHTML("afterbegin", `<div class="rt-impresion"><small>Logística HP · Reporte</small><h2>${nombresReporte[grupoActivo] || grupoActivo}</h2><p><b>Vehículos:</b> ${RT.unidades.length ? rtNombresSeleccion() : "Todos"} · <b>Periodo:</b> ${fechas}${grupoActivo === "Vencimientos" && RT.estadoVencimiento ? ` · <b>Estado:</b> ${$("rtEstadoVenc")?.querySelector(".on")?.textContent || RT.estadoVencimiento}` : ""} · <b>Generado:</b> ${new Date().toLocaleString("es-MX", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}</p></div>`);
+    tituloAntesDeImprimir = document.title;
+    document.title = `Reporte ${nombresReporte[grupoActivo] || grupoActivo} - Logistica HP - ${rtClaveFecha(rtHoy())}`;
+    document.body.classList.add("imprimiendo-reporte");
+    // Las gráficas se dibujaron al ancho de la pantalla; se redibujan al ancho útil de una hoja carta/A4 horizontal.
+    // Sin animación: si no, se imprimen a medio crecer (también al redibujarse por el tamaño de la hoja).
+    if (typeof Chart !== "undefined") Chart.defaults.animation = false;
+    RT.graficas.forEach(grafica => {
+      grafica.stop();
+      grafica.options.animation = false;
+      Object.values(grafica.options.scales || {}).forEach(axis => {
+        if (axis.ticks) axis.ticks.color = '#526671';
+        if (axis.grid) axis.grid.color = '#d4dfe4';
+      });
+      if (grafica.options.plugins?.legend?.labels) grafica.options.plugins.legend.labels.color = '#526671';
+      // En el Resumen la gráfica comparte la fila con la tabla, así que es más angosta.
+      const enResumen = Boolean(grafica.canvas.closest(".rt-resumen-par"));
+      grafica.resize(enResumen ? 620 : 920, enResumen ? 260 : 280);
+      grafica.update("none");
+    });
+  });
+  window.addEventListener("afterprint", () => {
+    if (!document.body.classList.contains("imprimiendo-reporte")) return;
+    document.body.classList.remove("imprimiendo-reporte");
+    RT.graficas.forEach(grafica => {
+      grafica.resize();
+      grafica.options.animation = undefined;
+    });
+    if (typeof Chart !== "undefined") Chart.defaults.animation = animacionAntesDeImprimir;
+    document.title = tituloAntesDeImprimir;
+    $("reportsBody")?.querySelector(".rt-impresion")?.remove();
+    window.actualizarReportes?.();
+  });
+  $("reportsTab").addEventListener("click", () => { $("dashboardTab").classList.remove("active"); $("reportsTab").classList.add("active"); tomarUnidadDelDashboard(); overlay.classList.add("open"); pintarReporte(); });
+  $("dashboardTab").addEventListener("click", () => { $("reportsTab").classList.remove("active"); $("dashboardTab").classList.add("active"); overlay.classList.remove("open"); controlRefresh?.run("initial"); });
+  $("reportsClose").addEventListener("click", () => { overlay.classList.remove("open"); $("reportsTab").classList.remove("active"); $("dashboardTab").classList.add("active"); controlRefresh?.run("initial"); });
+  document.addEventListener("keydown", evento => { if (evento.key === "Escape") overlay.classList.remove("open"); });
+  window.actualizarReportes = pintarReporte;
+}
+
+document.addEventListener("DOMContentLoaded", crearReportes);
+insertarIconosSeccion();
+
+// Al entrar se consulta la fuente y se muestra la carga animada.
+document.addEventListener("DOMContentLoaded", () => {
+  dbMostrarInicio();
+  $("refreshButton").innerHTML = DB_REFRESH_ICON + '<span>Actualizar</span>';
+  controlRefresh = new ControlRefresh({load: consultarYMostrarError});
+  controlRefresh.start();
+});
+window.addEventListener('pagehide', () => controlRefresh?.stop());
+window.addEventListener('pageshow', event => { if (event.persisted) controlRefresh?.start(true); });
+</script>
+
+<style>
+.rt{display:grid;gap:16px;color:#2d3035}
+.rt-hero{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid #d5dbe0;border-radius:10px;padding:16px 18px;box-shadow:0 2px 8px #24344716}
+.rt-hero h2{margin:0 0 6px;font-size:20px;color:#1f2a33}
+.rt-hero p{margin:0;font-size:14px;line-height:1.5;color:#36434c;max-width:760px}
+.rt-hero p b{color:#1f2a33}
+.rt-controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.rt-controls label{display:grid;gap:4px;font-size:11px;font-weight:700;color:#68747c;text-transform:uppercase;letter-spacing:.03em}
+.rt-controls input[type=date]{padding:6px 8px;border:1px solid #c9d0d6;border-radius:6px;background:#fff;color:#1f2a33;font:600 12px Arial}
+.rt-controls input[type=date].activo{border-color:#650b30;box-shadow:0 0 0 2px #650b3022}
+.rt-chips{display:flex;flex-wrap:wrap;gap:6px;max-width:520px}
+/* Las secciones del reporte son pestañas (subrayado), no pastillas como los filtros de vehículos */
+.reports-groups{gap:4px;padding:6px 18px 0;border-bottom:1px solid #d5dbe0}
+.reports-group{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#36434c;padding:10px 18px;font-size:14px;font-weight:800}
+.reports-group:hover{background:#f6eff2;color:#650b30}
+.reports-group.active{background:transparent;border-color:transparent;border-bottom-color:#650b30;color:#650b30}
+.rt-chips button{display:inline-flex;align-items:center;gap:5px;border:1px solid #c9d0d6;border-radius:14px;background:#fff;color:#36434c;padding:5px 10px;font:700 12px Arial;cursor:pointer}
+.rt-chips button i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.rt-chips button.on{background:#650b30;border-color:#650b30;color:#fff}
+.rt-limpiar{border:0;background:none;color:#650b30;font:700 12px Arial;cursor:pointer;text-decoration:underline;padding:8px 0}
+.rt-controls select{min-width:150px;padding:7px 8px;border:1px solid #c9d0d6;border-radius:6px;background:#fff;color:#1f2a33;font:600 12px Arial}
+.rt-seg{display:inline-flex;border:1px solid #c9d0d6;border-radius:6px;overflow:hidden}
+.rt-seg button{border:0;border-right:1px solid #c9d0d6;background:#fff;color:#36434c;padding:7px 11px;font:700 12px Arial;cursor:pointer}
+.rt-seg button:last-child{border-right:0}.rt-seg button.on{background:#650b30;color:#fff}
+.rt-aviso{display:flex;gap:10px;align-items:flex-start;background:#fff8e6;border:1px solid #f1d38a;border-radius:10px;padding:10px 14px;font-size:13px;color:#5c4300}
+.rt-sube,.rt-baja,.rt-igual{font-weight:800}
+.rt-sube{color:#1c5cab}.rt-baja{color:#a8431a}.rt-igual{color:#52514e}
+.rt-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+.rt-card{background:#fff;border:1px solid #d5dbe0;border-radius:10px;padding:16px;box-shadow:0 2px 8px #24344716;min-width:0}
+.rt-card h3{margin:0 0 2px;font-size:15px;color:#1f2a33}
+.rt-card .ayuda{margin:0 0 12px;color:#68747c;font-size:12px}
+.rt-chart{position:relative;height:290px}
+.rt-seccion{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+.rt-seccion h3{margin:0;font-size:16px;color:#1f2a33}.rt-seccion span{color:#68747c;font-size:12px}
+.rt-vehiculos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rt-veh{background:#fff;border:1px solid #d5dbe0;border-radius:10px;padding:14px;cursor:pointer;display:grid;gap:8px;text-align:left;font:12px Arial;color:#2d3035;box-shadow:0 2px 8px #24344716}
+.rt-veh:hover{border-color:#650b30}.rt-veh.sel{border:2px solid #650b30;padding:13px}
+.rt-veh-head{display:flex;align-items:center;gap:10px}
+.rt-veh-head img{width:70px;height:40px;object-fit:contain;mix-blend-mode:multiply;margin-left:auto}
+.rt-veh-head .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.rt-veh-head b{display:block;font-size:15px;color:#1f2a33}.rt-veh-head small{color:#68747c}
+.rt-veh .etiqueta{color:#68747c;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.rt-veh .monto{font-size:24px;font-weight:800;color:#1f2a33;line-height:1.1}
+.rt-veh .frase{color:#36434c;font-size:12px;line-height:1.45}
+.rt-veh svg{width:100%;height:58px;display:block}
+.rt-veh .pie{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #eef1f3;padding-top:8px;color:#68747c}
+.rt-veh .pie b{color:#36434c}
+.rt-chip{display:inline-flex;align-items:center;gap:5px;border-radius:12px;padding:3px 9px;font-weight:800;font-size:11px;white-space:nowrap}
+.rt-chip.vencido{background:#fbe4e4;color:#a11d1d}.rt-chip.pronto{background:#ffe6cf;color:#8a3c00}
+.rt-chip.proximo{background:#fff4c2;color:#6b5400}.rt-chip.vigente{background:#e3f4e8;color:#17663a}
+.rt-chip.neutro{background:#eef1f3;color:#52514e}
+.rt-barra{height:8px;background:#eef1f3;border-radius:4px;overflow:hidden}.rt-barra i{display:block;height:100%;border-radius:4px}
+.rt-lista{display:grid;gap:8px;max-height:420px;overflow:auto}
+.rt-item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:1px solid #e7eaed;border-radius:8px;padding:9px 11px;font-size:12px}
+.rt-item b{color:#1f2a33}.rt-item small{display:block;color:#68747c;margin-top:2px}
+.rt-filas{display:grid;gap:7px}
+.rt-fila{display:grid;grid-template-columns:60px 1fr auto;gap:8px;align-items:center;font-size:12px}
+.rt-fila span:first-child{color:#68747c;font-weight:700}
+.rt-tabla-wrap{overflow:auto;max-height:420px}
+.rt-tabla{width:100%;border-collapse:collapse;font-size:12px}
+.rt-tabla th{position:sticky;top:0;background:#eef1f3;color:#36434c;text-align:left;padding:8px;font-size:11px;text-transform:uppercase}
+.rt-tabla td{border-bottom:1px solid #e7eaed;padding:8px;font-variant-numeric:tabular-nums}
+.rt-tabla td.num,.rt-tabla th.num{text-align:right}
+.rt-vacio{padding:18px;color:#68747c;text-align:center}
+.rt-monto-fila{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.rt-estados{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rt-card > .etiqueta{color:#68747c;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.rt-card > .monto{font-size:26px;font-weight:800;color:#1f2a33;margin:6px 0 2px}
+.rt-card > .frase{color:#68747c;font-size:12px}
+.rt-grid.rt-par{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rt-par .rt-tabla-wrap{max-height:330px}
+@media(max-width:1000px){.rt-grid.rt-par{grid-template-columns:1fr}}
+.rt-venc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rt-venc-kpi{background:#fff;border:1px solid #d5dbe0;border-left:6px solid #8a8d91;border-radius:10px;padding:12px 16px;box-shadow:0 2px 8px #24344716;text-align:left;font:12px Arial;color:#2d3035;cursor:pointer}
+.rt-venc-kpi:hover{border-color:#650b30}
+.rt-venc-kpi.activo{outline:2px solid #650b30;outline-offset:1px;background:#fbf3f6}
+.rt-venc-kpi span{display:block;font-weight:800;font-size:13px;color:#36434c}
+.rt-venc-kpi b{display:block;font-size:32px;line-height:1.15;margin:4px 0 2px}
+.rt-venc-kpi small{display:block;color:#68747c;font-size:12px}
+.rt-venc-kpi.vencido{border-left-color:#c62828}.rt-venc-kpi.vencido b{color:#a11d1d}
+.rt-venc-kpi.pronto{border-left-color:#ff9016}.rt-venc-kpi.pronto b{color:#8a3c00}
+.rt-venc-kpi.proximo{border-left-color:#e0b800}.rt-venc-kpi.proximo b{color:#6b5400}
+.rt-venc-kpi.vigente{border-left-color:#1f9d55}.rt-venc-kpi.vigente b{color:#17663a}
+.rt-tabla td small{display:block;color:#68747c;font-size:11px;margin-top:1px}
+.rt-pendientes td{white-space:normal;vertical-align:middle}
+.rt-semaforo td{white-space:normal;vertical-align:middle}
+.rt-semaforo tbody tr{cursor:pointer}
+.rt-semaforo tbody tr:hover td{background:#f7f8f9}
+.rt-semaforo tbody tr.sel td{background:#fbf3f6}
+.rt-veh-celda{display:flex;align-items:center;gap:8px;min-width:190px}
+.rt-veh-celda .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.rt-veh-celda img{width:56px;height:32px;object-fit:contain;mix-blend-mode:multiply}
+.rt-veh-celda b{display:block;font-size:13px;color:#1f2a33}
+.rt-celda{min-width:120px}
+.rt-celda b{display:block;margin-top:5px;font-size:12px;color:#1f2a33}
+.rt-celda.neutro span{color:#8a8d91;font-size:12px}
+.rt-celda.vencido{background:#fdf3f3}.rt-celda.pronto{background:#fff5ec}.rt-celda.proximo{background:#fffbe8}
+.rt-grid.rt-venc-par{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:stretch}
+.rt-venc-grafica{display:flex;flex-direction:column}
+.rt-venc-grafica .rt-chart{flex:1;min-height:300px}
+@media(max-width:1200px){.rt-grid.rt-venc-par{grid-template-columns:1fr}}
+@media(max-width:900px){.rt-venc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rt-quitar{border:1px solid #650b30;border-radius:6px;background:#fff;color:#650b30;padding:5px 10px;font-weight:700;cursor:pointer}
+@media(max-width:1000px){.rt-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.reports-body{padding:12px}.rt-chart{height:240px}.rt-hero h2{font-size:17px}}
+.rt-impresion{display:none}
+@media print{
+  body.imprimiendo-reporte .page,body.imprimiendo-reporte .login-screen,body.imprimiendo-reporte .dashboard-nav{display:none!important}
+  body.imprimiendo-reporte{background:#fff}
+  .rt *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .rt-impresion{display:block!important;border-bottom:2px solid #650b30;padding-bottom:8px}
+  .rt-impresion h2{margin:0 0 4px;font-size:20px;color:#650b30}
+  .rt-impresion small{display:block;color:#68747c;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:10px}
+  body.imprimiendo-reporte .reports-head{display:none!important}
+  body .rt-grid.rt-resumen-par{display:grid!important;grid-template-columns:3fr 2fr;gap:10px}
+  body .rt-grid.rt-resumen-par > *{margin-bottom:0}
+  body .rt-venc-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rt-venc-kpi{padding:8px 12px;box-shadow:none}
+  .rt-venc-kpi b{font-size:24px}
+  .rt-semaforo tr,.rt-pendientes tr{break-inside:avoid}
+  .rt-impresion p{margin:0;font-size:12px;color:#36434c}
+  .rt-controls,.rt-quitar,.rt-seccion span{display:none!important}
+  .rt-hero h2{display:none}
+  .rt-grid:not([style]),.rt-grid.rt-par{display:block!important}
+  .rt-grid:not([style]) > *,.rt-grid.rt-par > *{margin-bottom:10px}
+  .rt-tabla-wrap,.rt-par .rt-tabla-wrap,.rt-lista{max-height:none!important;overflow:visible!important}
+  .rt-tabla th{position:static}
+  .rt-tabla tr,.rt-item,.rt-veh,.rt-hero,.rt-card > .monto{break-inside:avoid}
+  .rt-card:has(canvas){break-inside:avoid}
+  .rt-card,.rt-veh,.rt-hero{box-shadow:none!important}
+  .rt-vehiculos{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @page{size:landscape;margin:10mm}
+  body.imprimiendo-reporte .reports-shell,body.imprimiendo-reporte .reports-body{overflow:visible!important;min-height:0!important}
+  body.imprimiendo-reporte .reports-body{padding:8px 0!important}
+  body.imprimiendo-reporte .reports-overlay,body.imprimiendo-reporte .reports-shell,body.imprimiendo-reporte .reports-body{background:#fff!important}
+  .rt-card,.rt-veh,.rt-hero{border-color:#c9d0d6}
+  .rt-solo-pantalla{display:none}
+  .rt{gap:10px}
+  .rt-chart{height:auto!important}
+  .rt-chart canvas{max-width:100%!important;height:auto!important}
+  .rt-tabla{font-size:10px}
+  .rt-tabla td,.rt-tabla th{padding:4px 6px}
+  .rt-veh{padding:10px;gap:5px}
+  .rt-veh .monto{font-size:18px}
+  .rt-veh svg{height:40px}
+  .rt-card > .monto{font-size:20px}
+  .rt-hero{padding:10px 12px}
+  .rt-hero p{font-size:12px;max-width:none}
+}
+</style>
+<script src="/static/control/vendor/chart.umd.min.js" defer></script>
+<script>
+// ===== Reportes por tema: Cargas, Kilometraje y Vencimientos =====
+const RT_COLORES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"];
+const RT = { unidades: [], estadoVencimiento: "", periodo: "180", ver: "mes", verPorTema: { Resumen: "mes", Cargas: "dia", Kilometraje: "dia" }, graficas: [], fechas: { Cargas: {}, Kilometraje: {}, Vencimientos: {} } };
+
+// Resumen y Cargas usan los mismos datos, así que comparten las fechas elegidas.
+function rtTemaFechas(tema) {
+  return tema === "Resumen" ? "Cargas" : tema;
+}
+
+function tdUnidad(valor) {
+  const texto = String(valor ?? "").trim();
+  const coincidencia = texto.match(/\bU\s*-?\s*(\d{1,3})\b/i);
+  return coincidencia ? "U-" + coincidencia[1].padStart(2, "0") : texto;
+}
+
+function tdFecha(valor) {
+  if (valor === null || valor === undefined || valor === "") return null;
+  if (valor instanceof Date) return Number.isNaN(valor.getTime()) ? null : valor;
+  const texto = String(valor).trim();
+  let m = texto.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) {
+    if (texto.length > 10) {
+      const fecha = new Date(texto);
+      if (!Number.isNaN(fecha.getTime())) return new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate());
+    }
+    return new Date(+m[1], +m[2] - 1, +m[3]);
+  }
+  m = texto.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})\b/);
+  if (m) {
+    let dia = +m[1];
+    let mes = +m[2];
+    let anio = +m[3];
+    if (anio < 100) anio += 2000;
+    if (mes > 12 && dia <= 12) [dia, mes] = [mes, dia];
+    if (mes < 1 || mes > 12 || dia < 1 || dia > 31) return null;
+    return new Date(anio, mes - 1, dia);
+  }
+  return null;
+}
+
+function tdNumero(valor) {
+  if (typeof valor === "number") return Number.isFinite(valor) ? valor : null;
+  const texto = String(valor ?? "").trim();
+  if (!texto || /[\/]/.test(texto) || /^\d{4}-\d{2}-\d{2}/.test(texto)) return null;
+  if (!/^[-+$\s]*[\d.,]+\s*(km|kms|l|lt|lts|litros|mxn|\$|%)?$/i.test(texto)) return null;
+  return numero(texto);
+}
+
+function rtIncluye(unidad) {
+  return !RT.unidades.length || RT.unidades.includes(unidad);
+}
+
+function rtNombresSeleccion() {
+  const nombres = RT.unidades.map(escapeHtml);
+  return nombres.length > 1 ? nombres.slice(0, -1).join(", ") + " y " + nombres[nombres.length - 1] : nombres.join("");
+}
+
+function rtRango(tema) {
+  const f = RT.fechas[rtTemaFechas(tema)] || {};
+  let desde = f.desde ? tdFecha(f.desde) : null;
+  let hasta = f.hasta ? tdFecha(f.hasta) : null;
+  if (desde && hasta && desde > hasta) [desde, hasta] = [hasta, desde];
+  return { desde, hasta, activo: Boolean(desde || hasta) };
+}
+
+function rtFechaInput(fecha) {
+  return fecha ? rtClaveFecha(fecha) : "";
+}
+
+function rtHoy() {
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+  return hoy;
+}
+
+function rtClaveFecha(fecha) {
+  return fecha.getFullYear() + "-" + String(fecha.getMonth() + 1).padStart(2, "0") + "-" + String(fecha.getDate()).padStart(2, "0");
+}
+
+function rtFecha(fecha, conAnio = true) {
+  if (!fecha) return "—";
+  return fecha.toLocaleDateString("es-MX", conAnio ? { day: "numeric", month: "short", year: "numeric" } : { day: "numeric", month: "short" });
+}
+
+function rtHace(dias) {
+  if (dias <= 0) return "hoy";
+  if (dias === 1) return "ayer";
+  return `hace ${dias} días`;
+}
+
+function rtDinero(valor) {
+  return "$" + Math.round(valor || 0).toLocaleString("es-MX");
+}
+
+function rtKm(valor) {
+  return Math.round(valor || 0).toLocaleString("es-MX") + " km";
+}
+
+function rtCompacto(valor, tipo) {
+  const texto = Math.abs(valor) >= 10000
+    ? valor.toLocaleString("es-MX", { notation: "compact", maximumFractionDigits: 1 })
+    : Math.round(valor).toLocaleString("es-MX");
+  return tipo === "dinero" ? "$" + texto : texto + (tipo === "km" ? " km" : "");
+}
+
+function rtCambio(actual, anterior, palabraMas = "más", palabraMenos = "menos") {
+  if (anterior === null || anterior === undefined) return { clase: "rt-igual", corto: "", texto: "sin datos del periodo anterior para comparar" };
+  if (!anterior && !actual) return { clase: "rt-igual", corto: "", texto: "sin registros en este periodo ni en el anterior" };
+  if (!anterior) return { clase: "rt-sube", corto: "nuevo", texto: "en el periodo anterior no hubo registros" };
+  const pct = (actual - anterior) / anterior * 100;
+  if (Math.abs(pct) < 3) return { clase: "rt-igual", corto: "= igual", texto: "prácticamente igual que en el periodo anterior" };
+  const sube = pct > 0;
+  const valor = Math.abs(pct).toLocaleString("es-MX", { maximumFractionDigits: 0 });
+  return {
+    clase: sube ? "rt-sube" : "rt-baja",
+    corto: `${sube ? "▲" : "▼"} ${valor}%`,
+    porcentaje: true,
+    texto: `${valor}% ${sube ? palabraMas : palabraMenos} que en el periodo anterior`
+  };
+}
+
+function rtClave(fila, ...palabras) {
+  return Object.keys(fila || {}).find(clave => {
+    const nombre = textoNormalizado(clave);
+    return palabras.every(palabra => nombre.includes(palabra));
+  });
+}
+
+function rtInfoUnidades() {
+  const info = {};
+  (datosDashboard.flotilla || []).forEach(fila => {
+    const unidad = tdUnidad(fila.UNIDAD_ID || fila.UNIDAD || fila.ID);
+    if (!unidad) return;
+    info[unidad] = {
+      linea: String(fila.LINEA || "").trim(),
+      placa: String(fila.PLACA || "").trim(),
+      estado: String(fila.ESTADO_UNIDAD || "").trim(),
+      kmActual: tdNumero(fila.KM_ACTUAL),
+      proximoServicio: tdNumero(fila.PROXIMO_SERVICIO_KM),
+      kmFaltantes: tdNumero(fila.KM_FALTANTES),
+      servicio: String(fila.SERVICIO || "").trim()
+    };
+  });
+  return info;
+}
+
+function rtListaUnidades(extra = []) {
+  const unidades = new Set(Object.keys(rtInfoUnidades()));
+  extra.forEach(unidad => unidad && unidades.add(unidad));
+  return [...unidades].sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
+}
+
+function rtColor(unidad, unidades) {
+  const indice = unidades.indexOf(unidad);
+  return indice >= 0 && indice < RT_COLORES.length ? RT_COLORES[indice] : "#8a8d91";
+}
+
+function rtImagen(unidad) {
+  return typeof VEHICLE_IMAGES !== "undefined" && VEHICLE_IMAGES[unidad] ? `<img src="${VEHICLE_IMAGES[unidad]}" alt="">` : "";
+}
+
+function rtCabeceraVehiculo(unidad, unidades, info) {
+  const datos = info[unidad] || {};
+  const subtitulo = [datos.linea, datos.placa].filter(Boolean).join(" · ");
+  return `<div class="rt-veh-head"><span class="dot" style="background:${rtColor(unidad, unidades)}"></span><div><b>${escapeHtml(unidad)}</b><small>${escapeHtml(subtitulo || "Sin datos de flotilla")}</small></div>${rtImagen(unidad)}</div>`;
+}
+
+// Lee un bloque de la hoja Reportes y lo convierte en eventos {unidad, fecha, valor}.
+function rtEventos(patronBloque, palabrasValor, respaldo) {
+  const bloques = datosDashboard.reportes || {};
+  const nombre = Object.keys(bloques).find(n => patronBloque.test(textoNormalizado(n)) && (bloques[n] || []).length);
+  const filas = nombre ? bloques[nombre] : (respaldo || []);
+  const eventos = filas.map(fila => {
+    const claveUnidad = claveUnidadRegistro(fila);
+    const claveFecha = rtClave(fila, "fecha");
+    const claveValor = Object.keys(fila).find(clave => {
+      const n = textoNormalizado(clave);
+      return clave !== claveFecha && palabrasValor.some(palabra => n.includes(palabra));
+    });
+    return {
+      unidad: tdUnidad(claveUnidad ? fila[claveUnidad] : ""),
+      fecha: tdFecha(claveFecha ? fila[claveFecha] : ""),
+      valor: tdNumero(claveValor ? fila[claveValor] : null),
+      original: claveUnidad ? String(fila[claveUnidad]).trim() : ""
+    };
+  }).filter(evento => evento.unidad && evento.fecha && evento.valor !== null);
+  return { eventos, hoja: nombre ? nombre.replace(/_/g, " ") : "Cargas" };
+}
+
+// Ventana del reporte: termina en el último dato (ignorando fechas sueltas muy posteriores) y se compara con la ventana previa.
+function rtVentana(eventos, tema) {
+  const fechas = eventos.map(evento => evento.fecha.getTime()).sort((a, b) => a - b);
+  let iCorte = fechas.length - 1;
+  while (iCorte > 0 && fechas[iCorte] - fechas[iCorte - 1] > 90 * 864e5 && iCorte >= fechas.length * 0.95) iCorte--;
+  const primera = new Date(fechas[0]);
+  const rango = rtRango(tema);
+  if (rango.activo) {
+    const inicio = rango.desde || primera;
+    const corte = rango.hasta || new Date(fechas[fechas.length - 1]);
+    const dias = Math.round((corte - inicio) / 864e5) + 1;
+    const inicioAnterior = new Date(inicio);
+    inicioAnterior.setDate(inicioAnterior.getDate() - dias);
+    return { corte, primera, inicio, inicioAnterior, dias, aislados: [], hayAnterior: primera < inicio, personalizado: true, ultimoDato: new Date(fechas[fechas.length - 1]) };
+  }
+  const corte = new Date(fechas[iCorte]);
+  const dias = RT.periodo === "todo" ? Math.round((corte - primera) / 864e5) + 1 : Number(RT.periodo);
+  const inicio = new Date(corte);
+  inicio.setDate(inicio.getDate() - dias + 1);
+  const inicioAnterior = new Date(inicio);
+  inicioAnterior.setDate(inicioAnterior.getDate() - dias);
+  const aislados = fechas.slice(iCorte + 1).map(t => new Date(t));
+  return { corte, primera, inicio, inicioAnterior, dias, aislados, hayAnterior: primera < inicio, personalizado: false, ultimoDato: new Date(fechas[fechas.length - 1]) };
+}
+
+function rtCubetas(ventana) {
+  const cubetas = [];
+  const inicioCubeta = fecha => {
+    const d = new Date(fecha.getFullYear(), fecha.getMonth(), RT.ver === "mes" ? 1 : fecha.getDate());
+    if (RT.ver === "semana") d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    return d;
+  };
+  const avanzar = d => {
+    if (RT.ver === "mes") d.setMonth(d.getMonth() + 1);
+    else d.setDate(d.getDate() + (RT.ver === "dia" ? 1 : 7));
+  };
+  for (let d = inicioCubeta(ventana.inicio); d <= ventana.corte; avanzar(d)) {
+    cubetas.push(new Date(d));
+  }
+  const indice = fecha => {
+    const clave = rtClaveFecha(inicioCubeta(fecha));
+    return cubetas.findIndex(c => rtClaveFecha(c) === clave);
+  };
+  // La primera y la última cubeta se recortan a las fechas del reporte, para que coincidan con la tabla.
+  const desde = i => cubetas[i] < ventana.inicio ? ventana.inicio : cubetas[i];
+  const hasta = i => {
+    const fin = new Date(cubetas[i]);
+    avanzar(fin);
+    fin.setDate(fin.getDate() - 1);
+    return fin > ventana.corte ? ventana.corte : fin;
+  };
+  const diaMes = fecha => fecha.toLocaleDateString("es-MX", { day: "numeric", month: "short" });
+  // Cada semana se rotula con sus días (p. ej. "5–11 oct") para que se vea qué fechas de la tabla incluye.
+  const etiqueta = fecha => {
+    const i = cubetas.findIndex(c => c.getTime() === fecha.getTime());
+    if (RT.ver === "mes") return fecha.toLocaleDateString("es-MX", { month: "short", year: "2-digit" });
+    if (i < 0) return diaMes(fecha);
+    const a = desde(i);
+    const b = hasta(i);
+    if (RT.ver === "dia" || a.getTime() === b.getTime()) return diaMes(a);
+    return a.getMonth() === b.getMonth() ? `${a.getDate()}–${diaMes(b)}` : `${diaMes(a)}–${diaMes(b)}`;
+  };
+  const rango = i => RT.ver === "dia" ? rtFecha(desde(i)) : `Del ${rtFecha(desde(i))} al ${rtFecha(hasta(i))}`;
+  return { cubetas, indice, etiqueta, rango };
+}
+
+const RT_DIAS_SIN_CARGAR = 30;
+const RT_DIAS_HUECO = 30;
+
+// Periodos de más de 30 días sin ningún registro dentro de las fechas del reporte (p. ej. la hoja no se llenó)
+function rtHuecos(eventos, inicio, corte) {
+  const fechas = [...new Set(eventos.filter(e => e.fecha >= inicio && e.fecha <= corte).map(e => e.fecha.getTime()))].sort((a, b) => a - b);
+  const huecos = [];
+  for (let i = 1; i < fechas.length; i++) {
+    const dias = Math.round((fechas[i] - fechas[i - 1]) / 864e5);
+    if (dias > RT_DIAS_HUECO) huecos.push({ desde: new Date(fechas[i - 1]), hasta: new Date(fechas[i]), dias });
+  }
+  return huecos;
+}
+
+function rtAvisoHuecos(huecos, que) {
+  if (!huecos.length) return "";
+  const lista = huecos.map(h => `del <b>${rtFecha(h.desde)}</b> al <b>${rtFecha(h.hasta)}</b> (${h.dias} días)`).join("; ");
+  return `No hay registros de ${que} ${lista}. Si sí hubo ${que} en esas fechas, falta capturarlas en la hoja; las gráficas por día juntan esas fechas.`;
+}
+
+function rtMediana(valores) {
+  const orden = [...valores].sort((a, b) => a - b);
+  if (!orden.length) return 0;
+  const mitad = Math.floor(orden.length / 2);
+  return orden.length % 2 ? orden[mitad] : (orden[mitad - 1] + orden[mitad]) / 2;
+}
+
+function rtMiniBarras(valores, etiquetas, color, formato) {
+  if (!valores.length) return "";
+  const max = Math.max(...valores, 1);
+  const ancho = 200 / valores.length;
+  const barras = valores.map((valor, i) => {
+    const alto = valor ? Math.max(2, valor / max * 40) : 0;
+    return `<g><title>${escapeHtml(etiquetas[i])}: ${escapeHtml(formato(valor))}</title><rect x="${(i * ancho + ancho * 0.15).toFixed(1)}" y="${(44 - alto).toFixed(1)}" width="${(ancho * 0.7).toFixed(1)}" height="${alto.toFixed(1)}" rx="2" fill="${valor ? color : "#e7eaed"}"></rect>${valor ? "" : `<rect x="${(i * ancho + ancho * 0.15).toFixed(1)}" y="42" width="${(ancho * 0.7).toFixed(1)}" height="2" fill="#d5dbe0"></rect>`}</g>`;
+  }).join("");
+  return `<svg viewBox="0 0 200 58" preserveAspectRatio="none" aria-hidden="true">${barras}<text x="0" y="56" font-size="9" fill="#68747c">${escapeHtml(etiquetas[0])}</text><text x="200" y="56" font-size="9" fill="#68747c" text-anchor="end">${escapeHtml(etiquetas[etiquetas.length - 1])}</text></svg>`;
+}
+
+function rtControles(unidades, conTiempo, tema, limites = {}) {
+  const rango = rtRango(tema);
+  const chips = [`<button type="button" data-u="" class="${RT.unidades.length ? "" : "on"}">Todos</button>`,
+    ...unidades.map(u => `<button type="button" data-u="${escapeHtml(u)}" class="${RT.unidades.includes(u) ? "on" : ""}"><i style="background:${rtColor(u, unidades)}"></i>${escapeHtml(u)}</button>`)].join("");
+  return `<div class="rt-controls">
+    <label>Vehículos <span style="text-transform:none;font-weight:400">(puedes elegir varios)</span><span class="rt-chips" id="rtUnidades">${chips}</span></label>
+    <label>Desde<input type="date" id="rtDesde" class="${rango.desde ? "activo" : ""}" value="${rtFechaInput(rango.desde || limites.desde)}" ${limites.min ? `min="${rtFechaInput(limites.min)}"` : ""} ${limites.max ? `max="${rtFechaInput(limites.max)}"` : ""}></label>
+    <label>Hasta<input type="date" id="rtHasta" class="${rango.hasta ? "activo" : ""}" value="${rtFechaInput(rango.hasta || limites.hasta)}" ${limites.min ? `min="${rtFechaInput(limites.min)}"` : ""} ${limites.max ? `max="${rtFechaInput(limites.max)}"` : ""}></label>
+    ${rango.activo ? `<button type="button" class="rt-limpiar" id="rtLimpiarFechas">Restablecer fechas</button>` : ""}
+    ${conTiempo ? `
+    <label>Ver por<span class="rt-seg" id="rtVer">${[["dia", "Día"], ["semana", "Semana"], ["mes", "Mes"]].map(([v, t]) => `<button type="button" data-v="${v}" class="${RT.ver === v ? "on" : ""}">${t}</button>`).join("")}</span></label>` : ""}
+  </div>`;
+}
+
+function rtConectar(body, tema) {
+  const repintar = () => pintarReporteTema(tema, body);
+  $("rtUnidades")?.querySelectorAll("button").forEach(boton => boton.addEventListener("click", () => {
+    const unidad = boton.dataset.u;
+    if (!unidad) RT.unidades = [];
+    else RT.unidades = RT.unidades.includes(unidad) ? RT.unidades.filter(u => u !== unidad) : [...RT.unidades, unidad];
+    repintar();
+  }));
+  [["rtDesde", "desde"], ["rtHasta", "hasta"]].forEach(([id, campo]) => {
+    $(id)?.addEventListener("change", e => { const clave = rtTemaFechas(tema); RT.fechas[clave] = { ...(RT.fechas[clave] || {}), [campo]: e.target.value }; repintar(); });
+  });
+  $("rtLimpiarFechas")?.addEventListener("click", () => { RT.fechas[rtTemaFechas(tema)] = {}; repintar(); });
+  $("rtVer")?.querySelectorAll("button").forEach(boton => boton.addEventListener("click", () => { RT.verPorTema[tema] = boton.dataset.v; repintar(); }));
+  body.querySelectorAll("[data-limpiar-unidades]").forEach(boton => boton.addEventListener("click", () => { RT.unidades = []; repintar(); }));
+  body.querySelectorAll("[data-unidad]").forEach(elemento => elemento.addEventListener("click", () => {
+    const unidad = elemento.dataset.unidad;
+    RT.unidades = RT.unidades.includes(unidad) ? RT.unidades.filter(u => u !== unidad) : [...RT.unidades, unidad];
+    repintar();
+    body.closest(".reports-overlay")?.scrollTo({ top: 0, behavior: "smooth" });
+  }));
+}
+
+function rtDestruirGraficas() {
+  RT.graficas.forEach(grafica => grafica.destroy());
+  RT.graficas = [];
+}
+
+function rtGrafica(id, configuracion) {
+  const lienzo = $(id);
+  if (!lienzo) return;
+  if (typeof Chart === "undefined") {
+    lienzo.parentNode.innerHTML = `<div class="rt-vacio">No se pudieron cargar las gráficas. Recarga la aplicación para volver a intentar.</div>`;
+    return;
+  }
+  const theme = getComputedStyle(document.documentElement);
+  const ink = theme.getPropertyValue('--hp-text').trim();
+  const muted = theme.getPropertyValue('--hp-muted').trim();
+  const line = theme.getPropertyValue('--hp-line').trim();
+  const palette = {'#36434c':ink, '#68747c':muted, '#53616a':muted, '#eef1f3':line, '#e9edef':line,
+    '#650b30':document.documentElement.dataset.hpTheme === 'dark' ? '#d27b9f' : '#8b2851'};
+  function tint(node) {
+    if (!node || typeof node !== 'object') return;
+    Object.keys(node).forEach(key => {
+      if (typeof node[key] === 'string' && palette[node[key].toLowerCase()]) node[key] = palette[node[key].toLowerCase()];
+      else if (typeof node[key] === 'object') tint(node[key]);
+    });
+  }
+  tint(configuracion);
+  Chart.defaults.font.family = theme.getPropertyValue('--hp-font').trim();
+  Chart.defaults.color = muted;
+  RT.graficas.push(new Chart(lienzo, configuracion));
+}
+
+// Tipos de documento (Seguro, SIM, GPS, Tarjeta): tonos vino y pizarra, para no confundirse con los colores de los vehículos
+const RT_COLORES_DOCUMENTOS = ["#650b30", "#d07a9b", "#36434c", "#a3aeb6"];
+
+const RT_TOOLTIP = { backgroundColor: "#1f2a33", padding: 10, boxPadding: 4, usePointStyle: true };
+
+// Escribe el valor encima de cada barra, siempre en horizontal. Si no cabe, se abrevia ($2.8k)
+// y, si aun así no cabe, los valores se alternan en dos alturas para que no se encimen.
+const RT_ETIQUETAS = {
+  id: "rtEtiquetas",
+  afterDatasetsDraw(grafica, argumentos, opciones) {
+    if (!opciones || !opciones.formato) return;
+    const { ctx } = grafica;
+    ctx.save();
+    const theme = getComputedStyle(document.documentElement);
+    ctx.font = '600 11px ' + theme.getPropertyValue('--hp-font').trim();
+    ctx.fillStyle = theme.getPropertyValue('--hp-muted').trim() || '#526671';
+    let visibles = grafica.data.datasets.flatMap((serie, i) => {
+      const meta = grafica.getDatasetMeta(i);
+      return meta.hidden ? [] : meta.data.map((barra, j) => ({ barra, valor: serie.data[j], j })).filter(item => item.valor);
+    });
+    // Barras apiladas (varios vehículos en la misma barra): un solo valor, el total, encima de la pila.
+    if (opciones.total) {
+      const porBarra = new Map();
+      visibles.forEach(item => {
+        const actual = porBarra.get(item.j);
+        if (!actual) porBarra.set(item.j, { barra: { x: item.barra.x, y: item.barra.y, width: item.barra.width }, valor: item.valor });
+        else {
+          actual.valor += item.valor;
+          actual.barra.y = Math.min(actual.barra.y, item.barra.y);
+        }
+      });
+      visibles = [...porBarra.values()];
+    }
+    const espacio = grafica.chartArea.width / Math.max(1, grafica.data.labels.length);
+    const cabe = formato => visibles.every(({ valor }) => espacio >= ctx.measureText(formato(valor)).width + 2);
+    const formato = cabe(opciones.formato) || !opciones.compacto ? opciones.formato : opciones.compacto;
+    visibles.sort((a, b) => a.barra.x - b.barra.x);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+    const alto = 11;
+    const colocados = [];
+    visibles.forEach(({ barra, valor }) => {
+      const texto = formato(valor);
+      const ancho = ctx.measureText(texto).width;
+      const choca = y => colocados.some(r => Math.abs(r.x - barra.x) < (r.ancho + ancho) / 2 + 2 && Math.abs(r.y - y) < alto);
+      // El texto puede ser más ancho que su barra: se coloca sobre la más alta de las barras que tapa.
+      const vecinas = visibles.filter(v => Math.abs(v.barra.x - barra.x) < (ancho + v.barra.width) / 2);
+      let y = Math.min(...vecinas.map(v => v.barra.y)) - 3;
+      for (let nivel = 0; nivel < 6 && choca(y); nivel++) y -= alto;
+      colocados.push({ x: barra.x, y, ancho });
+      ctx.fillText(texto, barra.x, y);
+    });
+    ctx.restore();
+  }
+};
+
+function pintarReporteTema(tema, body) {
+  rtDestruirGraficas();
+  // Cada pestaña recuerda su vista: el Resumen abre por mes; Cargas y Kilometraje, por día (una barra por registro).
+  RT.ver = RT.verPorTema[tema] || "mes";
+  const subtitulo = $("reportsSubtitle");
+  if (subtitulo) {
+    const fecha = $("updateDate")?.textContent || "";
+    const estado = ($("liveStatus")?.textContent || "").trim();
+    subtitulo.textContent = fecha && !/conectando/i.test(fecha) ? `Datos al ${fecha}${estado ? " · " + estado : ""}` : "Cargando datos…";
+  }
+  if (tema === "Resumen") {
+    rtReporteResumen(body);
+  } else if (tema === "Vencimientos") {
+    rtReporteVencimientos(body);
+  } else {
+    rtReporteTiempo(tema, body);
+  }
+  rtConectar(body, tema);
+}
+
+function rtReporteResumen(body) {
+  // El kilometraje de la hoja no coincide en fechas con las cargas, así que el resumen solo usa cargas.
+  const cargas = rtEventos(/carga.*(fecha|quincena)/, ["carga", "importe", "monto"], datosDashboard.cargas);
+  const kilometraje = rtEventos(/km.*dia/, ["km"], []);
+  const unidades = rtListaUnidades(cargas.eventos.map(e => e.unidad));
+  const filtrados = cargas.eventos.filter(e => rtIncluye(e.unidad));
+  const ventana = filtrados.length ? rtVentana(filtrados, "Resumen") : null;
+  const cargasActuales = filtrados.filter(e => !ventana || (e.fecha >= ventana.inicio && e.fecha <= ventana.corte));
+  const totalCargas = cargasActuales.reduce((total, evento) => total + evento.valor, 0);
+  // El promedio se calcula solo con los meses que tienen cargas: los meses vacíos suelen ser falta de captura.
+  const mesesConCargas = new Set(cargasActuales.map(e => e.fecha.getFullYear() + "-" + e.fecha.getMonth())).size;
+  const mesesPeriodo = Math.max(1, mesesConCargas);
+  const huecosResumen = ventana ? rtHuecos(filtrados, ventana.inicio, ventana.corte) : [];
+  const tituloFiltro = RT.unidades.length ? ` para ${rtNombresSeleccion()}` : " de toda la flotilla";
+
+  if (!cargas.eventos.length) {
+    body.innerHTML = `<div class="rt"><div class="rt-hero"><div><h2>Resumen ejecutivo</h2><p>No hay datos disponibles todavía en la hoja <b>Reportes</b>. Pulsa Actualizar para comprobar la conexión.</p></div></div></div>`;
+    return;
+  }
+
+  const porUnidad = unidades.filter(rtIncluye).map(unidad => {
+    const propias = cargasActuales.filter(e => e.unidad === unidad).sort((a, b) => a.fecha - b.fecha);
+    return { unidad, total: propias.reduce((t, e) => t + e.valor, 0), cantidad: propias.length, ultima: propias[propias.length - 1] };
+  }).sort((a, b) => a.unidad.localeCompare(b.unidad, "es", { numeric: true }));
+  const lider = [...porUnidad].sort((a, b) => b.total - a.total)[0];
+  // Último dato de km sin contar registros sueltos muy posteriores (misma regla que el reporte de Kilometraje)
+  const ultimoKm = kilometraje.eventos.length ? rtVentana(kilometraje.eventos, "").corte : null;
+
+  body.innerHTML = `<div class="rt">
+    <div class="rt-hero"><div><h2>Resumen ejecutivo</h2><p>Cargas de combustible${tituloFiltro}${ventana ? `, del <b>${rtFecha(ventana.inicio)}</b> al <b>${rtFecha(ventana.corte)}</b>` : ""}. El kilometraje está en su pestaña${ultimoKm ? ` (la hoja solo tiene km hasta el ${rtFecha(ultimoKm)})` : ""}.</p></div>${rtControles(unidades, true, "Resumen", ventana ? { min: ventana.primera, max: ventana.ultimoDato, desde: ventana.inicio, hasta: ventana.corte } : {})}</div>
+    ${huecosResumen.length ? `<div class="rt-aviso">⚠<div>${rtAvisoHuecos(huecosResumen, "cargas")}</div></div>` : ""}
+    <div class="rt-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <div class="rt-card"><div class="etiqueta">Cargas del periodo</div><div class="monto">${rtDinero(totalCargas)}</div><div class="frase">Total recargado</div></div>
+      <div class="rt-card"><div class="etiqueta">Número de cargas</div><div class="monto">${cargasActuales.length.toLocaleString("es-MX")}</div><div class="frase">${cargasActuales.length ? rtDinero(totalCargas / cargasActuales.length) + " por carga en promedio" : "Sin cargas en el periodo"}</div></div>
+      <div class="rt-card"><div class="etiqueta">Gasto promedio por mes</div><div class="monto">${rtDinero(totalCargas / mesesPeriodo)}</div><div class="frase">Promedio de ${mesesPeriodo === 1 ? "1 mes" : mesesPeriodo + " meses"} con cargas</div></div>
+      ${RT.unidades.length === 1
+        ? `<div class="rt-card"><div class="etiqueta">Última carga</div><div class="monto">${porUnidad[0]?.ultima ? rtFecha(porUnidad[0].ultima.fecha, false) : "—"}</div><div class="frase">${porUnidad[0]?.ultima ? `${rtDinero(porUnidad[0].ultima.valor)} · ${rtHace(Math.round((rtHoy() - porUnidad[0].ultima.fecha) / 864e5))}` : "Sin cargas en el periodo"}</div></div>`
+        : `<div class="rt-card"><div class="etiqueta">Vehículo que más cargó</div><div class="monto">${lider && lider.total ? escapeHtml(lider.unidad) : "—"}</div><div class="frase">${lider && lider.total ? `${rtDinero(lider.total)} · ${Math.round(lider.total / totalCargas * 100)}% del total` : "Sin cargas en el periodo"}</div></div>`}
+    </div>
+    <div class="rt-grid rt-resumen-par">
+      <div class="rt-card"><h3>Cargas por ${{ dia: "día", semana: "semana", mes: "mes" }[RT.ver]}</h3><p class="ayuda">${RT.ver === "dia" ? "Solo los días con cargas, de la primera a la última fecha." : "Total cargado en cada periodo, de la primera a la última fecha."}<span class="rt-solo-pantalla"> Pasa el cursor para ver las fechas exactas.</span></p><div class="rt-chart"><canvas id="rtResumenTendencia"></canvas></div></div>
+      <div class="rt-card"><h3>Resumen por unidad</h3><p class="ayuda">Ordenado por número de unidad.</p><div class="rt-tabla-wrap"><table class="rt-tabla"><thead><tr><th>Unidad</th><th class="num">Cargas</th><th class="num">Total</th><th>Última carga</th></tr></thead><tbody>${porUnidad.length ? porUnidad.map(item => `<tr><td><b>${escapeHtml(item.unidad)}</b></td><td class="num">${item.cantidad}</td><td class="num">${rtDinero(item.total)}</td><td>${item.ultima ? `${rtFecha(item.ultima.fecha)}${(() => { const d = Math.round((rtHoy() - item.ultima.fecha) / 864e5); return d > RT_DIAS_SIN_CARGAR ? ` <span class="rt-chip pronto">hace ${d} días</span>` : ""; })()}` : "—"}</td></tr>`).join("") : `<tr><td colspan="4" class="rt-vacio">Sin cargas en el periodo.</td></tr>`}</tbody></table></div></div>
+    </div>
+  </div>`;
+
+  if (ventana) {
+    const cubetas = rtCubetas(ventana);
+    const serie = cubetas.cubetas.map(() => 0);
+    cargasActuales.forEach(evento => { const i = cubetas.indice(evento.fecha); if (i >= 0) serie[i] += evento.valor; });
+    const barras = cubetas.cubetas.map((_, i) => i).filter(i => RT.ver !== "dia" || serie[i]);
+    rtGrafica("rtResumenTendencia", {
+      type: "bar",
+      data: { labels: barras.map(i => cubetas.etiqueta(cubetas.cubetas[i])), datasets: [
+        { label: "Cargas", data: barras.map(i => serie[i]), backgroundColor: "#650b30", borderRadius: 4, maxBarThickness: 48 }
+      ]},
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false }, rtEtiquetas: { formato: rtDinero, compacto: v => v >= 1000 ? "$" + (v / 1000).toLocaleString("es-MX", { maximumFractionDigits: 1 }) + "k" : rtDinero(v) }, tooltip: { ...RT_TOOLTIP, callbacks: { title: items => cubetas.rango(barras[items[0].dataIndex]), label: c => ` Cargado: ${rtDinero(c.parsed.y)}` } } },
+        // grace deja espacio arriba para que quepan los valores
+        scales: { x: { grid: { display: false }, ticks: { color: "#68747c", maxRotation: 0, autoSkipPadding: 8 } }, y: { beginAtZero: true, grace: "30%", ticks: { color: "#68747c", callback: v => rtCompacto(v, "dinero") }, grid: { color: "#eef1f3" }, border: { display: false } } }
+      },
+      plugins: [RT_ETIQUETAS]
+    });
+  }
+}
+
+// ---------- Cargas y Kilometraje ----------
+function rtReporteTiempo(tema, body) {
+  const esCargas = tema === "Cargas";
+  const tipo = esCargas ? "dinero" : "km";
+  const formato = esCargas ? rtDinero : rtKm;
+  const { eventos, hoja } = esCargas
+    ? rtEventos(/carga.*(fecha|quincena)/, ["carga", "importe", "monto"], datosDashboard.cargas)
+    : rtEventos(/km.*dia/, ["km"], []);
+  const info = rtInfoUnidades();
+  const unidades = rtListaUnidades(eventos.map(e => e.unidad));
+  const titulo = esCargas ? "Cargas de combustible" : "Kilometraje recorrido";
+
+  if (!eventos.length) {
+    body.innerHTML = `<div class="rt"><div class="rt-hero"><div><h2>${titulo}</h2><p>Todavía no hay registros con fecha en la hoja <b>${esCargas ? "CARGAS_POR_FECHA" : "KM_DIA"}</b>. Pulsa Actualizar para volver a consultar la hoja.</p></div></div></div>`;
+    return;
+  }
+
+  const ventana = rtVentana(eventos, tema);
+  const { cubetas, indice, etiqueta, rango: rangoCubeta } = rtCubetas(ventana);
+  const etiquetas = cubetas.map(etiqueta);
+  const enVentana = e => e.fecha >= ventana.inicio && e.fecha <= ventana.corte;
+  const enAnterior = e => e.fecha >= ventana.inicioAnterior && e.fecha < ventana.inicio;
+  const filtrados = eventos.filter(e => rtIncluye(e.unidad));
+  const actuales = filtrados.filter(enVentana);
+  const anteriores = filtrados.filter(enAnterior);
+  const suma = lista => lista.reduce((a, e) => a + e.valor, 0);
+  const total = suma(actuales);
+  const totalAnterior = ventana.hayAnterior ? suma(anteriores) : null;
+  const cambio = rtCambio(total, totalAnterior);
+  const unidadesVista = unidades.filter(rtIncluye);
+
+  const porUnidad = unidades.map(unidad => {
+    const propios = eventos.filter(e => e.unidad === unidad);
+    const actualesU = propios.filter(enVentana);
+    const anterioresU = propios.filter(enAnterior);
+    const serie = cubetas.map(() => 0);
+    actualesU.forEach(e => {
+      const i = indice(e.fecha);
+      if (i >= 0) serie[i] += e.valor;
+    });
+    const ultimo = propios.filter(e => e.fecha <= ventana.corte).sort((a, b) => b.fecha - a.fecha)[0];
+    const conMovimiento = actualesU.filter(e => e.valor > 0);
+    return {
+      unidad,
+      total: suma(actualesU),
+      anterior: ventana.hayAnterior ? suma(anterioresU) : null,
+      registros: esCargas ? actualesU.length : conMovimiento.length,
+      diasSinMover: esCargas ? 0 : actualesU.filter(e => e.valor === 0).length,
+      diasRegistrados: actualesU.length,
+      serie,
+      ultimo,
+      mediana: rtMediana(propios.filter(e => e.valor > 0).map(e => e.valor)),
+      historial: propios.filter(e => e.valor > 0).length
+    };
+  });
+  const vistaUnidades = porUnidad.filter(r => unidadesVista.includes(r.unidad));
+  const ranking = [...vistaUnidades].filter(r => r.total || r.anterior).sort((a, b) => b.total - a.total);
+  const lider = ranking[0];
+  const registros = esCargas ? actuales.length : actuales.filter(e => e.valor > 0).length;
+  const diasPeriodo = Math.round((ventana.corte - ventana.inicio) / 864e5) + 1;
+
+  // Frases en lenguaje simple
+  const varios = RT.unidades.length > 1;
+  const quien = RT.unidades.length ? `<b>${rtNombresSeleccion()}</b>` : "la flota";
+  const rango = `del <b>${rtFecha(ventana.inicio)}</b> al <b>${rtFecha(ventana.corte)}</b>`;
+  let resumen = esCargas
+    ? `${rango.charAt(0).toUpperCase() + rango.slice(1)}, ${quien} ${varios ? "cargaron" : "cargó"} <b>${rtDinero(total)}</b> de combustible en <b>${registros} cargas</b>`
+    : `${rango.charAt(0).toUpperCase() + rango.slice(1)}, ${quien} ${varios ? "recorrieron" : "recorrió"} <b>${rtKm(total)}</b>, unos <b>${rtKm(total / diasPeriodo)} por día</b>`;
+  resumen += ".";
+  if (RT.unidades.length !== 1 && lider && total) {
+    resumen += ` El vehículo que más ${esCargas ? "cargó" : "recorrió"} fue <b>${escapeHtml(lider.unidad)}</b> con ${formato(lider.total)} (${Math.round(lider.total / total * 100)}% del total).`;
+  }
+
+  const diasDesdeDato = Math.round((rtHoy() - ventana.corte) / 864e5);
+  const avisos = [];
+  if (ventana.personalizado && (ventana.inicio > ventana.ultimoDato || ventana.corte < ventana.primera)) avisos.push(`No hay registros de ${esCargas ? "cargas" : "kilometraje"} entre esas fechas. La hoja tiene datos del <b>${rtFecha(ventana.primera)}</b> al <b>${rtFecha(ventana.ultimoDato)}</b>.`);
+  if (!ventana.personalizado && diasDesdeDato > 45) avisos.push(`El último registro de ${esCargas ? "cargas" : "kilometraje"} en la hoja es del <b>${rtFecha(ventana.corte)}</b> (${rtHace(diasDesdeDato)}). El reporte muestra ese periodo; no hay datos más recientes.`);
+  const huecosPeriodo = rtHuecos(filtrados, ventana.inicio, ventana.corte);
+  if (esCargas && huecosPeriodo.length) avisos.push(rtAvisoHuecos(huecosPeriodo, "cargas"));
+  if (ventana.aislados.length) avisos.push(`Hay ${ventana.aislados.length === 1 ? "un registro suelto" : ventana.aislados.length + " registros sueltos"} con fecha ${ventana.aislados.map(f => rtFecha(f)).join(", ")}, muy separado del resto; revisa si la fecha está bien capturada. Solo aparece al elegir "Todo".`);
+
+  // Tarjetas por vehículo
+  const nombreVer = { dia: "día", semana: "semana", mes: "mes" }[RT.ver];
+  const tarjetas = porUnidad.filter(r => rtIncluye(r.unidad)).map(r => {
+    const datos = info[r.unidad] || {};
+    const diasUltimo = r.ultimo ? Math.round((ventana.corte - r.ultimo.fecha) / 864e5) : null;
+    // Días desde la última carga contados a hoy: avisa si un vehículo lleva mucho sin cargar.
+    const diasSinCargar = esCargas && r.ultimo ? Math.round((rtHoy() - r.ultimo.fecha) / 864e5) : null;
+    let estado = "";
+    if (!r.total) estado = `<span class="rt-chip neutro">● Sin ${esCargas ? "cargas" : "recorrido"}</span>`;
+    else if (diasSinCargar !== null && diasSinCargar > RT_DIAS_SIN_CARGAR) estado = `<span class="rt-chip pronto" title="Última carga: ${rtFecha(r.ultimo.fecha)}">! ${diasSinCargar} días sin cargar</span>`;
+    const participacion = total ? Math.round(r.total / total * 100) : 0;
+    const frase = esCargas
+      ? (r.registros ? `${r.registros} ${r.registros === 1 ? "carga" : "cargas"} · ${rtDinero(r.total / r.registros)} por carga en promedio` : "No registró cargas en este periodo")
+      : (r.total ? `≈ ${rtKm(r.total / diasPeriodo)} por día · ${r.diasSinMover} ${r.diasSinMover === 1 ? "día" : "días"} sin moverse` : "No registró recorrido en este periodo");
+    const ultimoTexto = r.ultimo
+      ? `${rtFecha(r.ultimo.fecha, false)}${esCargas ? " · " + rtDinero(r.ultimo.valor) : ""}${(esCargas ? diasSinCargar : diasUltimo) > 0 ? ` (${rtHace(esCargas ? diasSinCargar : diasUltimo)})` : ""}`
+      : "—";
+    let servicio = "";
+    if (!esCargas && datos.kmFaltantes !== null && datos.kmFaltantes !== undefined) {
+      const avance = datos.proximoServicio ? Math.min(100, Math.max(0, datos.kmActual / datos.proximoServicio * 100)) : 0;
+      const clase = datos.kmFaltantes < 0 ? "vencido" : datos.kmFaltantes <= DB_KM_PRONTO ? "pronto" : "vigente";
+      const colorBarra = { vencido: "#c62828", pronto: "#ff9016", vigente: "#1f9d55" }[clase];
+      servicio = `<div><div class="pie" style="border:0;padding:0"><span>Próximo servicio (odómetro actual)</span><b>${datos.kmFaltantes < 0 ? "pasado por " + rtKm(-datos.kmFaltantes) : "faltan " + rtKm(datos.kmFaltantes)}</b></div><div class="rt-barra" title="${rtKm(datos.kmActual)} de ${rtKm(datos.proximoServicio)}"><i style="width:${avance}%;background:${colorBarra}"></i></div></div>`;
+    }
+    return `<button type="button" class="rt-veh ${RT.unidades.includes(r.unidad) ? "sel" : ""}" data-unidad="${escapeHtml(r.unidad)}" title="Clic para agregar o quitar este vehículo del filtro">
+      ${rtCabeceraVehiculo(r.unidad, unidades, info)}
+      <div><div class="rt-monto-fila"><span class="etiqueta">${esCargas ? "Cargó en el periodo" : "Recorrió en el periodo"}</span>${estado}</div><div class="monto">${formato(r.total)}</div></div>
+      <div class="frase">${frase}</div>
+      <div class="frase">${r.total && total ? `<b>${participacion}%</b> del total ${RT.unidades.length > 1 ? "de los vehículos elegidos" : "de la flota"}` : "&nbsp;"}</div>
+      <div><div class="etiqueta">Por ${nombreVer}</div>${rtMiniBarras(r.serie, etiquetas, rtColor(r.unidad, unidades), formato)}</div>
+      ${servicio}
+      <div class="pie"><span>${esCargas ? "Última carga" : "Último registro"}</span><b>${ultimoTexto}</b></div>
+    </button>`;
+  }).join("");
+
+  // Registros de cada barra, para mostrarlos con su fecha real en el tooltip
+  const registrosPorBarra = cubetas.map(() => []);
+  actuales.forEach(e => {
+    const i = indice(e.fecha);
+    if (i >= 0 && e.valor) registrosPorBarra[i].push(e);
+  });
+
+  const detalle = [...actuales].sort((a, b) => a.fecha - b.fecha || a.unidad.localeCompare(b.unidad, "es", { numeric: true }));
+  const tabla = detalle.length
+    ? `<div class="rt-tabla-wrap"><table class="rt-tabla"><thead><tr><th class="num">#</th><th>Fecha</th><th>Vehículo</th><th>Como aparece en la hoja</th><th class="num">${esCargas ? "Monto" : "Km"}</th></tr></thead><tbody>${detalle.map((e, i) => `<tr><td class="num" style="color:#68747c">${i + 1}</td><td>${rtFecha(e.fecha)}</td><td><b>${escapeHtml(e.unidad)}</b></td><td>${escapeHtml(e.original)}</td><td class="num">${formato(e.valor)}</td></tr>`).join("")}</tbody></table></div>`
+    : `<div class="rt-vacio">Sin registros en este periodo.</div>`;
+
+  body.innerHTML = `<div class="rt">
+    <div class="rt-hero"><div><h2>${titulo}</h2><p>${resumen}</p></div>${rtControles(unidades, true, tema, { min: ventana.primera, max: ventana.ultimoDato, desde: ventana.inicio, hasta: ventana.corte })}</div>
+    ${avisos.map(a => `<div class="rt-aviso">⚠<div>${a}</div></div>`).join("")}
+    <div>
+      <div class="rt-seccion"><h3>Vehículos</h3><span>${RT.unidades.length ? `Mostrando ${rtNombresSeleccion()} · <button type="button" class="rt-quitar" data-limpiar-unidades>Ver todos</button>` : "Haz clic en uno o varios vehículos para ver solo su información"}</span></div>
+      <div class="rt-vehiculos">${tarjetas}</div>
+    </div>
+    <div class="rt-grid rt-par">
+      <div class="rt-card"><h3>Registros ${RT.unidades.length ? "de " + rtNombresSeleccion() : "del periodo"}</h3><p class="ayuda">${detalle.length} registros · del ${rtFecha(ventana.inicio)} al ${rtFecha(ventana.corte)} · hoja ${escapeHtml(hoja)}</p>${tabla}</div>
+      <div class="rt-card"><h3>${RT.ver === "dia" ? (esCargas ? "Monto de cada carga" : "Kilómetros de cada registro") : `${esCargas ? "Total cargado" : "Kilómetros recorridos"} por ${nombreVer}`}</h3><p class="ayuda">${RT.ver === "dia" ? "En orden de fecha, igual que la tabla: la barra 1 es el registro #1." : `Cada barra junta ${RT.ver === "mes" ? "todo el mes" : "los 7 días de la semana (lunes a domingo)"}; la etiqueta indica qué días incluye.`}<span class="rt-solo-pantalla"> Pasa el cursor para ver cada registro con su fecha.</span></p><div class="rt-chart"><canvas id="rtBarras"></canvas></div></div>
+    </div>
+  </div>`;
+
+  const ejeY = { beginAtZero: true, grid: { color: "#eef1f3" }, ticks: { color: "#68747c", callback: v => rtCompacto(v, tipo) }, border: { display: false } };
+  // Vista por día: una barra por registro, en el mismo orden cronológico que la tabla (fila 1 = barra 1).
+  const porRegistro = RT.ver === "dia";
+  const barras = cubetas.map((_, i) => i);
+  const muchasBarras = (porRegistro ? detalle.length : barras.length) > 60;
+  rtGrafica("rtBarras", {
+    type: "bar",
+    data: {
+      labels: porRegistro ? detalle.map(e => rtFecha(e.fecha, false)) : barras.map(i => etiquetas[i]),
+      datasets: vistaUnidades.filter(r => r.total).map(r => ({
+        label: r.unidad,
+        data: porRegistro ? detalle.map(e => e.unidad === r.unidad ? e.valor : null) : barras.map(i => r.serie[i]),
+        backgroundColor: rtColor(r.unidad, unidades), borderColor: "#fff", maxBarThickness: 48,
+        // Con muchas barras el borde blanco las tapa: se quita y se aprovecha todo el ancho.
+        ...(muchasBarras ? { borderWidth: 0, borderRadius: 0, barPercentage: 1, categoryPercentage: 1 } : { borderWidth: 1, borderRadius: 2 })
+      }))
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+      plugins: {
+        // Valor encima de cada barra (con más de 60 barras no caben y se omiten; el valor sigue en el globo de ayuda)
+        rtEtiquetas: muchasBarras ? {} : { formato, compacto: v => rtCompacto(v, tipo), total: !porRegistro },
+        legend: { display: vistaUnidades.filter(r => r.total).length > 1, position: "bottom", labels: { boxWidth: 12, color: "#36434c" } },
+        tooltip: { ...RT_TOOLTIP, filter: item => porRegistro ? item.parsed.y !== null : item.parsed.y > 0, callbacks: {
+          title: items => porRegistro ? `#${items[0].dataIndex + 1} · ${rtFecha(detalle[items[0].dataIndex].fecha)}` : rangoCubeta(barras[items[0].dataIndex]),
+          label: c => ` ${c.dataset.label}: ${formato(c.parsed.y)}`,
+          footer: items => {
+            if (porRegistro) return [];
+            const registros = registrosPorBarra[barras[items[0].dataIndex]].sort((a, b) => a.fecha - b.fecha);
+            const lineas = ["Total: " + formato(items.reduce((a, i) => a + i.parsed.y, 0))];
+            if (RT.ver !== "dia" && registros.length && registros.length <= 10) {
+              lineas.push("", ...registros.map(e => `${rtFecha(e.fecha, false)} · ${e.unidad}: ${formato(e.valor)}`));
+            } else if (registros.length > 10) {
+              lineas.push(`${registros.length} registros; ve la tabla o usa "Día"`);
+            }
+            return lineas;
+          }
+        } }
+      },
+      scales: { x: { stacked: true, grid: { display: false }, ticks: { color: "#68747c", maxRotation: 0, autoSkipPadding: 12 } }, y: { ...ejeY, stacked: true, ...(muchasBarras ? {} : { grace: "25%" }) } }
+    },
+    plugins: [RT_ETIQUETAS]
+  });
+}
+
+// ---------- Vencimientos ----------
+// Mismos estados y límites que el Dashboard (DB_DIAS_PRONTO, DB_DIAS_RADAR, DB_KM_PRONTO)
+function rtEstadoVencimiento(item) {
+  if (item.km !== undefined) {
+    if (item.km < 0) return { clase: "vencido", texto: "✕ Excedido", corto: "✕ Excedido", orden: 0 };
+    if (item.km <= DB_KM_PRONTO) return { clase: "pronto", texto: "! Por vencer", corto: "! Por vencer", orden: 1 };
+    return { clase: "vigente", texto: "✓ Al día", corto: "✓ Al día", orden: 3 };
+  }
+  if (item.dias < 0) return { clase: "vencido", texto: "✕ Vencido", corto: "✕ Vencido", orden: 0 };
+  if (item.dias <= DB_DIAS_PRONTO) return { clase: "pronto", texto: "! Por vencer", corto: "! Por vencer", orden: 1 };
+  if (item.dias <= DB_DIAS_RADAR) return { clase: "proximo", texto: "◷ Próximo", corto: "◷ Próximo", orden: 2 };
+  return { clase: "vigente", texto: "✓ Al día", corto: "✓ Al día", orden: 3 };
+}
+
+function rtItemsVencimientos() {
+  const items = [];
+  let hayServicio = false;
+  (datosDashboard.alertas || []).forEach(fila => {
+    const categoria = textoNormalizado(fila[rtClave(fila, "categoria")]);
+    const concepto = String(fila[rtClave(fila, "concepto")] ?? "").trim();
+    const faltan = tdNumero(fila[rtClave(fila, "faltan")]);
+    const unidad = tdUnidad(fila[claveUnidadRegistro(fila)]);
+    if (faltan === null || !unidad) return;
+    if (categoria.includes("servicio") || textoNormalizado(concepto).includes("servicio")) {
+      hayServicio = true;
+      items.push({ unidad, tipo: "Servicio", detalle: `Servicio de mantenimiento a los ${fila[rtClave(fila, "vencimiento")] ?? ""} km`, km: faltan });
+    } else {
+      items.push({ unidad, tipo: categoria.includes("seguro") ? "Seguro" : concepto, detalle: concepto || "Vencimiento", dias: Math.round(faltan) });
+    }
+  });
+  (datosDashboard.simGps || []).forEach(fila => {
+    const unidad = tdUnidad(fila[claveUnidadRegistro(fila)]);
+    const diasSim = tdNumero(fila[rtClave(fila, "dias", "sim")]);
+    const diasGps = tdNumero(fila[rtClave(fila, "dias", "track")] ?? fila[rtClave(fila, "dias", "gps")]);
+    const sim = String(fila[rtClave(fila, "sim")] ?? "");
+    if (diasSim !== null) items.push({ unidad, tipo: "SIM", detalle: `Línea SIM${sim.length > 4 ? " •" + sim.slice(-4) : ""}`, dias: Math.round(diasSim) });
+    if (diasGps !== null) items.push({ unidad, tipo: "GPS", detalle: "Licencia GPS TrackSolid", dias: Math.round(diasGps) });
+  });
+  (datosDashboard.tarjetas || []).forEach(fila => {
+    const dias = tdNumero(fila[rtClave(fila, "dias")]);
+    const terminacion = String(fila[rtClave(fila, "terminacion")] ?? "").trim();
+    if (dias !== null) items.push({ unidad: "", tipo: "Tarjeta", detalle: `Tarjeta de combustible •${terminacion}`, dias: Math.round(dias) });
+  });
+  if (!hayServicio) {
+    Object.entries(rtInfoUnidades()).forEach(([unidad, datos]) => {
+      if (datos.kmFaltantes !== null) items.push({ unidad, tipo: "Servicio", detalle: `Servicio de mantenimiento a los ${rtKm(datos.proximoServicio)}`, km: datos.kmFaltantes });
+    });
+  }
+  return items.map(item => ({ ...item, estado: rtEstadoVencimiento(item) }));
+}
+
+function rtReporteVencimientos(body) {
+  const info = rtInfoUnidades();
+  const hoy = rtHoy();
+  const rango = rtRango("Vencimientos");
+  const conFecha = item => {
+    if (item.dias === undefined) return item;
+    const fecha = new Date(hoy);
+    fecha.setDate(fecha.getDate() + item.dias);
+    return { ...item, fecha };
+  };
+  // Con rango de fechas solo cuentan los que vencen dentro; los servicios se miden en km y no tienen fecha.
+  const enRango = item => !rango.activo || Boolean(item.fecha && (!rango.desde || item.fecha >= rango.desde) && (!rango.hasta || item.fecha <= rango.hasta));
+  const todos = rtItemsVencimientos().map(conFecha);
+  const unidades = rtListaUnidades(todos.map(i => i.unidad).filter(Boolean));
+  const items = todos.filter(i => (i.unidad ? rtIncluye(i.unidad) : !RT.unidades.length) && enRango(i));
+  const cuenta = clase => items.filter(i => i.estado.clase === clase).length;
+  const vencidos = cuenta("vencido");
+  const pronto = cuenta("pronto");
+  const proximo = cuenta("proximo");
+  const vigente = cuenta("vigente");
+
+  if (!todos.length) {
+    body.innerHTML = `<div class="rt"><div class="rt-hero"><div><h2>Vencimientos</h2><p>Todavía no hay datos de seguros, SIM, GPS, tarjetas o servicios. Pulsa Actualizar para comprobar la conexión.</p></div></div></div>`;
+    return;
+  }
+
+  const quien = RT.unidades.length ? `<b>${rtNombresSeleccion()}</b> ${RT.unidades.length > 1 ? "tienen" : "tiene"}` : "Hay";
+  let resumen;
+  if (rango.activo) {
+    const textoRango = `${rango.desde ? "del <b>" + rtFecha(rango.desde) + "</b>" : "desde el inicio"} ${rango.hasta ? "al <b>" + rtFecha(rango.hasta) + "</b>" : "en adelante"}`;
+    resumen = items.length
+      ? `${quien} <b>${items.length} ${items.length === 1 ? "vencimiento" : "vencimientos"}</b> ${textoRango}: ${items.filter(i => i.dias < 0).length} ya vencidos y ${items.filter(i => i.dias >= 0).length} por vencer.`
+      : `No hay seguros, SIM, GPS ni tarjetas que venzan ${textoRango}.`;
+    resumen += " Los servicios se miden en km, por eso no aparecen al filtrar por fechas.";
+  } else {
+    resumen = vencidos || pronto
+      ? `${quien} <b>${vencidos} ${vencidos === 1 ? "pendiente vencido" : "pendientes vencidos"}</b> y <b>${pronto} que ${pronto === 1 ? "vence" : "vencen"} en los próximos 30 días</b> (o servicios a menos de 2,500 km). Atiéndelos primero; están arriba en la lista.`
+      : `${RT.unidades.length ? `<b>${rtNombresSeleccion()}</b> no ${RT.unidades.length > 1 ? "tienen" : "tiene"}` : "No hay"} nada vencido ni por vencer en los próximos 30 días.`;
+  }
+  resumen += ` Fecha de hoy: <b>${rtFecha(hoy)}</b>.`;
+
+  // Textos cortos y legibles: "4 ene 2027" + "en 2 meses" en lugar de "3,412 días"
+  const duracion = d => d < 60 ? `${d} ${d === 1 ? "día" : "días"}` : (d < 730 ? `${Math.round(d / 30.4)} meses` : `${Math.round(d / 365)} años`);
+  const cuando = i => {
+    if (i.km !== undefined) return i.km < 0 ? `pasado por ${rtKm(-i.km)}` : `faltan ${rtKm(i.km)}`;
+    if (i.dias < 0) return `venció hace ${duracion(-i.dias)}`;
+    if (i.dias === 0) return "vence hoy";
+    return `en ${duracion(i.dias)}`;
+  };
+  const limite = i => i.km !== undefined ? escapeHtml(i.detalle.replace(/^Servicio de mantenimiento /, "")) : rtFecha(i.fecha);
+
+  // Filtro por estado general: vencido, pronto (urgente / 30 días), próximo o vigente (al día)
+  const ESTADOS = [["", "Todos"], ["vencido", "✕ Vencido"], ["pronto", "! Por vencer"], ["proximo", "◷ Próximo"], ["vigente", "✓ Al día"]];
+  const estadoSel = RT.estadoVencimiento || "";
+  const nombreEstado = (ESTADOS.find(([clave]) => clave === estadoSel) || ESTADOS[0])[1];
+  const coincideEstado = i => !estadoSel || i.estado.clase === estadoSel;
+  const itemsVista = items.filter(coincideEstado);
+
+  const orden = [...itemsVista].sort((a, b) => a.estado.orden - b.estado.orden || (a.dias ?? a.km / 50) - (b.dias ?? b.km / 50));
+  const lista = rango.activo ? [...itemsVista].sort((a, b) => (a.dias ?? 0) - (b.dias ?? 0)) : (estadoSel ? orden : orden.filter(i => i.estado.orden <= 2));
+  const filaPendiente = i => `<tr><td><span class="rt-chip ${i.estado.clase}">${i.estado.texto}</span></td><td><b>${escapeHtml(i.unidad || "Flotilla")}</b></td><td>${escapeHtml(i.tipo)}${i.km !== undefined ? "" : `<small>${escapeHtml(i.detalle)}</small>`}</td><td>${limite(i)}</td><td><b>${cuando(i)}</b></td></tr>`;
+  const tablaPendientes = lista.length
+    ? `<div class="rt-tabla-wrap"><table class="rt-tabla rt-pendientes"><thead><tr><th>Estado</th><th>Vehículo</th><th>Qué vence</th><th>Fecha o límite</th><th>Cuándo</th></tr></thead><tbody>${lista.map(filaPendiente).join("")}</tbody></table></div>`
+    : `<div class="rt-vacio">${estadoSel ? `No hay nada con estado ${nombreEstado}.` : `✓ ${rango.activo ? "Nada vence en estas fechas." : "Nada pendiente en los próximos 90 días."}`}</div>`;
+
+  // Calendario: meses de las fechas elegidas, o "Ya vencidos" + próximos 12 meses
+  const tipos = ["Seguro", "SIM", "GPS", "Tarjeta"];
+  let meses;
+  if (rango.activo) {
+    const fechasRango = items.filter(i => i.fecha).map(i => i.fecha.getTime());
+    const inicio = rango.desde || (fechasRango.length ? new Date(Math.min(...fechasRango)) : hoy);
+    const fin = rango.hasta || (fechasRango.length ? new Date(Math.max(...fechasRango)) : hoy);
+    meses = [];
+    for (let m = new Date(inicio.getFullYear(), inicio.getMonth(), 1); m <= fin && meses.length < 36; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) meses.push(m);
+  } else {
+    meses = Array.from({ length: 12 }, (_, i) => new Date(hoy.getFullYear(), hoy.getMonth() + i, 1));
+  }
+  const etiquetaMes = m => m.toLocaleDateString("es-MX", { month: "short", year: "2-digit" });
+  const etiquetasMes = rango.activo ? meses.map(etiquetaMes) : ["Ya vencidos", ...meses.map(etiquetaMes)];
+  const desfase = rango.activo ? 0 : 1;
+  const conteo = tipos.map(tipo => {
+    const datos = etiquetasMes.map(() => 0);
+    itemsVista.filter(i => i.tipo === tipo && i.fecha).forEach(i => {
+      if (!rango.activo && i.dias < 0) {
+        datos[0]++;
+        return;
+      }
+      const indice = (i.fecha.getFullYear() - meses[0].getFullYear()) * 12 + i.fecha.getMonth() - meses[0].getMonth();
+      if (indice >= 0 && indice < meses.length) datos[indice + desfase]++;
+    });
+    return datos;
+  });
+
+  // Semáforo: una fila por vehículo y una columna por documento
+  const celda = item => {
+    if (!item) return `<td class="rt-celda neutro"><span>Sin dato</span></td>`;
+    if (!enRango(item)) return `<td class="rt-celda neutro"><span>${item.fecha ? "Fuera de las fechas" : "Se mide en km"}</span></td>`;
+    const principal = item.km !== undefined ? cuando(item) : rtFecha(item.fecha);
+    const secundario = item.km !== undefined ? limite(item) : cuando(item);
+    return `<td class="rt-celda ${item.estado.clase}"><span class="rt-chip ${item.estado.clase}">${item.estado.corto}</span><b>${principal}</b><small>${secundario}</small></td>`;
+  };
+  const peorDe = unidad => todos.filter(i => i.unidad === unidad && enRango(i)).sort((a, b) => a.estado.orden - b.estado.orden)[0]?.estado;
+  const filasSemaforo = unidades.filter(rtIncluye).filter(unidad => !estadoSel || peorDe(unidad)?.clase === estadoSel).map(unidad => {
+    const propios = todos.filter(i => i.unidad === unidad);
+    const datos = info[unidad] || {};
+    const peor = peorDe(unidad);
+    return `<tr data-unidad="${escapeHtml(unidad)}" class="${RT.unidades.includes(unidad) ? "sel" : ""}" title="Clic para agregar o quitar este vehículo del filtro">
+      <td><div class="rt-veh-celda"><span class="dot" style="background:${rtColor(unidad, unidades)}"></span>${rtImagen(unidad)}<div><b>${escapeHtml(unidad)}</b><small>${escapeHtml([datos.linea, datos.placa].filter(Boolean).join(" · "))}</small></div></div></td>
+      ${["Seguro", "SIM", "GPS", "Servicio"].map(tipo => celda(propios.find(i => i.tipo === tipo))).join("")}
+      <td>${peor ? `<span class="rt-chip ${peor.clase}">${peor.orden === 3 ? "✓ Todo en orden" : peor.texto}</span>` : `<span class="rt-chip neutro">—</span>`}</td>
+    </tr>`;
+  }).join("");
+
+  const tarjetasComb = todos.filter(i => i.tipo === "Tarjeta" && enRango(i) && coincideEstado(i)).sort((a, b) => a.dias - b.dias);
+  const tablaTarjetas = `<table class="rt-tabla"><thead><tr><th>Tarjeta</th><th>Vence</th><th>Cuándo</th><th>Estado</th></tr></thead><tbody>${tarjetasComb.map(i => `<tr><td><b>${escapeHtml(i.detalle.replace(/^Tarjeta de combustible /, ""))}</b></td><td>${rtFecha(i.fecha)}</td><td>${cuando(i)}</td><td><span class="rt-chip ${i.estado.clase}">${i.estado.corto}</span></td></tr>`).join("")}</tbody></table>`;
+  const fechasTodas = todos.filter(i => i.fecha).map(i => i.fecha.getTime());
+  const limites = fechasTodas.length ? { min: new Date(Math.min(...fechasTodas)), max: new Date(Math.max(...fechasTodas)) } : {};
+  const cuadro = (clase, numero, titulo, nota) => `<button type="button" class="rt-venc-kpi ${clase} ${estadoSel === clase ? "activo" : ""}" data-estado="${clase}" title="Clic para filtrar por este estado"><span>${titulo}</span><b>${numero}</b><small>${nota}</small></button>`;
+  const filtroEstado = `<div class="rt-controls"><label>Estado general<span class="rt-seg" id="rtEstadoVenc">${ESTADOS.map(([clave, texto]) => `<button type="button" data-estado="${clave}" class="${estadoSel === clave ? "on" : ""}">${texto}</button>`).join("")}</span></label></div>`;
+
+  body.innerHTML = `<div class="rt">
+    <div class="rt-hero"><div><h2>Vencimientos</h2><p>${resumen}</p></div><div>${rtControles(unidades, false, "Vencimientos", limites)}${filtroEstado}</div></div>
+    <div class="rt-venc-kpis">
+      ${cuadro("vencido", vencidos, "✕ Vencidos", "Vencidos o servicio excedido · requieren acción ya")}
+      ${cuadro("pronto", pronto, "! Por vencer", "En 30 días o a menos de 2,500 km")}
+      ${cuadro("proximo", proximo, "◷ Próximos", "Vencen en 31–90 días")}
+      ${cuadro("vigente", vigente, "✓ Al día", "Sin pendientes")}
+    </div>
+    <div class="rt-card"><h3>${estadoSel ? `Pendientes con estado: ${nombreEstado}` : (rango.activo ? "Lo que vence en estas fechas" : "¿Qué hay que atender primero?")}</h3><p class="ayuda">${estadoSel ? `${lista.length} ${lista.length === 1 ? "registro" : "registros"}, ordenados por urgencia. Usa "Todos" para quitar el filtro.` : (rango.activo ? "Ordenado por fecha de vencimiento." : "Ordenado por urgencia: primero lo vencido, después lo que vence en los próximos 90 días.")}</p>${tablaPendientes}</div>
+    <div class="rt-grid rt-venc-par">
+    <div class="rt-card">
+      <div class="rt-seccion"><h3>Estado por vehículo</h3><span>${RT.unidades.length ? `Mostrando ${rtNombresSeleccion()} · <button type="button" class="rt-quitar" data-limpiar-unidades>Ver todos</button>` : "Haz clic en una fila para ver solo ese vehículo"}</span></div>
+      <div class="rt-tabla-wrap" style="max-height:none"><table class="rt-tabla rt-semaforo"><thead><tr><th>Vehículo</th><th>Seguro</th><th>SIM</th><th>GPS</th><th>Servicio</th><th>Estado general</th></tr></thead><tbody>${filasSemaforo || `<tr><td colspan="6" class="rt-vacio">Ningún vehículo tiene estado general ${nombreEstado}.</td></tr>`}</tbody></table></div>
+    </div>
+      <div class="rt-card rt-venc-grafica"><h3>¿Cuándo vence cada servicio?</h3><p class="ayuda">${rango.activo ? "Cuántos seguros, SIM, GPS y tarjetas vencen en cada mes de las fechas elegidas." : "Cuántos seguros, SIM, GPS y tarjetas vencen en cada uno de los próximos 12 meses."}</p><div class="rt-chart"><canvas id="rtCalendario"></canvas></div></div>
+    </div>
+    ${tarjetasComb.length && !RT.unidades.length ? `<div class="rt-card"><h3>Tarjetas de combustible</h3><p class="ayuda">Las tarjetas no están asignadas a un vehículo en la hoja.</p>${tablaTarjetas}</div>` : ""}
+  </div>`;
+
+  // Filtro de estado: los cuadros de color y los botones hacen lo mismo; otro clic en el mismo cuadro lo quita.
+  body.querySelectorAll("[data-estado]").forEach(boton => boton.addEventListener("click", () => {
+    const clave = boton.dataset.estado;
+    RT.estadoVencimiento = boton.classList.contains("rt-venc-kpi") && RT.estadoVencimiento === clave ? "" : clave;
+    pintarReporteTema("Vencimientos", body);
+  }));
+
+  rtGrafica("rtCalendario", {
+    type: "bar",
+    data: { labels: etiquetasMes, datasets: tipos.map((tipo, i) => ({ label: tipo, data: conteo[i], backgroundColor: RT_COLORES_DOCUMENTOS[i], borderColor: "#fff", borderWidth: 1, borderRadius: 2 })) },
+    options: {
+      responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+      plugins: { legend: { position: "bottom", labels: { boxWidth: 12, color: "#36434c" } }, tooltip: { ...RT_TOOLTIP, filter: item => item.parsed.y > 0 } },
+      scales: { x: { stacked: true, grid: { display: false }, ticks: { color: "#68747c", maxRotation: 0, autoSkipPadding: 8 } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0, color: "#68747c" }, grid: { color: "#eef1f3" }, border: { display: false } } }
+    }
+  });
+}
+
+window.addEventListener("resize", () => RT.graficas.forEach(grafica => grafica.resize()));
+window.addEventListener('hp-theme-change', () => {
+  if (document.querySelector('#reportsOverlay.open')) window.actualizarReportes?.();
+});
+</script>
+
+<script src="/static/hp-shell.js"></script><script src="/static/hp-navigation.js?v=responsive-google-20261214"></script>
+</body></html>
+{% endraw %}

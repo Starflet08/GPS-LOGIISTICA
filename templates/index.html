@@ -1,0 +1,3726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+<script src="/static/hp-theme.js"></script>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+    <title>HP Logística | Monitoreo GPS</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f1117;
+            color: #eeeeee;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        .header {
+            min-height: 68px;
+            padding: 14px 22px;
+            background: #161b22;
+            border-bottom: 1px solid #30363d;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .estado-api {
+            font-weight: bold;
+            color: #8b949e;
+        }
+
+        .nav {
+            padding: 10px 20px;
+            background: #161b22;
+            border-bottom: 1px solid #30363d;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav button {
+            border: 1px solid #30363d;
+            background: #21262d;
+            color: white;
+            padding: 9px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .nav button.activo,
+        .nav button:hover {
+            background: #1f6feb;
+            border-color: #1f6feb;
+        }
+
+        .vista {
+            display: none;
+        }
+
+        .vista.activa {
+            display: block;
+        }
+
+        .monitor-layout {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            min-height: calc(100vh - 118px);
+        }
+
+        .sidebar {
+            background: #161b22;
+            border-right: 1px solid #30363d;
+            overflow-y: auto;
+            max-height: calc(100vh - 118px);
+        }
+
+        .sidebar-header {
+            padding: 14px;
+        }
+
+        .sidebar-header input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 7px;
+            border: 1px solid #30363d;
+            color: white;
+            background: #0d1117;
+        }
+
+        .dispositivo {
+            padding: 14px;
+            border-bottom: 1px solid #21262d;
+            cursor: pointer;
+        }
+
+        .dispositivo:hover,
+        .dispositivo.activo {
+            background: #21262d;
+        }
+
+        .nombre {
+            font-weight: bold;
+        }
+
+        .imei,
+        .modelo {
+            margin-top: 5px;
+            font-size: 12px;
+            color: #8b949e;
+        }
+
+        .principal {
+            overflow-y: auto;
+        }
+
+        #mapaMonitor,
+        #mapaRuta {
+            width: 100%;
+            background: #0d1117;
+        }
+
+        #mapaMonitor {
+            height: 42vh;
+            min-height: 330px;
+        }
+
+        #mapaRuta {
+            height: 520px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #30363d;
+        }
+
+        .panel {
+            padding: 20px;
+        }
+
+        .resumen-principal,
+        .cards,
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(160px, 1fr)
+            );
+            gap: 12px;
+        }
+
+        .resumen-gps,
+        .card,
+        .kpi,
+        .seccion {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+        }
+
+        .resumen-gps,
+        .seccion {
+            padding: 17px;
+        }
+
+        .card,
+        .kpi {
+            padding: 14px;
+        }
+
+        .card .titulo,
+        .kpi .titulo {
+            color: #8b949e;
+            font-size: 12px;
+        }
+
+        .card .valor,
+        .kpi .valor {
+            margin-top: 7px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .fila-resumen {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 9px 0;
+            font-size: 14px;
+        }
+
+        .fila-resumen span:first-child {
+            color: #8b949e;
+        }
+
+        .valor-online {
+            color: #3fb950;
+        }
+
+        .valor-offline {
+            color: #f85149;
+        }
+
+        .tabs {
+            margin-top: 18px;
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .tab,
+        .boton {
+            border: 1px solid #30363d;
+            background: #21262d;
+            color: white;
+            border-radius: 7px;
+            padding: 10px 14px;
+            cursor: pointer;
+        }
+
+        .boton-verde {
+            background: #238636;
+            border-color: #238636;
+        }
+
+        .tab:hover,
+        .boton:hover {
+            filter: brightness(1.15);
+        }
+
+        .seccion {
+            margin-top: 20px;
+        }
+
+        .seccion h3 {
+            margin-top: 0;
+        }
+
+        .aviso {
+            margin-bottom: 14px;
+            padding: 12px;
+            border: 1px solid #9e6a03;
+            background: #2d2305;
+            color: #e3b341;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .command-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .campo {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #8b949e;
+            font-size: 12px;
+        }
+
+        select,
+        input[type="text"],
+        input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #30363d;
+            background: #0d1117;
+            color: white;
+            border-radius: 7px;
+        }
+
+        .plantilla,
+        pre {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 7px;
+            padding: 12px;
+        }
+
+        .plantilla {
+            color: #79c0ff;
+            font-family: Consolas, monospace;
+            word-break: break-all;
+        }
+
+        pre {
+            color: #7ee787;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow: auto;
+            max-height: 430px;
+        }
+
+        .toolbar {
+            padding: 18px 20px;
+            display: flex;
+            gap: 12px;
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        .toolbar .campo {
+            margin: 0;
+            min-width: 210px;
+        }
+
+        .kilometraje-contenido {
+            padding: 0 20px 25px 20px;
+        }
+
+        .tabla-wrap {
+            margin-top: 16px;
+            overflow-x: auto;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+            background: #161b22;
+        }
+
+        th,
+        td {
+            padding: 11px 12px;
+            border-bottom: 1px solid #30363d;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            color: #8b949e;
+            background: #0d1117;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover td {
+            background: #21262d;
+        }
+
+        .ruta-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .ruta-info {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .viajes-lista {
+            max-height: 330px;
+            overflow-y: auto;
+        }
+
+        .viaje {
+            padding: 10px;
+            border-bottom: 1px solid #30363d;
+            font-size: 13px;
+        }
+
+        .cargando {
+            padding: 28px;
+            color: #8b949e;
+            text-align: center;
+        }
+
+        .error {
+            color: #f85149;
+        }
+
+        .muted {
+            color: #8b949e;
+        }
+
+        @media (max-width: 980px) {
+            .monitor-layout {
+                display: block;
+            }
+
+            .sidebar {
+                max-height: 300px;
+                border-right: none;
+                border-bottom: 1px solid #30363d;
+            }
+
+            .command-grid,
+            .ruta-layout {
+                grid-template-columns: 1fr;
+            }
+
+            #mapaRuta {
+                height: 430px;
+            }
+        }
+        .map-shell { position: relative; background: #0d1117; }
+        .map-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 10px 12px; background: #161b22; border-bottom: 1px solid #30363d; }
+        .map-toolbar label { display: flex; align-items: center; gap: 7px; margin: 0; color: #ddd; }
+        .map-toolbar input { accent-color: #58a6ff; }
+        .map-toolbar input[type="range"] { width: 100px; }
+        .map-toolbar select { width: auto; max-width: 190px; padding: 6px 8px; }
+        .map-toolbar .boton { margin-left: auto; padding: 7px 10px; }
+        .map-legend { display: flex; gap: 12px; font-size: 11px; color: #c9d1d9; }
+        .map-legend span::before { content: '●'; margin-right: 5px; color: var(--color); }
+        .map-caption { padding: 6px 12px; margin: 0; font-size: 11px; color: #8b949e; background: #161b22; }
+        .map-shell:fullscreen, .map-shell.expanded { display: flex; flex-direction: column; width: 100vw; height: 100dvh; }
+        .map-shell.expanded { position: fixed; inset: 0; z-index: 10000; }
+        .map-shell:fullscreen #mapaMonitor, .map-shell.expanded #mapaMonitor { flex: 1; height: auto; min-height: 0; }
+        body.map-expanded { overflow: hidden; }
+        .windy-map-frame { position: absolute; border: 0; pointer-events: none; }
+        .vehicle-marker { background: none; border: 0; }
+        .vehicle-marker img { width: 44px; height: 50px; object-fit: contain; transform-origin: center; filter: drop-shadow(0 2px 2px #0009); }
+        .vehicle-marker.moving img { filter: hue-rotate(-90deg) saturate(1.6) drop-shadow(0 2px 2px #0009); }
+        .vehicle-marker.stopped img { filter: hue-rotate(185deg) saturate(1.7) drop-shadow(0 2px 2px #0009); }
+        .vehicle-marker.offline img { filter: hue-rotate(135deg) saturate(1.6) drop-shadow(0 2px 2px #0009); }
+        .vehicle-marker:focus-visible { outline: 2px solid #fff; border-radius: 8px; }
+        .tracksolid-panel { display:flex; flex-direction:column; height:calc(100dvh - 126px); min-height:520px; background:#0d1117; }
+        .tracksolid-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding:12px 18px; background:#161b22; border-bottom:1px solid #30363d; }
+        .tracksolid-toolbar h2 { margin:0; font-size:17px; }
+        .tracksolid-toolbar p { margin:4px 0 0; font-size:12px; color:#aab6c4; }
+        .tracksolid-toolbar .boton { margin-left:auto; }
+        .tracksolid-toolbar a { color:#79c0ff; font-size:12px; }
+        .tracksolid-stage { position:relative; flex:1; min-height:380px; isolation:isolate; }
+        #tracksolidOriginal { display:block; position:absolute; inset:0; width:100%; height:100%; border:0; background:#0d1117; }
+        .tracksolid-panel:fullscreen,.tracksolid-panel.expanded { width:100vw; height:100dvh; min-height:0; }
+        .tracksolid-panel.expanded { position:fixed; inset:0; z-index:10000; }
+        .tracksolid-panel:fullscreen .tracksolid-stage,.tracksolid-panel.expanded .tracksolid-stage { min-height:0; }
+        body.tracksolid-expanded { overflow:hidden; }
+    </style>
+    <link rel="stylesheet" href="/static/recorridos.css">
+    <link rel="stylesheet" href="/static/interfaz.css">
+    <link rel="manifest" href="/manifest.json"><link rel="icon" type="image/svg+xml" href="/static/icons/logistica-hp.svg">
+    <meta name="theme-color" content="#500d29">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Logística HP">
+    <link rel="apple-touch-icon" href="/static/icons/logistica-hp-180.png">
+    <link rel="icon" href="/static/icons/icon-192.png">
+    <link rel="stylesheet" href="/static/mobile.css">
+<link rel="stylesheet" href="/static/hp-shell.css"><link rel="stylesheet" href="/static/hp-navigation.css?v=responsive-google-20261214">
+<link rel="stylesheet" href="/static/pwa-design.css"><link rel="stylesheet" href="/static/settings-menu.css?v=users-20261214"><link rel="stylesheet" href="/static/brand-identity.css?v=logo-20261214"><link rel="stylesheet" href="/static/vehicle-cutouts.css?v=transparent-20261214"><link rel="stylesheet" href="/static/gps-view.css?v=responsive-google-20261214"><link rel="stylesheet" href="/static/map-layers.css?v=responsive-google-20261214"><script src="/static/map-layers-ui.js?v=responsive-google-20261214"></script>
+</head>
+
+<body class="hp-app hp-monitor">
+{% include "hp_nav.html" %}
+
+
+<header class="header"><div class="header-title"><h1>Monitoreo GPS</h1><p>Monitoreo y recorridos de la flotilla</p></div><div id="estadoAPI" class="estado-api">Conectando con Tracksolid...</div></header>
+<div id="pwaConnection" role="status" hidden></div>
+<div id="pwaInstallHelp" role="status" hidden>En Safari, pulsa Compartir → Agregar a pantalla de inicio → Abrir como app web (si aparece). <button type="button" id="pwaHelpClose">Cerrar</button></div>
+
+
+
+<div id="hpViewSwitch" class="hp-view-switch" role="group" aria-label="Vista de monitoreo"><button type="button" data-hp-view="panel" aria-controls="monitorPanel" aria-pressed="true">Panel</button><button type="button" data-hp-view="map" aria-controls="mapShell" aria-pressed="false">Mapa</button></div>
+<nav class="nav"><button id="btnMonitor" class="activo" onclick="mostrarVista('monitor')">Monitoreo</button><button id="btnKilometraje" onclick="mostrarVista('kilometraje')">Kilometraje y recorridos</button><button id="btnTracksolid" onclick="mostrarVista('tracksolid')">Mapa de Tracksolid</button></nav>
+
+{% include 'fleet_section.html' %}
+
+<section id="vistaTracksolid" class="vista" aria-label="Mapa original de Tracksolid Pro">
+    <div id="tracksolidPanel" class="tracksolid-panel"><div class="tracksolid-toolbar">
+            <div><h2>Mapa de Tracksolid</h2><p>Aplicación original de Tracksolid Pro. Inicia sesión para usar sus herramientas.</p></div>
+            <button id="tracksolidFullscreen" class="boton" type="button" aria-pressed="false">⛶ Pantalla completa</button>
+            <a href="https://www.tracksolidpro.com/resource/dev/index.html?t=248960#/monitorObject" target="_blank" rel="noopener noreferrer">Abrir Tracksolid ↗</a>
+        </div>
+
+        <div id="tracksolidStage" class="tracksolid-stage" data-control="tracksolid">
+            <iframe id="tracksolidOriginal" title="Tracksolid Pro: mapa original y controles de tráfico" data-src="https://www.tracksolidpro.com/resource/dev/index.html?t=248960#/monitorObject" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+    </div>
+</section>
+
+<!-- =======================================================
+     VISTA MONITOREO
+======================================================== -->
+
+<section
+    id="vistaMonitor"
+    class="vista activa"
+>
+
+    <div class="fleet-overview" aria-label="Estado GPS de la flota">
+        <div class="fleet-kpi"><span class="fleet-symbol">▣</span><div><strong id="fleetTotal">—</strong><span>Unidades</span></div></div>
+        <div class="fleet-kpi"><span class="fleet-symbol moving">↗</span><div><strong id="fleetMoving">—</strong><span>En movimiento</span></div></div>
+        <div class="fleet-kpi"><span class="fleet-symbol idle">Ⅱ</span><div><strong id="fleetIdle">—</strong><span>En ralentí</span></div></div>
+        <div class="fleet-kpi"><span class="fleet-symbol parked">P</span><div><strong id="fleetParked">—</strong><span>Estacionadas</span></div></div>
+        <div class="fleet-kpi"><span class="fleet-symbol offline">◉</span><div><strong id="fleetOffline">—</strong><span>Sin conexión GPS</span></div></div>
+    </div>
+    <div class="monitor-layout">
+
+        <aside id="monitorPanel" class="sidebar">
+
+            <div class="fleet-section-heading"><span>FLOTILLA DE VEHÍCULOS</span><small id="fleetCount">— unidades</small></div>
+            <div class="sidebar-header">
+                <div id="monitorFleetFilter" hidden>
+                    <label for="monitorFleet">Base / flota</label>
+                    <select id="monitorFleet" aria-label="Filtrar vehículos por flota"><option value="">Todas las unidades</option></select>
+                </div>
+                <input
+                    id="buscar"
+                    placeholder="Buscar GPS, IMEI, modelo..."
+                >
+            </div>
+
+            <div id="lista">
+                <div class="cargando">
+                    Cargando dispositivos...
+                </div>
+            </div>
+
+        </aside>
+
+
+
+
+    <main class="principal">
+
+            <div id="mapShell" class="map-shell">
+                <div class="monitor-map-viewport"><div id="mapaMonitor"></div>
+                <div class="map-floating-actions">
+                    <button id="fitVehicles" type="button" aria-label="Ver vehículos" title="Ver vehículos"><img src="/static/ver-vehiculos-carrito.png" alt="" class="fit-vehicles-icon"></button>
+                    <button id="fullscreenMap" type="button" aria-label="Pantalla completa" title="Pantalla completa" aria-pressed="false">⛶</button>
+                </div>
+                <div class="map-floating-legend"><span style="--color:#46cb72">En movimiento</span><span style="--color:#edbb44">Ralentí</span><span style="--color:#ec6262">Estacionado</span><span style="--color:#343a40">Sin conexión</span></div>
+
+                <div class="monitor-refresh-control"><label class="sr-only" for="monitorRefreshInterval">Actualizar unidades y consultar API cada</label><select id="monitorRefreshInterval" title="Intervalo de actualización de unidades"><option value="5">5s</option><option value="10">10s</option><option value="30">30s</option><option value="60" selected>60s</option><option value="120">120s</option><option value="0">— Pausado</option></select><span id="monitorRefreshStatus" role="status" hidden></span></div><details id="mapLayerMenu" class="map-layer-menu"><summary aria-label="Capas del mapa"><span class="layer-preview preview-map">▱</span><span>Capas</span></summary><div class="map-layer-panel"><div class="map-layer-heading"><strong>Capas del mapa</strong><label><input id="weatherEnabled" type="checkbox"> Windy</label></div><select id="weatherLayer" class="sr-only" aria-label="Capa de Windy"><option value="wind">Viento</option><option value="rain">Lluvia y tormentas</option><option value="clouds">Nubes</option><option value="temp">Temperatura</option><option value="gust">Rachas de viento</option><option value="pressure">Presión atmosférica</option></select><div class="map-layer-tiles">
+<button type="button" id="baseMapTile" aria-pressed="true"><span class="layer-preview preview-map">▱</span><span>Mapa</span></button><button type="button" id="googleStreetsTile" aria-pressed="false"><span class="layer-preview preview-google-streets">G</span><span>Google · Calles</span></button><button type="button" id="satelliteMapTile" aria-pressed="false"><span class="layer-preview preview-satellite">▧</span><span>Satélite</span></button>
+<button type="button" data-weather-layer="wind" aria-pressed="false"><span class="layer-preview preview-wind">≋</span><span>Viento</span></button><button type="button" data-weather-layer="rain" aria-pressed="false"><span class="layer-preview preview-rain">☂</span><span>Lluvia</span></button><button type="button" data-weather-layer="clouds" aria-pressed="false"><span class="layer-preview preview-clouds">☁</span><span>Nubes</span></button><button type="button" data-weather-layer="temp" aria-pressed="false"><span class="layer-preview preview-temp">°C</span><span>Temperatura</span></button><button type="button" data-weather-layer="gust" aria-pressed="false"><span class="layer-preview preview-gust">↝</span><span>Rachas</span></button><button type="button" data-weather-layer="pressure" aria-pressed="false"><span class="layer-preview preview-pressure">◎</span><span>Presión</span></button>
+</div><p id="googleBaseStatus" class="map-base-status" role="status" hidden></p></div></details>
+
+                <article id="unitMapCard" class="panel unit-map-card" aria-labelledby="tituloGPS" hidden>
+                <div class="unit-card-bar"><strong>Detalle del vehículo</strong><button id="closeUnitCard" class="unit-card-close" type="button" aria-label="Cerrar tarjeta del vehículo">Cerrar <span aria-hidden="true">×</span></button></div><div class="unit-card-content">
+                <div id="unitCardPhoto" class="unit-card-photo"></div>
+
+                <h2 id="tituloGPS">
+                    Selecciona un GPS
+                </h2>
+
+
+                <div class="resumen-principal">
+
+                    <div class="resumen-gps">
+
+                        <h3 id="resumenNombre">
+                            Sin GPS seleccionado
+                        </h3>
+
+                        <div class="fila-resumen">
+                            <span>Estado</span>
+                            <strong id="resumenEstado">---</strong>
+                        </div>
+
+                        <div class="fila-resumen">
+                            <span>Ultimo GPS</span>
+                            <strong id="ultimoGps">---</strong>
+                        </div>
+
+                        <div class="fila-resumen">
+                            <span>Reporte anterior</span>
+                            <strong id="gpsAnterior">---</strong>
+                        </div>
+
+                        <div class="fila-resumen">
+                            <span>Intervalo GPS</span>
+                            <strong id="intervaloGps">---</strong>
+                        </div>
+
+                        <div class="fila-resumen">
+                            <span>Consulta API</span>
+                            <strong id="consultaApiIntervalo">cada 60 s</strong>
+                        </div>
+
+                        <div class="fila-resumen">
+                            <span>Retraso actual</span>
+                            <strong id="retrasoGps">---</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="cards"
+                    id="cards"
+                ></div>
+
+
+                <div
+                    id="panelComandos"
+                    class="seccion"
+                    style="display:none;"
+                >
+
+                    <h3>
+                        Configuracion / comandos del GPS
+                    </h3>
+
+                    <div class="aviso">
+                        Solo se muestran comandos que Tracksolid devuelve
+                        como soportados para el IMEI seleccionado. Verifica
+                        la plantilla antes de enviar un comando.
+                    </div>
+
+                    <div class="command-grid">
+
+                        <div>
+
+                            <div class="campo">
+
+                                <label>
+                                    Comando soportado
+                                </label>
+
+                                <select
+                                    id="selectComando"
+                                    onchange="cambioComando()"
+                                >
+                                    <option value="">
+                                        Selecciona un comando
+                                    </option>
+                                </select>
+
+                            </div>
+
+
+                            <div class="campo">
+
+                                <label>
+                                    Plantilla
+                                </label>
+
+                                <div
+                                    id="plantillaComando"
+                                    class="plantilla"
+                                >
+                                    ---
+                                </div>
+
+                            </div>
+
+
+                            <div
+                                id="explicacionComando"
+                                class="muted"
+                            ></div>
+
+
+                            <div
+                                id="parametrosComando"
+                            ></div>
+
+
+                            <button
+                                class="boton boton-verde"
+                                onclick="enviarComandoSeleccionado()"
+                            >
+                                Enviar comando
+                            </button>
+
+                            <button
+                                class="boton"
+                                onclick="cargarResultadosComandos()"
+                            >
+                                Ver resultados
+                            </button>
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Respuesta / estado
+                            </label>
+
+                            <pre id="resultadoComando">Selecciona un comando.</pre>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <section id="unitInformation" class="unit-information" aria-live="polite"><h3>Información del vehículo</h3><div id="unitDetails"></div></section>
+            </div></article></div>
+
+            <p class="map-caption">Activa o desactiva Windy y elige su capa meteorológica. Opacidad fija al 85%. Las camionetas permanecen por encima. Esc para salir de pantalla completa.</p></div>
+
+
+        </main></div>
+
+</section>
+
+
+<!-- =======================================================
+     VISTA KILOMETRAJE
+======================================================== -->
+
+<section id="vistaKilometraje" class="vista">
+    <div class="rec-heading"><div><h2>Recorridos y kilometraje</h2><p>Consulta un intervalo de fechas y reproduce el trayecto de cada vehículo.</p></div><span>Hora local · México</span></div>
+    <div class="rec-layout">
+        <aside class="rec-sidebar">
+            <form id="recForm">
+                <label for="recFleet">Base / flota</label><select id="recFleet"><option value="">Todas las unidades</option></select>
+                <label for="recVehicle">Vehículo</label><select id="recVehicle" required><option value="">Cargando vehículos…</option></select>
+                <label for="recPreset">Periodo</label><select id="recPreset"><option value="today">Hoy</option><option value="yesterday">Ayer</option><option value="custom">Elegir intervalo</option></select>
+                <div class="rec-date-range">
+                    <div class="rec-date-row">
+                        <div><label for="fechaKilometraje">Fecha de inicio</label><input id="fechaKilometraje" type="date" required></div>
+                        <div><label for="recStart">Hora de inicio</label><input id="recStart" type="time" value="00:00" required></div>
+                    </div>
+                    <div class="rec-date-row">
+                        <div><label for="fechaFinKilometraje">Fecha de fin</label><input id="fechaFinKilometraje" type="date" required></div>
+                        <div><label for="recEnd">Hora de fin</label><input id="recEnd" type="time" value="23:59" required></div>
+                    </div>
+                </div>
+                <div class="rec-actions"><button id="recSearch" type="submit" class="boton boton-verde">Buscar recorrido</button><button id="recReset" type="button" class="boton">Reiniciar</button></div>
+            </form>
+            <p id="recStatus" class="rec-status" role="status">Selecciona un vehículo y busca su recorrido.</p>
+            <div id="recSummary" hidden>
+                <div class="rec-metrics"><div><span>Distancia</span><strong id="rutaKm">—</strong></div><div><span>Velocidad máxima</span><strong id="rutaMaxVel">—</strong></div><div><span>Promedio de puntos</span><strong id="rutaPromVel">—</strong></div><div><span>Puntos GPS</span><strong id="rutaPuntos">—</strong></div></div>
+                <div class="rec-endpoint"><b class="rec-start-dot">●</b><div><strong>Inicio del recorrido</strong><p id="recFirstTime">—</p><small id="recFirstPosition"></small></div></div>
+                <div class="rec-endpoint"><b class="rec-end-dot">●</b><div><strong>Fin del recorrido</strong><p id="recLastTime">—</p><small id="recLastPosition"></small></div></div>
+                <details open class="rec-details"><summary>Viajes oficiales · <span id="rutaViajes">0</span></summary><div id="listaViajes" class="viajes-lista"></div></details>
+                <details class="rec-details"><summary>Paradas estimadas · <span id="recStopCount">0</span></summary><p class="muted rec-small">Calculadas con puntos consecutivos a ≤ 1 km/h, cercanos entre sí y sin intervalos mayores a 15 minutos.</p><div id="recStopList" class="viajes-lista"></div></details>
+            </div>
+        </aside><div id="routeShell" class="rec-map-shell"><div class="rec-map-bar"><h3 id="tituloRuta">Recorrido del vehículo</h3><div id="routeMapTools" class="rec-map-tools"><button id="recFullscreen" type="button" class="boton" aria-pressed="false">⛶ Pantalla completa</button></div></div>
+
+            <div class="rec-map-area"><div id="mapaRuta"></div><div class="map-floating-actions"><button id="recFit" type="button" aria-label="Ver recorrido" title="Ver recorrido">⊙</button></div>
+                <div class="rec-player">
+                    <div class="rec-player-top"><button id="recPlay" type="button" class="boton boton-verde" disabled>▶ Reproducir</button><strong id="recPointSpeed">— km/h</strong><time id="recPointTime">Sin recorrido</time></div>
+                    <label class="sr-only" for="recProgress">Posición en el recorrido</label><input id="recProgress" type="range" min="0" max="0" value="0" disabled>
+
+
+                    <div class="rec-options"><label>Velocidad de reproducción<select id="recRate"><option value="60">60×</option><option value="300" selected>300×</option><option value="1000">1000×</option><option value="3000">3000×</option></select></label><label>Parada mínima<select id="recMinStop"><option value="0">Todas</option><option value="1">1 minuto</option><option value="3" selected>3 minutos</option><option value="5">5 minutos</option><option value="10">10 minutos</option></select></label></div><div class="rec-toggles"><label><input id="recShowTrack" type="checkbox" checked> Mostrar trayecto</label><label><input id="recSpeedColors" type="checkbox"> Colorear por velocidad</label><label><input id="recShowStops" type="checkbox" checked> Mostrar paradas</label><label><input id="recFollow" type="checkbox" checked> Seguir vehículo</label></div><p id="recPointInfo" class="rec-small muted">Se muestran los puntos GPS registrados, sin inventar posiciones.</p>
+                </div>
+                <div id="recEmpty" class="rec-empty">Elige un vehículo y pulsa «Buscar recorrido».</div>
+            </div>
+
+        <p class="rec-map-note">Azul: trayecto · Verde: inicio · Rojo: fin · Ámbar: parada estimada. Elige el mapa base y el clima desde el menú Capas.</p></div>
+
+    </div>
+    <details id="fleetReport" class="rec-fleet"><summary>Resumen de kilometraje de la flota seleccionada</summary><div class="toolbar"><button class="boton" onclick="cargarKilometrajeDia()">Consultar flota e intervalo seleccionados</button></div>    <div class="kilometraje-contenido">
+
+        <div class="kpi-grid">
+
+            <div class="kpi">
+                <div class="titulo">
+                    Kilometraje total de la flota
+                </div>
+                <div
+                    class="valor"
+                    id="kpiKmFlota"
+                >
+                    ---
+                </div>
+            </div>
+
+            <div class="kpi">
+                <div class="titulo">
+                    Unidades con recorrido
+                </div>
+                <div
+                    class="valor"
+                    id="kpiUnidades"
+                >
+                    ---
+                </div>
+            </div>
+
+            <div class="kpi">
+                <div class="titulo">
+                    Viajes registrados
+                </div>
+                <div
+                    class="valor"
+                    id="kpiViajes"
+                >
+                    ---
+                </div>
+            </div>
+
+            <div class="kpi">
+                <div class="titulo">
+                    Tiempo total en movimiento
+                </div>
+                <div
+                    class="valor"
+                    id="kpiMovimiento"
+                >
+                    ---
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="tabla-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Unidad</th>
+                        <th>Modelo</th>
+                        <th>IMEI</th>
+                        <th>Km</th>
+                        <th>Viajes</th>
+                        <th>Tiempo movimiento</th>
+                        <th>Primer inicio</th>
+                        <th>Ultimo fin</th>
+                        <th>Prom. viaje km/h</th>
+                        <th>Ruta</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaKilometraje">
+
+                    <tr>
+                        <td
+                            colspan="10"
+                            class="cargando"
+                        >
+                            Selecciona un intervalo de fechas y consulta.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+    </div></details>
+</section>
+
+<script src="/static/monitor-refresh.js"></script>
+<script>
+
+const settingsMenu = document.getElementById("settingsMenu");
+document.addEventListener("click", event => {
+    if (settingsMenu.open && !settingsMenu.contains(event.target)) settingsMenu.open = false;
+});
+settingsMenu.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        settingsMenu.open = false;
+        settingsMenu.querySelector("summary").focus();
+    }
+});
+
+const INTERVALOS_MONITOR = [0, 5, 10, 30, 60, 120];
+let intervaloMonitorSegundos = 60;
+try {
+    const stored = localStorage.getItem("monitorRefreshSeconds");
+    if (stored !== null && INTERVALOS_MONITOR.includes(Number(stored))) intervaloMonitorSegundos = Number(stored);
+} catch (_) {}
+const refreshSelect = document.getElementById("monitorRefreshInterval");
+refreshSelect.value = String(intervaloMonitorSegundos);
+function mostrarIntervaloMonitor() {
+    document.getElementById("consultaApiIntervalo").textContent = intervaloMonitorSegundos ? `cada ${intervaloMonitorSegundos} s` : "Automática pausada";
+    refreshSelect.title = intervaloMonitorSegundos ? `Consultar unidades cada ${intervaloMonitorSegundos} segundos` : "Consultas automáticas pausadas";
+}
+const monitorPolling = new MonitorPolling({
+    seconds: intervaloMonitorSegundos,
+    fetch: async () => {
+        await cargarUbicaciones();
+        document.getElementById("monitorRefreshStatus").hidden = true;
+    },
+    onError: () => {
+        const status = document.getElementById("monitorRefreshStatus");
+        status.textContent = "No se pudo actualizar. Se reintentará automáticamente.";
+        status.hidden = false;
+    }
+});
+refreshSelect.addEventListener("change", () => {
+    intervaloMonitorSegundos = Number(refreshSelect.value);
+    monitorPolling.setInterval(intervaloMonitorSegundos);
+    try { localStorage.setItem("monitorRefreshSeconds", String(intervaloMonitorSegundos)); } catch (_) {}
+    document.getElementById("monitorRefreshStatus").hidden = true;
+    mostrarIntervaloMonitor();
+});
+mostrarIntervaloMonitor();
+
+let dispositivos = [];
+let ubicaciones = [];
+let dispositivoSeleccionado = null;
+let marcadoresMonitor = {};
+let comandosSoportados = [];
+let historialTiempos = {};
+
+let mapaMonitor = null;
+let capaBaseMonitor = null;
+let encuadreFlotaInicial = false;
+let mapaRuta = null;
+let capaRuta = null;
+let marcadorInicioRuta = null;
+let marcadorFinRuta = null;
+
+// ======================================================
+// MAPAS
+// ======================================================
+
+if (
+    typeof L !== "undefined"
+) {
+
+    mapaMonitor =
+        L.map(
+            "mapaMonitor",
+            {maxBounds: [[-85.0511, -180], [85.0511, 180]], maxBoundsViscosity: 1}
+        ).setView(
+            [23.6345, -102.5528],
+            5
+        );
+
+    capaBaseMonitor = L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            noWrap: true,
+            attribution: "© OpenStreetMap"
+        }
+    ).addTo(
+        mapaMonitor
+    );
+
+    configurarCapasMonitor();
+
+}
+else {
+
+    console.error(
+        "Leaflet no pudo cargarse."
+    );
+
+}
+
+
+// ======================================================
+// VISTAS
+// ======================================================
+
+function estiloMarcadorUnidad(gps) {
+    const catalogo = {}; // Personaliza aquí los estilos si los necesitas.
+    if (catalogo[String(gps.imei)]) return catalogo[String(gps.imei)];
+    const registered = dispositivos.find(item => String(item.imei) === String(gps.imei)) || {};
+    const name = String(gps.deviceName || registered.deviceName || "").toUpperCase();
+    const match = name.match(/\bU[\s-]*0?(\d+)/);
+    return {unit: match ? "U-" + match[1].padStart(2, "0") : "GPS", model: name.includes("OUTLANDER") ? "outlander" : name.includes("IGNIS") ? "ignis" : name.includes("HILUX") ? "hilux" : "l200", color: "#607989"};
+}
+function clasificarEstadoGPS(gps) {
+    const status = String(gps.status ?? "");
+    if (status === "0") return {key: "offline", text: "Sin conexión", color: "#343a40"};
+    if (status !== "1") return {key: "pending", text: "Estado no disponible", color: "#80919e"};
+    const acc = String(gps.accStatus ?? "");
+    const speed = gps.speed == null || gps.speed === "" ? NaN : Number(gps.speed);
+    // ACC apagado tiene prioridad sobre una velocidad conservada del último GPS.
+    if (acc === "0") return {key: "parked", text: "Estacionado · ACC apagado", color: "#ec6262"};
+    if (acc === "1" && Number.isFinite(speed) && speed > 0) return {key: "moving", text: "En movimiento", color: "#46cb72"};
+    if (acc === "1" && speed === 0) return {key: "idle", text: "Ralentí · ACC encendido", color: "#edbb44"};
+    return {key: "pending", text: "Estado no disponible · faltan datos de velocidad o ACC", color: "#80919e"};
+}
+
+function iconoVehiculo(gps) {
+    const state = clasificarEstadoGPS(gps);
+    const estado = state.key;
+    const direccion = Number(gps.direction);
+    const grados = Number.isFinite(direccion) ? ((direccion % 360) + 360) % 360 : 0;
+    const style = estiloMarcadorUnidad(gps);
+    return L.divIcon({
+        className: "vehicle-marker unit-map-marker " + estado,
+        html: `<span class="unit-marker-content" style="--unit-color:${style.color};--status-color:${state.color}"><span class="unit-marker-heading" style="transform:rotate(${grados}deg)"><span class="unit-marker-trail"></span><img src="/static/markers/${style.model}.png" alt="${style.unit}" class="unit-marker-image"></span><span class="unit-marker-badge">${style.unit}</span><span class="unit-marker-status" aria-hidden="true"></span></span>`,
+        iconSize: [48, 78], iconAnchor: [24, 28], tooltipAnchor: [0, -38], popupAnchor: [0, -38]
+    });
+}
+
+
+function configurarCapasMonitor() {
+    // El iframe oficial se coloca entre los mosaicos y los marcadores GPS.
+    // No se comparte la cuenta ni los identificadores de Tracksolid con Windy.
+    const WeatherLayer = L.Layer.extend({
+        onAdd(map) {
+            this._map = map;
+            const pane = map.getPane("windyWeather") || map.createPane("windyWeather");
+            pane.style.zIndex = "350";
+            pane.style.pointerEvents = "none";
+            this.frame = L.DomUtil.create("iframe", "windy-map-frame", pane);
+            this.frame.title = "Windy: mapa meteorológico";
+            this.frame.tabIndex = -1;
+            this.frame.setAttribute("aria-hidden", "true");
+            this.frame.setAttribute("inert", "");
+            this._url = "";
+            this.position();
+            this.refresh();
+            map.on("move zoom resize", this.position, this);
+            map.on("moveend zoomend resize", this.schedule, this);
+        },
+        onRemove(map) {
+            clearTimeout(this.timer);
+            map.off("move zoom resize", this.position, this);
+            map.off("moveend zoomend resize", this.schedule, this);
+            this.frame.remove();
+            this._map = null;
+        },
+        position() {
+            if (!this._map) return;
+            const size = this._map.getSize();
+            L.DomUtil.setPosition(this.frame, this._map.containerPointToLayerPoint([0, 0]));
+            this.frame.style.width = size.x + "px";
+            this.frame.style.height = size.y + "px";
+            this.frame.style.opacity = "0.85";
+        },
+        schedule() {
+            clearTimeout(this.timer);
+            this.timer = setTimeout(() => this.refresh(), 650);
+        },
+        refresh() {
+            if (!this._map) return;
+            const center = this._map.getCenter();
+            const layerSelect = document.getElementById("weatherLayer");
+            this.frame.title = "Windy: " + layerSelect.selectedOptions[0].textContent;
+            const params = new URLSearchParams({type: "map", location: "coordinates", lat: center.lat.toFixed(6), lon: center.lng.toFixed(6), zoom: this._map.getZoom(), overlay: layerSelect.value, product: "ecmwf", level: "surface", metricWind: "km/h", metricTemp: "°C", metricRain: "mm"});
+            const url = "https://embed.windy.com/embed.html?" + params;
+            if (this._url !== url) { this._url = url; this.frame.src = url; }
+            this.position();
+        }
+    });
+    const calles = capaBaseMonitor;
+    const satelite = L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 19, noWrap: true,
+        attribution: 'Imágenes © Esri, Maxar, Earthstar Geographics y la comunidad GIS'
+    });
+    let satelliteActive = false, googleActive = false, googleOverlay = null, googleFeatures = null, googleLiveMode = null;
+    function ensureGoogleOverlay() {
+        if (!googleOverlay && window.installGoogleMapOverlay) {
+            googleOverlay = window.installGoogleMapOverlay(mapaMonitor, document.createElement("div"), {
+                opacity: 100,
+                onChange(active) { googleActive = active; updateLayerTiles(); },
+                onStatus(text) {
+                    const status = document.getElementById("googleBaseStatus");
+                    status.textContent = text; status.hidden = false;
+                }
+            });
+        }
+        return googleOverlay;
+    }
+    document.addEventListener("googleoverlayready", ensureGoogleOverlay, {once: true});
+    document.getElementById("googleStreetsTile").addEventListener("click", () => {
+        const overlay = ensureGoogleOverlay();
+        if (!overlay) return;
+        setBaseMap(false);
+        enabled.checked = false;
+        enabled.dispatchEvent(new Event("change"));
+        overlay.enable();
+    });
+    function setBaseMap(satellite) {
+        googleFeatures?.disable();
+        googleOverlay?.disable();
+        googleActive = false;
+        document.getElementById("googleBaseStatus").hidden = true;
+        satelliteActive = satellite;
+        if (mapaMonitor.hasLayer(capaBaseMonitor)) mapaMonitor.removeLayer(capaBaseMonitor);
+        capaBaseMonitor = satellite ? satelite : calles;
+        capaBaseMonitor.addTo(mapaMonitor);
+        document.getElementById("baseMapTile").setAttribute("aria-pressed", String(!satellite));
+        document.getElementById("satelliteMapTile").setAttribute("aria-pressed", String(satellite));
+    }
+    document.getElementById("satelliteMapTile").addEventListener("click", () => {
+        setBaseMap(true);
+        enabled.checked = false;
+        enabled.dispatchEvent(new Event("change"));
+    });
+    const weather = new WeatherLayer();
+    document.getElementById("fitVehicles").addEventListener("click", () => {
+        limpiarSeleccionMonitor();
+        encuadrarVehiculos();
+    });
+    const enabled = document.getElementById("weatherEnabled");
+    const layerSelect = document.getElementById("weatherLayer");
+    layerSelect.addEventListener("change", () => {
+        if (!enabled.checked) {
+            enabled.checked = true;
+            weather.addTo(mapaMonitor);
+        } else {
+            clearTimeout(weather.timer);
+            weather.refresh();
+        }
+    });
+    enabled.addEventListener("change", () => {
+        if (enabled.checked) weather.addTo(mapaMonitor);
+        else mapaMonitor.removeLayer(weather);
+    });
+    function updateLayerTiles() {
+        document.getElementById("baseMapTile").setAttribute("aria-pressed", String(!satelliteActive && !googleActive && !googleLiveMode));
+        document.getElementById("googleStreetsTile").setAttribute("aria-pressed", String(googleActive || googleLiveMode === "streets"));
+        document.getElementById("satelliteMapTile").setAttribute("aria-pressed", String(satelliteActive));
+        document.querySelectorAll("[data-weather-layer]").forEach(tile => tile.setAttribute("aria-pressed", String(enabled.checked && tile.dataset.weatherLayer === layerSelect.value)));
+    }
+    document.querySelectorAll("[data-weather-layer]").forEach(tile => tile.addEventListener("click", () => {
+        layerSelect.value = tile.dataset.weatherLayer;
+        layerSelect.dispatchEvent(new Event("change"));
+        updateLayerTiles();
+    }));
+    document.getElementById("baseMapTile").addEventListener("click", () => {
+        setBaseMap(false);
+        enabled.checked = false;
+        enabled.dispatchEvent(new Event("change"));
+    });
+    enabled.addEventListener("change", updateLayerTiles);
+    layerSelect.addEventListener("change", updateLayerTiles);
+    const layersMenu = document.getElementById("mapLayerMenu");
+    window.installMapLayersUI?.(layersMenu);
+    function ensureGoogleFeatures() {
+        if (!googleFeatures && window.installGoogleMapFeatures) {
+            googleFeatures = window.installGoogleMapFeatures(mapaMonitor, layersMenu.querySelector('.map-layer-tiles'), document.getElementById('googleBaseStatus'), {
+                onChange(mode) { googleLiveMode = mode; updateLayerTiles(); },
+                onEnable() {
+                    setBaseMap(false);
+                    enabled.checked = false;
+                    enabled.dispatchEvent(new Event('change'));
+                    layersMenu.open = false;
+                }
+            });
+        }
+    }
+    document.addEventListener('googleoverlayready', ensureGoogleFeatures, {once:true});
+    ensureGoogleFeatures();
+    layersMenu.addEventListener("keydown", event => { if (event.key === "Escape") { layersMenu.open = false; layersMenu.querySelector("summary").focus(); } });
+    updateLayerTiles();
+    const shell = document.getElementById("mapShell");
+    const button = document.getElementById("fullscreenMap");
+    function updateFullscreen() {
+        const active = document.fullscreenElement === shell || shell.classList.contains("expanded");
+        button.textContent = "⛶";
+        button.title = active ? "Salir de pantalla completa" : "Pantalla completa";
+        button.setAttribute("aria-label", button.title);
+        button.setAttribute("aria-pressed", String(active));
+        document.body.classList.toggle("map-expanded", active);
+        requestAnimationFrame(() => mapaMonitor.invalidateSize());
+    }
+    button.addEventListener("click", async () => {
+        if (document.fullscreenElement === shell) await document.exitFullscreen();
+        else if (shell.classList.contains("expanded")) shell.classList.remove("expanded");
+        else {
+            try {
+                if (!shell.requestFullscreen) throw new Error("Fullscreen no disponible");
+                await shell.requestFullscreen();
+            } catch (_) { shell.classList.add("expanded"); }
+        }
+        updateFullscreen();
+    });
+    document.addEventListener("fullscreenchange", updateFullscreen);
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && shell.classList.contains("expanded")) {
+            shell.classList.remove("expanded"); updateFullscreen();
+        }
+    });
+    let mapResizeFrame;
+    function resizeMonitorMap() {
+        cancelAnimationFrame(mapResizeFrame);
+        mapResizeFrame = requestAnimationFrame(() => {
+            mapaMonitor.invalidateSize({pan: false});
+            const size = mapaMonitor.getSize();
+            if (size.x > 0 && size.y > 0) {
+                // No permitir que el mundo sea más pequeño que la superficie visible.
+                const minimumZoom = Math.max(0, Math.ceil(Math.log2(Math.max(size.x, size.y) / 256)));
+                mapaMonitor.setMinZoom(minimumZoom);
+                mapaMonitor.panInsideBounds([[-85.0511, -180], [85.0511, 180]], {animate: false});
+                seguirUnidadSeleccionada();
+            }
+        });
+    }
+    new ResizeObserver(resizeMonitorMap).observe(document.querySelector(".monitor-map-viewport"));
+    window.addEventListener("resize", resizeMonitorMap);
+    window.visualViewport?.addEventListener("resize", resizeMonitorMap);
+    resizeMonitorMap();
+}
+
+function limpiarSeleccionMonitor() {
+    dispositivoSeleccionado = null;
+    document.getElementById("unitMapCard").hidden = true;
+    document.querySelectorAll(".dispositivo.activo").forEach(card => card.classList.remove("activo"));
+}
+
+function encuadrarVehiculos() {
+    const markers = Object.values(marcadoresMonitor).filter(marker => mapaMonitor?.hasLayer(marker));
+    if (mapaMonitor && markers.length) {
+        mapaMonitor.fitBounds(L.featureGroup(markers).getBounds(), {padding: [55, 55], maxZoom: 12, animate: false});
+    }
+}
+
+function mostrarVista(
+    vista
+) {
+
+    document.getElementById("vistaFlotas").classList.toggle("activa", vista === "flotas");
+    document.getElementById("btnFlotas")?.classList.toggle("activo", vista === "flotas");
+    const monitor = vista === "monitor";
+    const kilometraje = vista === "kilometraje";
+    const tracksolid = vista === "tracksolid";
+    document.getElementById("vistaTracksolid").classList.toggle("activa", tracksolid);
+    document.getElementById("btnTracksolid").classList.toggle("activo", tracksolid);
+    const original = document.getElementById("tracksolidOriginal");
+    if (tracksolid && !original.getAttribute("src")) original.src = original.dataset.src;
+
+    document
+    .getElementById(
+        "vistaMonitor"
+    )
+    .classList.toggle(
+        "activa",
+        monitor
+    );
+
+    document
+    .getElementById(
+        "vistaKilometraje"
+    )
+    .classList.toggle(
+        "activa",
+        kilometraje
+    );
+
+    document
+    .getElementById(
+        "btnMonitor"
+    )
+    .classList.toggle(
+        "activo",
+        monitor
+    );
+
+    document
+    .getElementById(
+        "btnKilometraje"
+    )
+    .classList.toggle(
+        "activo",
+        kilometraje
+    );
+
+    if (
+        monitor
+        &&
+        mapaMonitor
+    ) {
+
+        setTimeout(
+            function () {
+                mapaMonitor.invalidateSize();
+                seguirUnidadSeleccionada();
+            },
+            100
+        );
+
+    }
+
+    if (
+        kilometraje
+        &&
+        mapaRuta
+    ) {
+
+        setTimeout(
+            function () {
+                mapaRuta.invalidateSize();
+            },
+            100
+        );
+
+    }
+
+}
+
+
+// ======================================================
+// FETCH
+// ======================================================
+
+async function fetchJSON(
+    url,
+    opciones = {}
+) {
+
+    const respuesta =
+        await fetch(
+            url,
+            {...opciones, cache: "no-store"}
+        );
+
+    const texto =
+        await respuesta.text();
+
+    let datos;
+
+    try {
+        datos =
+            texto
+            ?
+            JSON.parse(texto)
+            :
+            {};
+    }
+    catch (error) {
+        throw new Error(
+            "Respuesta no JSON del servidor: "
+            +
+            texto.slice(0, 300)
+        );
+    }
+
+    if (
+        !respuesta.ok
+    ) {
+
+        throw new Error(
+            datos.error
+            ||
+            datos.message
+            ||
+            (
+                "Error HTTP "
+                +
+                respuesta.status
+            )
+        );
+
+    }
+
+    return datos;
+
+}
+
+
+// ======================================================
+// FECHA TRACKSOLID
+// ======================================================
+
+function parseTracksolidUTC(
+    valor
+) {
+
+    if (
+        !valor
+    ) {
+        return null;
+    }
+
+    const fecha =
+        new Date(
+            valor.replace(
+                " ",
+                "T"
+            )
+            +
+            "Z"
+        );
+
+    if (
+        isNaN(
+            fecha.getTime()
+        )
+    ) {
+        return null;
+    }
+
+    return fecha;
+
+}
+
+
+function horaLocal(
+    valor
+) {
+
+    const fecha =
+        parseTracksolidUTC(
+            valor
+        );
+
+    if (
+        !fecha
+    ) {
+        return valor || "---";
+    }
+
+    return fecha.toLocaleString();
+
+}
+
+
+function formatoSegundos(
+    segundos
+) {
+
+    if (
+        segundos === null
+        ||
+        segundos === undefined
+        ||
+        isNaN(segundos)
+    ) {
+        return "---";
+    }
+
+    segundos =
+        Math.max(
+            0,
+            Math.round(segundos)
+        );
+
+    if (
+        segundos < 60
+    ) {
+        return segundos + " s";
+    }
+
+    const minutos =
+        Math.floor(
+            segundos / 60
+        );
+
+    const resto =
+        segundos % 60;
+
+    if (
+        resto === 0
+    ) {
+        return minutos + " min";
+    }
+
+    return (
+        minutos
+        +
+        " min "
+        +
+        resto
+        +
+        " s"
+    );
+
+}
+
+
+function segundosAHoras(
+    segundos
+) {
+
+    segundos =
+        Math.max(
+            0,
+            Math.round(
+                Number(segundos)
+                ||
+                0
+            )
+        );
+
+    const horas =
+        Math.floor(
+            segundos / 3600
+        );
+
+    const minutos =
+        Math.floor(
+            (
+                segundos % 3600
+            )
+            /
+            60
+        );
+
+    if (
+        horas > 0
+    ) {
+        return (
+            horas
+            +
+            " h "
+            +
+            minutos
+            +
+            " min"
+        );
+    }
+
+    return minutos + " min";
+
+}
+
+
+// ======================================================
+// TEST API
+// ======================================================
+
+async function probarAPI() {
+
+    const elemento =
+        document.getElementById(
+            "estadoAPI"
+        );
+
+    try {
+
+        const datos =
+            await fetchJSON(
+                "/api/test"
+            );
+
+        if (
+            datos.ok
+        ) {
+
+            elemento.textContent =
+                "● API conectada";
+
+            elemento.style.color =
+                "var(--hp-success, #27834c)";
+
+        }
+        else {
+            throw new Error(
+                datos.error
+                ||
+                "No se pudo conectar"
+            );
+        }
+
+    }
+    catch (error) {
+
+        elemento.textContent =
+            "● Error API";
+
+        elemento.style.color =
+            "var(--hp-danger, #c83740)";
+
+        mostrarJSON({
+            error: error.message
+        });
+
+    }
+
+}
+
+
+// ======================================================
+// DISPOSITIVOS
+// ======================================================
+
+async function cargarDispositivos() {
+
+    try {
+
+        const datos =
+            await fetchJSON(
+                "/api/dispositivos"
+            );
+
+        dispositivos =
+            Array.isArray(
+                datos.result
+            )
+            ?
+            datos.result
+            :
+            [];
+
+        mostrarLista(
+            dispositivos
+        );
+
+    }
+    catch (error) {
+
+        document
+        .getElementById(
+            "lista"
+        )
+        .innerHTML =
+            '<div class="cargando error">'
+            +
+            error.message
+            +
+            '</div>';
+
+    }
+
+}
+
+
+function fotoUnidad(gps) {
+    const name = String(gps.deviceName || gps.vehicleName || "").toUpperCase();
+    let asset, model;
+    if (name.includes("OUTLANDER")) { asset = "outlander"; model = "Mitsubishi Outlander"; }
+    else if (name.includes("IGNIS")) { asset = "ignis"; model = "Suzuki Ignis"; }
+    else if (name.includes("HILUX")) { asset = "hilux"; model = "Toyota Hilux"; }
+    else if (name.includes("L200")) { asset = "l200"; model = "Mitsubishi L200"; }
+    if (!asset) return '<div class="unit-photo unit-photo-fallback" aria-label="Vehículo">▣</div>';
+    return `<img class="unit-photo" src="/static/control/assets/vehicles/cutouts/${asset}.png" alt="${model}" width="264" height="124" loading="lazy">`;
+}
+
+function estadoUnidad(imei) {
+    const gps = ubicaciones.find(item => String(item.imei) === String(imei));
+    if (!gps) return {key: "pending", text: "Esperando GPS"};
+    return clasificarEstadoGPS(gps);
+}
+
+function filtrarFlotaMonitor(lista) {
+    const id = document.getElementById("monitorFleet").value;
+    return window.vehiclesForFleet ? window.vehiclesForFleet(lista, id) : lista;
+}
+
+function actualizarFlotaVisual() {
+    const unidades = filtrarFlotaMonitor(dispositivos);
+    const counts = {moving: 0, idle: 0, parked: 0, offline: 0};
+    unidades.forEach(gps => { const key = estadoUnidad(gps.imei).key; if (key in counts) counts[key]++; });
+    document.getElementById("fleetTotal").textContent = unidades.length;
+    document.getElementById("fleetCount").textContent = `${unidades.length} unidades`;
+    for (const [id, key] of [["fleetMoving", "moving"], ["fleetIdle", "idle"], ["fleetParked", "parked"], ["fleetOffline", "offline"]]) {
+        document.getElementById(id).textContent = ubicaciones.length ? counts[key] : "—";
+    }
+    document.querySelectorAll(".dispositivo").forEach(card => {
+        const state = estadoUnidad(card.dataset.imei);
+        const badge = card.querySelector(".unit-status");
+        badge.className = `unit-status ${state.key}`;
+        badge.textContent = state.text;
+        badge.title = state.text;
+    });
+}
+
+function mostrarLista(lista) {
+    lista = filtrarFlotaMonitor(lista);
+    const contenedor = document.getElementById("lista");
+    contenedor.replaceChildren();
+    if (!lista.length) contenedor.innerHTML = '<div class="cargando">No se encontraron dispositivos.</div>';
+    const numeroUnidad = gps => Number(String(gps.deviceName || gps.vehicleName || "").match(/\bU[\s-]*0?(\d+)/i)?.[1] || 999);
+    [...lista].sort((a, b) => numeroUnidad(a) - numeroUnidad(b)).forEach(gps => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "dispositivo";
+        if (String(dispositivoSeleccionado?.imei) === String(gps.imei)) card.classList.add("activo");
+        card.dataset.imei = gps.imei || "";
+        const name = String(gps.deviceName || gps.vehicleName || gps.imei || "GPS");
+        const unit = name.match(/\bU[\s-]*0?(\d+)/i);
+        card.innerHTML = `<div class="unit-card-heading"><strong>${unit ? "U-" + unit[1].padStart(2, "0") : "UNIDAD"}</strong><span class="unit-status pending">Esperando GPS</span></div>
+            <div class="unit-card-body">${fotoUnidad(gps)}<div class="unit-description"><div class="nombre">${escapeHtml(name)}</div><div class="modelo">GPS ${escapeHtml(gps.mcType || gps.model || "—")}</div></div></div>
+            <div class="imei">IMEI <span>${escapeHtml(String(gps.imei || "—"))}</span><span class="unit-open">Ver unidad →</span></div>`;
+        card.onclick = () => seleccionarGPS(gps);
+        contenedor.append(card);
+    });
+    actualizarFlotaVisual();
+}
+
+
+// ======================================================
+// UBICACIONES
+// ======================================================
+
+let ubicacionesEnCurso = null;
+function cargarUbicaciones() {
+    if (!ubicacionesEnCurso) ubicacionesEnCurso = consultarUbicaciones().finally(() => { ubicacionesEnCurso = null; });
+    return ubicacionesEnCurso;
+}
+async function consultarUbicaciones() {
+
+    try {
+
+        const datos =
+            await fetchJSON(
+                "/api/ubicaciones"
+            );
+
+        if (Number(datos.code) !== 0) throw new Error(datos.message || "Tracksolid no pudo actualizar las unidades.");
+
+        ubicaciones =
+            Array.isArray(
+                datos.result
+            )
+            ?
+            datos.result
+            :
+            [];
+
+        window.dispatchEvent(new Event("gps-data-fresh"));
+        registrarTiemposGPS();
+        actualizarMarcadoresMonitor();
+        actualizarFlotaVisual();
+
+        if (
+            dispositivoSeleccionado
+        ) {
+
+            const ubicacion =
+                ubicaciones.find(
+                    function (item) {
+                        return (
+                            item.imei
+                            ===
+                            dispositivoSeleccionado.imei
+                        );
+                    }
+                );
+
+            if (
+                ubicacion
+            ) {
+
+                mostrarCards(
+                    ubicacion
+                );
+
+                actualizarResumenFrecuencia(
+                    ubicacion
+                );
+
+            }
+
+        }
+
+    }
+    catch (error) {
+
+        console.error(
+            "Error actualizando ubicaciones:",
+            error
+        );
+        throw error;
+
+    }
+
+}
+
+
+function registrarTiemposGPS() {
+
+    ubicaciones.forEach(
+        function (gps) {
+
+            if (
+                !gps.imei
+                ||
+                !gps.gpsTime
+            ) {
+                return;
+            }
+
+            if (
+                !historialTiempos[
+                    gps.imei
+                ]
+            ) {
+
+                historialTiempos[
+                    gps.imei
+                ] = {
+                    actual: null,
+                    anterior: null,
+                    intervalo: null
+                };
+
+            }
+
+            const estado =
+                historialTiempos[
+                    gps.imei
+                ];
+
+            if (
+                estado.actual
+                !==
+                gps.gpsTime
+            ) {
+
+                estado.anterior =
+                    estado.actual;
+
+                estado.actual =
+                    gps.gpsTime;
+
+                if (
+                    estado.anterior
+                ) {
+
+                    const actual =
+                        parseTracksolidUTC(
+                            estado.actual
+                        );
+
+                    const anterior =
+                        parseTracksolidUTC(
+                            estado.anterior
+                        );
+
+                    if (
+                        actual
+                        &&
+                        anterior
+                    ) {
+
+                        estado.intervalo =
+                            (
+                                actual.getTime()
+                                -
+                                anterior.getTime()
+                            )
+                            /
+                            1000;
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+}
+
+
+function actualizarMarcadoresMonitor() {
+
+    if (
+        !mapaMonitor
+    ) {
+        return;
+    }
+
+    ubicaciones.forEach(
+        function (gps) {
+
+            const lat =
+                parseFloat(
+                    gps.lat
+                );
+
+            const lng =
+                parseFloat(
+                    gps.lng
+                );
+
+            if (
+                isNaN(lat)
+                ||
+                isNaN(lng)
+                ||
+                lat === 0
+                ||
+                lng === 0
+            ) {
+                return;
+            }
+
+            if (
+                marcadoresMonitor[
+                    gps.imei
+                ]
+            ) {
+
+                marcadoresMonitor[
+                    gps.imei
+                ]
+                .setLatLng(
+                    [lat, lng]
+                )
+                .setIcon(iconoVehiculo(gps))
+                .setTooltipContent(escapeHtml(String(gps.deviceName || gps.imei || "Vehículo")));
+
+            }
+            else {
+
+                marcadoresMonitor[
+                    gps.imei
+                ] =
+                    L.marker(
+                        [lat, lng],
+                        {icon: iconoVehiculo(gps), title: String(gps.deviceName || gps.imei || "Vehículo"), riseOnHover: true}
+                    )
+                    .addTo(
+                        mapaMonitor
+                    )
+                    .bindTooltip(escapeHtml(String(gps.deviceName || gps.imei || "Vehículo")), {direction: "top"})
+                    .on("click", () => seleccionarGPS(dispositivos.find(item => String(item.imei) === String(gps.imei)) || gps));
+
+            }
+
+        }
+    );
+
+    const visibles = new Set(filtrarFlotaMonitor(dispositivos).map(gps => String(gps.imei)));
+    Object.entries(marcadoresMonitor).forEach(([imei, marker]) => {
+        if (visibles.has(String(imei))) {
+            if (!mapaMonitor.hasLayer(marker)) marker.addTo(mapaMonitor);
+        } else if (mapaMonitor.hasLayer(marker)) mapaMonitor.removeLayer(marker);
+    });
+
+    if (!encuadreFlotaInicial && Object.keys(marcadoresMonitor).length) {
+        encuadreFlotaInicial = true;
+        encuadrarVehiculos();
+    }
+
+    seguirUnidadSeleccionada();
+
+}
+
+
+// ======================================================
+// GPS SELECCIONADO
+// ======================================================
+
+function seguirUnidadSeleccionada() {
+    if (!mapaMonitor || !dispositivoSeleccionado) return false;
+    const card = document.getElementById("unitMapCard");
+    if (!card || card.hidden || !document.getElementById("vistaMonitor").classList.contains("activa")) return false;
+    const gps = ubicaciones.find(item => String(item.imei) === String(dispositivoSeleccionado.imei));
+    if (!gps || gps.lat == null || gps.lng == null || gps.lat === "" || gps.lng === "") return false;
+    const lat = Number(gps.lat), lng = Number(gps.lng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 85.0511 || Math.abs(lng) > 180 || (lat === 0 && lng === 0)) return false;
+    const size = mapaMonitor.getSize();
+    if (!size.x || !size.y) return false;
+    const center = mapaMonitor.getCenter();
+    if (Math.abs(center.lat - lat) > 0.00000001 || Math.abs(center.lng - lng) > 0.00000001) {
+        // panTo conserva el zoom elegido; usa únicamente la posición entregada por la API.
+        mapaMonitor.panTo([lat, lng], {animate: false});
+    }
+    return true;
+}
+
+async function seleccionarGPS(
+    gps
+) {
+
+    if (window.hpShowMonitorMap) window.hpShowMonitorMap();
+    dispositivoSeleccionado = gps;
+    document.getElementById("unitMapCard").hidden = false;
+    document.getElementById("unitCardPhoto").innerHTML = fotoUnidad(gps);
+    document.getElementById("unitDetails").textContent = "Consultando información del vehículo…";
+    document.getElementById("cards").replaceChildren();
+    for (const id of ["resumenEstado", "ultimoGps", "gpsAnterior", "intervaloGps", "retrasoGps"]) document.getElementById(id).textContent = "No disponible";
+
+    comandosSoportados =
+        [];
+
+    document
+    .querySelectorAll(
+        ".dispositivo"
+    )
+    .forEach(
+        function (elemento) {
+
+            elemento.classList.toggle(
+                "activo",
+                elemento.dataset.imei
+                ===
+                gps.imei
+            );
+
+        }
+    );
+
+    document
+    .getElementById(
+        "tituloGPS"
+    )
+    .textContent =
+        gps.deviceName
+        ||
+        gps.vehicleName
+        ||
+        gps.imei
+        ||
+        "GPS";
+
+    const ubicacion =
+        ubicaciones.find(
+            function (item) {
+                return (
+                    item.imei
+                    ===
+                    gps.imei
+                );
+            }
+        );
+
+    if (
+        ubicacion
+    ) {
+
+        mostrarCards(
+            ubicacion
+        );
+
+        actualizarResumenFrecuencia(
+            ubicacion
+        );
+
+        const lat =
+            parseFloat(
+                ubicacion.lat
+            );
+
+        const lng =
+            parseFloat(
+                ubicacion.lng
+            );
+
+        if (
+            mapaMonitor
+            &&
+            !isNaN(lat)
+            &&
+            !isNaN(lng)
+            &&
+            lat !== 0
+            &&
+            lng !== 0
+        ) {
+
+            mapaMonitor.setView(
+                [lat, lng],
+                16,
+                {animate: false}
+            );
+
+            if (
+                marcadoresMonitor[
+                    gps.imei
+                ]
+            ) {
+
+                marcadoresMonitor[
+                    gps.imei
+                ].closeTooltip();
+
+            }
+
+        }
+
+    }
+
+    document
+    .getElementById(
+        "panelComandos"
+    )
+    .style.display =
+        "none";
+
+    await verDetalle();
+
+}
+
+
+function actualizarResumenFrecuencia(
+    gps
+) {
+
+    const historial =
+        historialTiempos[
+            gps.imei
+        ]
+        ||
+        {};
+
+    document
+    .getElementById(
+        "resumenNombre"
+    )
+    .textContent =
+        gps.deviceName
+        ||
+        gps.imei
+        ||
+        "GPS";
+
+    const estado =
+        document.getElementById(
+            "resumenEstado"
+        );
+
+    const state = clasificarEstadoGPS(gps);
+    estado.textContent = state.text;
+    estado.className = "telemetry-state " + state.key;
+
+    document
+    .getElementById(
+        "ultimoGps"
+    )
+    .textContent =
+        horaLocal(
+            gps.gpsTime
+        );
+
+    document
+    .getElementById(
+        "gpsAnterior"
+    )
+    .textContent =
+        historial.anterior
+        ?
+        horaLocal(
+            historial.anterior
+        )
+        :
+        "---";
+
+    document
+    .getElementById(
+        "intervaloGps"
+    )
+    .textContent =
+        historial.intervalo
+        ?
+        formatoSegundos(
+            historial.intervalo
+        )
+        :
+        "Esperando otro reporte";
+
+    const fechaGps =
+        parseTracksolidUTC(
+            gps.gpsTime
+        );
+
+    let retraso =
+        null;
+
+    if (
+        fechaGps
+    ) {
+
+        retraso =
+            (
+                Date.now()
+                -
+                fechaGps.getTime()
+            )
+            /
+            1000;
+
+    }
+
+    document
+    .getElementById(
+        "retrasoGps"
+    )
+    .textContent =
+        formatoSegundos(
+            retraso
+        );
+
+}
+
+
+const actividadHoyCache = new Map();
+const actividadHoyPendiente = new Set();
+async function cargarActividadHoy(imei) {
+    const key = String(imei), cached = actividadHoyCache.get(key);
+    if (cached && Date.now() - cached.time < 60000) {
+        const target = document.getElementById("unitTodayMileage");
+        if (target && target.dataset.imei === key) target.textContent = cached.text;
+        return;
+    }
+    if (actividadHoyPendiente.has(key)) return;
+    actividadHoyPendiente.add(key);
+    let text = "No disponible";
+    try {
+        const data = await fetchJSON("/api/actividad-hoy/" + encodeURIComponent(key));
+        if (data.kilometros != null && Number.isFinite(Number(data.kilometros))) text = Number(data.kilometros).toLocaleString("es-MX", {maximumFractionDigits: 2}) + " km";
+    } catch (_) { /* Mantener el resto de la telemetría aunque falle el kilometraje. */ }
+    finally { actividadHoyPendiente.delete(key); }
+    actividadHoyCache.set(key, {time: Date.now(), text});
+    const target = document.getElementById("unitTodayMileage");
+    if (target && target.dataset.imei === key) target.textContent = text;
+}
+function datosTarjetaGPS(gps) {
+    const value = input => input == null || input === "" ? "No disponible" : String(input);
+    const classification = clasificarEstadoGPS(gps);
+    const signalNames = {"0": "Sin señal", "1": "Muy débil", "2": "Débil", "3": "Fuerte", "4": "Muy fuerte"};
+    const signal = gps.gpsSignal == null ? "No disponible" : signalNames[String(gps.gpsSignal)] || value(gps.gpsSignal);
+    const lat = Number(gps.lat), lng = Number(gps.lng);
+    const coordinates = gps.lat != null && gps.lng != null && Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && (lat !== 0 || lng !== 0) ? `${lat.toFixed(6)}, ${lng.toFixed(6)}` : "No disponible";
+    return {state: classification.text, signal, coordinates, address: value(gps.address || gps.addr || gps.locDesc), fuel: value(gps.trackerOil), color: classification.key};
+}
+function mostrarCards(gps) {
+    const cards = document.getElementById("cards"), data = datosTarjetaGPS(gps);
+    cards.classList.add("unit-telemetry");
+    const row = (label, value) => `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(String(value ?? "No disponible"))}</dd>`;
+    const reported = input => input == null || input === "" ? "No disponible" : input;
+    const total = gps.currentMileage != null && Number.isFinite(Number(gps.currentMileage)) ? Number(gps.currentMileage).toLocaleString("es-MX", {maximumFractionDigits: 2}) + " km" : "No disponible";
+    cards.innerHTML = `
+        <div class="unit-state-banner ${data.color}"><strong>${escapeHtml(data.state)}</strong><span title="Velocidad del último reporte GPS">Último GPS: ${escapeHtml(String(gps.speed ?? "—"))} km/h</span></div>
+        ${data.color === "parked" && Number(gps.speed) > 0 ? '<p class="unit-state-explanation">El ACC está apagado. La velocidad corresponde al último GPS y no cambia el estado de estacionado.</p>' : ""}
+        <section class="unit-telemetry-section"><h3>Ubicación</h3><dl class="unit-detail-list">${row("Dirección / ubicación reportada", data.address)}${row("Coordenadas", data.coordinates)}${row("Rumbo", gps.direction != null && Number(gps.direction) >= 0 ? gps.direction + "°" : "No disponible")}</dl></section>
+        <section class="unit-telemetry-section"><h3>Dispositivo</h3><dl class="unit-detail-list">${row("Posicionamiento GNSS", reported(gps.posType))}${row("Satélites visibles", reported(gps.gpsNum))}${row("Señal celular", data.signal)}${row("Última comunicación", gps.hbTime ? horaLocal(gps.hbTime) : "No disponible")}${row("Última posición GPS", gps.gpsTime ? horaLocal(gps.gpsTime) : "No disponible")}${row("Duración del estado", "No disponible")}</dl></section>
+        <section class="unit-telemetry-section"><h3>Actividad de hoy</h3><dl class="unit-detail-list"><dt>Kilometraje de hoy</dt><dd id="unitTodayMileage" data-imei="${escapeHtml(String(gps.imei))}">Consultando…</dd>${row("Combustible restante", data.fuel)}${row("Voltaje externo reportado", reported(gps.powerValue))}${row("Batería interna reportada", reported(gps.batteryPowerVal))}${row("Kilometraje acumulado", total)}</dl></section>`;
+    cargarActividadHoy(gps.imei);
+}
+
+
+const etiquetasUnidad = {
+    deviceName: "Unidad", imei: "IMEI", vehicleBrand: "Marca", vehicleModels: "Modelo del vehículo",
+    vehicleName: "Nombre del vehículo", licensePlatNo: "Placa", vehicleNumber: "Número del vehículo",
+    driverName: "Conductor", driverPhone: "Teléfono del conductor", vin: "VIN", carFrame: "Número de chasis",
+    engineNumber: "Número de motor", mcType: "Modelo del GPS", activationTime: "Activación del GPS",
+    expiration: "Vigencia de Tracksolid", currentMileage: "Kilometraje", sim: "SIM", reMark: "Observaciones",
+    lat: "Latitud", lng: "Longitud", gpsTime: "Último reporte GPS", speed: "Velocidad",
+    address: "Dirección", accStatus: "Encendido", status: "Conexión", alarmType: "Tipo de alarma",
+    alarmName: "Alarma", alarmTime: "Fecha de alarma", message: "Mensaje", result: "Resultado",
+    instruction: "Instrucción", content: "Contenido", state: "Estado", sendTime: "Enviado", response: "Respuesta"
+};
+function mostrarJSON(datos) {
+    const target = document.getElementById("unitDetails");
+    target.replaceChildren();
+    if (datos.error || (datos.code != null && Number(datos.code) !== 0)) {
+        target.textContent = datos.error || datos.message || "No se pudo consultar la información.";
+        return;
+    }
+    const data = datos.result ?? datos.data ?? datos;
+    const records = Array.isArray(data) ? data : [data];
+    let visible = 0;
+    for (const record of records) {
+        if (!record || typeof record !== "object") continue;
+        const list = document.createElement("dl"); list.className = "unit-detail-list";
+        for (const [key, label] of Object.entries(etiquetasUnidad)) {
+            let value = record[key];
+            if (value == null || value === "" || typeof value === "object") continue;
+            if (key === "currentMileage") value = Number(value).toLocaleString("es-MX", {maximumFractionDigits: 2}) + " km";
+            else if (["activationTime", "expiration", "gpsTime", "alarmTime", "sendTime"].includes(key)) value = horaLocal(value);
+            else if (key === "status") value = String(value) === "1" ? "En línea" : "Sin conexión";
+            else if (key === "accStatus") value = String(value) === "1" ? "Encendido" : "Apagado";
+            else if (key === "speed") value += " km/h";
+            const dt = document.createElement("dt"), dd = document.createElement("dd");
+            dt.textContent = label; dd.textContent = String(value); list.append(dt, dd); visible++;
+        }
+        if (list.childElementCount) target.append(list);
+    }
+    if (!visible) target.textContent = Array.isArray(data) && !data.length ? "No hay registros para esta unidad." : "No hay información adicional disponible.";
+}
+
+document.getElementById("closeUnitCard").addEventListener("click", () => {
+    document.getElementById("unitMapCard").hidden = true;
+    [...document.querySelectorAll(".dispositivo")].find(card => card.dataset.imei === String(dispositivoSeleccionado?.imei))?.focus({preventScroll: true});
+});
+
+let unitRequestVersion = 0;
+async function consultarSeccionUnidad(endpoint, title) {
+    if (!dispositivoSeleccionado) return;
+    const version = ++unitRequestVersion, imei = dispositivoSeleccionado.imei;
+    document.getElementById("panelComandos").style.display = "none";
+    document.querySelector("#unitInformation h3").textContent = title;
+    document.getElementById("unitDetails").textContent = "Consultando…";
+    try {
+        const data = await fetchJSON(endpoint + encodeURIComponent(imei));
+        if (version === unitRequestVersion && String(dispositivoSeleccionado?.imei) === String(imei)) mostrarJSON(data);
+    } catch (error) {
+        if (version === unitRequestVersion && String(dispositivoSeleccionado?.imei) === String(imei)) mostrarJSON({error: error.message});
+    }
+}
+function verDetalle() { return consultarSeccionUnidad("/api/dispositivo/", "Información del vehículo"); }
+function verUbicacion() { return consultarSeccionUnidad("/api/ubicacion/", "Ubicación de la unidad"); }
+function verAlarmas() { return consultarSeccionUnidad("/api/alarmas/", "Alarmas de la unidad"); }
+
+// ======================================================
+// COMANDOS
+// ======================================================
+
+async function mostrarPanelComandos() {
+
+    if (
+        !dispositivoSeleccionado
+    ) {
+
+        alert(
+            "Primero selecciona un GPS."
+        );
+
+        return;
+    }
+
+    document
+    .getElementById(
+        "panelComandos"
+    )
+    .style.display =
+        "block";
+
+    await cargarComandos();
+
+}
+
+
+async function cargarComandos() {
+
+    const select =
+        document.getElementById(
+            "selectComando"
+        );
+
+    select.innerHTML =
+        '<option value="">Cargando...</option>';
+
+    try {
+
+        const datos =
+            await fetchJSON(
+                "/api/comandos/"
+                +
+                dispositivoSeleccionado.imei
+            );
+
+        comandosSoportados =
+            Array.isArray(
+                datos.result
+            )
+            ?
+            datos.result
+            :
+            [];
+
+        select.innerHTML =
+            '<option value="">Selecciona un comando</option>';
+
+        comandosSoportados.forEach(
+            function (comando) {
+
+                const opcion =
+                    document.createElement(
+                        "option"
+                    );
+
+                opcion.value =
+                    String(
+                        comando.id
+                    );
+
+                opcion.textContent =
+                    (
+                        comando.orderName
+                        ||
+                        "Comando"
+                    )
+                    +
+                    " ["
+                    +
+                    comando.id
+                    +
+                    "]";
+
+                select.appendChild(
+                    opcion
+                );
+
+            }
+        );
+
+        mostrarJSON(
+            datos
+        );
+
+    }
+    catch (error) {
+
+        select.innerHTML =
+            '<option value="">Error cargando comandos</option>';
+
+        document
+        .getElementById(
+            "resultadoComando"
+        )
+        .textContent =
+            error.message;
+
+    }
+
+}
+
+
+function cambioComando() {
+
+    const id =
+        document
+        .getElementById(
+            "selectComando"
+        )
+        .value;
+
+    const comando =
+        comandosSoportados.find(
+            function (item) {
+                return (
+                    String(
+                        item.id
+                    )
+                    ===
+                    id
+                );
+            }
+        );
+
+    document
+    .getElementById(
+        "parametrosComando"
+    )
+    .innerHTML =
+        "";
+
+    if (
+        !comando
+    ) {
+
+        document
+        .getElementById(
+            "plantillaComando"
+        )
+        .textContent =
+            "---";
+
+        document
+        .getElementById(
+            "explicacionComando"
+        )
+        .textContent =
+            "";
+
+        return;
+    }
+
+    document
+    .getElementById(
+        "plantillaComando"
+    )
+    .textContent =
+        comando.orderContent
+        ||
+        "---";
+
+    document
+    .getElementById(
+        "explicacionComando"
+    )
+    .textContent =
+        comando.orderExplain
+        ||
+        comando.orderMsg
+        ||
+        "";
+
+    crearInputsParametros(
+        comando.orderContent
+        ||
+        ""
+    );
+
+}
+
+
+function crearInputsParametros(
+    plantilla
+) {
+
+    const contenedor =
+        document.getElementById(
+            "parametrosComando"
+        );
+
+    contenedor.innerHTML =
+        "";
+
+    const regex =
+        /\{(\d+)\}/g;
+
+    const indices =
+        [];
+
+    let match;
+
+    while (
+        (
+            match =
+                regex.exec(
+                    plantilla
+                )
+        )
+        !==
+        null
+    ) {
+
+        const indice =
+            parseInt(
+                match[1],
+                10
+            );
+
+        if (
+            !indices.includes(
+                indice
+            )
+        ) {
+            indices.push(
+                indice
+            );
+        }
+
+    }
+
+    indices.sort(
+        function (a, b) {
+            return a - b;
+        }
+    );
+
+    if (
+        !indices.length
+    ) {
+
+        contenedor.innerHTML =
+            '<p class="muted">'
+            +
+            'Este comando no requiere parametros adicionales.'
+            +
+            '</p>';
+
+        return;
+    }
+
+    indices.forEach(
+        function (indice) {
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+            div.className =
+                "campo";
+
+            div.innerHTML = `
+                <label>
+                    Parametro ${indice + 1}
+                </label>
+
+                <input
+                    type="text"
+                    class="parametro-comando"
+                    data-indice="${indice}"
+                    placeholder="Valor para {${indice}}"
+                >
+            `;
+
+            contenedor.appendChild(
+                div
+            );
+
+        }
+    );
+
+}
+
+
+async function enviarComandoSeleccionado() {
+
+    if (
+        !dispositivoSeleccionado
+    ) {
+        return;
+    }
+
+    const id =
+        document
+        .getElementById(
+            "selectComando"
+        )
+        .value;
+
+    const comando =
+        comandosSoportados.find(
+            function (item) {
+                return (
+                    String(
+                        item.id
+                    )
+                    ===
+                    id
+                );
+            }
+        );
+
+    if (
+        !comando
+    ) {
+
+        alert(
+            "Selecciona un comando."
+        );
+
+        return;
+    }
+
+    const params = [];
+
+    document
+    .querySelectorAll(
+        ".parametro-comando"
+    )
+    .forEach(
+        function (input) {
+
+            params[
+                parseInt(
+                    input.dataset.indice,
+                    10
+                )
+            ] =
+                input.value;
+
+        }
+    );
+
+    const confirmar =
+        confirm(
+            "Vas a enviar:\n\n"
+            +
+            (
+                comando.orderName
+                ||
+                "Comando"
+            )
+            +
+            "\n"
+            +
+            (
+                comando.orderContent
+                ||
+                ""
+            )
+            +
+            "\n\n¿Continuar?"
+        );
+
+    if (
+        !confirmar
+    ) {
+        return;
+    }
+
+    const salida =
+        document.getElementById(
+            "resultadoComando"
+        );
+
+    salida.textContent =
+        "Enviando comando...";
+
+    try {
+
+        const datos =
+            await fetchJSON(
+                "/api/enviar-comando/"
+                +
+                dispositivoSeleccionado.imei,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+                    body:
+                        JSON.stringify({
+                            inst_id:
+                                String(
+                                    comando.id
+                                ),
+                            inst_template:
+                                comando.orderContent,
+                            params:
+                                params,
+                            is_cover:
+                                true
+                        })
+                }
+            );
+
+        salida.textContent =
+            JSON.stringify(
+                datos,
+                null,
+                4
+            );
+
+        mostrarJSON(
+            datos
+        );
+
+    }
+    catch (error) {
+
+        salida.textContent =
+            JSON.stringify(
+                {
+                    error:
+                        error.message
+                },
+                null,
+                4
+            );
+
+    }
+
+}
+
+
+async function cargarResultadosComandos() {
+
+    if (
+        !dispositivoSeleccionado
+    ) {
+        return;
+    }
+
+    try {
+
+        const datos =
+            await fetchJSON(
+                "/api/resultados-comandos/"
+                +
+                dispositivoSeleccionado.imei
+            );
+
+        document
+        .getElementById(
+            "resultadoComando"
+        )
+        .textContent =
+            JSON.stringify(
+                datos,
+                null,
+                4
+            );
+
+        mostrarJSON(
+            datos
+        );
+
+    }
+    catch (error) {
+
+        document
+        .getElementById(
+            "resultadoComando"
+        )
+        .textContent =
+            error.message;
+
+    }
+
+}
+
+
+// ======================================================
+// MODULO KILOMETRAJE
+// ======================================================
+
+async function cargarKilometrajeDia() {
+    const fecha = document.getElementById("fechaKilometraje").value;
+    const fechaFin = document.getElementById("fechaFinKilometraje").value;
+    const horaInicio = document.getElementById("recStart").value;
+    const horaFin = document.getElementById("recEnd").value;
+    if (!fecha || !fechaFin || !horaInicio || !horaFin || `${fecha}T${horaInicio}` > `${fechaFin}T${horaFin}`) {
+        alert("Selecciona una fecha y hora de inicio anteriores al fin.");
+        return;
+    }
+    const parametros = new URLSearchParams({fecha, fecha_fin: fechaFin, hora_inicio: horaInicio + ":00", hora_fin: horaFin + ":59"});
+    if (document.getElementById("recFleet").value) parametros.set("flota_id", document.getElementById("recFleet").value);
+    const tbody =
+        document.getElementById(
+            "tablaKilometraje"
+        );
+
+    tbody.innerHTML = `
+        <tr>
+            <td
+                colspan="10"
+                class="cargando"
+            >
+                Consultando Tracksolid...
+            </td>
+        </tr>
+    `;
+
+    try {
+
+        const datos =
+            await fetchJSON(
+                "/api/kilometraje-dia?" + parametros
+            );
+
+        const resumen =
+            Array.isArray(
+                datos.resumen
+            )
+            ?
+            datos.resumen
+            :
+            [];
+
+        renderResumenKilometraje(
+            resumen
+        );
+
+        renderTablaKilometraje(
+            resumen, fecha, fechaFin, horaInicio, horaFin
+        );
+
+
+
+    }
+    catch (error) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td
+                    colspan="10"
+                    class="cargando error"
+                >
+                    ${escapeHtml(error.message)}
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+
+function renderResumenKilometraje(
+    resumen
+) {
+
+    const kmTotal =
+        resumen.reduce(
+            function (total, item) {
+                return (
+                    total
+                    +
+                    Number(
+                        item.kilometros
+                        ||
+                        0
+                    )
+                );
+            },
+            0
+        );
+
+    const unidades =
+        resumen.filter(
+            function (item) {
+                return (
+                    Number(
+                        item.kilometros
+                    )
+                    >
+                    0
+                );
+            }
+        ).length;
+
+    const viajes =
+        resumen.reduce(
+            function (total, item) {
+                return (
+                    total
+                    +
+                    Number(
+                        item.viajes
+                        ||
+                        0
+                    )
+                );
+            },
+            0
+        );
+
+    const movimiento =
+        resumen.reduce(
+            function (total, item) {
+                return (
+                    total
+                    +
+                    Number(
+                        item.tiempoMovimientoSeg
+                        ||
+                        0
+                    )
+                );
+            },
+            0
+        );
+
+    document
+    .getElementById(
+        "kpiKmFlota"
+    )
+    .textContent =
+        kmTotal.toFixed(2)
+        +
+        " km";
+
+    document
+    .getElementById(
+        "kpiUnidades"
+    )
+    .textContent =
+        unidades;
+
+    document
+    .getElementById(
+        "kpiViajes"
+    )
+    .textContent =
+        viajes;
+
+    document
+    .getElementById(
+        "kpiMovimiento"
+    )
+    .textContent =
+        segundosAHoras(
+            movimiento
+        );
+
+}
+
+
+function renderTablaKilometraje(
+    resumen, fecha, fechaFin = fecha, horaInicio = "00:00", horaFin = "23:59"
+) {
+
+    const tbody =
+        document.getElementById(
+            "tablaKilometraje"
+        );
+
+    tbody.innerHTML =
+        "";
+
+    if (
+        !resumen.length
+    ) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td
+                    colspan="10"
+                    class="cargando"
+                >
+                    No hay unidades.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    resumen.forEach(
+        function (item) {
+
+            const tr =
+                document.createElement(
+                    "tr"
+                );
+
+            tr.innerHTML = `
+                <td>
+                    ${escapeHtml(item.deviceName || item.imei)}
+                </td>
+
+                <td>
+                    ${escapeHtml(item.model || "-")}
+                </td>
+
+                <td>
+                    ${escapeHtml(item.imei)}
+                </td>
+
+                <td>
+                    <strong>
+                        ${Number(item.kilometros || 0).toFixed(2)}
+                    </strong>
+                </td>
+
+                <td>
+                    ${item.viajes || 0}
+                </td>
+
+                <td>
+                    ${escapeHtml(item.tiempoMovimiento || "-")}
+                </td>
+
+                <td>
+                    ${
+                        item.primerInicio
+                        ?
+                        horaLocal(
+                            item.primerInicio
+                        )
+                        :
+                        "-"
+                    }
+                </td>
+
+                <td>
+                    ${
+                        item.ultimoFin
+                        ?
+                        horaLocal(
+                            item.ultimoFin
+                        )
+                        :
+                        "-"
+                    }
+                </td>
+
+                <td>
+                    ${Number(item.velocidadPromedioViajes || 0).toFixed(1)}
+                </td>
+
+                <td>
+                    <button
+                        class="boton"
+                        onclick="verRutaDia(
+                            '${escapeJs(item.imei)}',
+                            '${escapeJs(item.deviceName || item.imei)}',
+                            '${escapeJs(fecha)}',
+                            '${escapeJs(fechaFin)}',
+                            '${escapeJs(horaInicio)}',
+                            '${escapeJs(horaFin)}'
+                        )"
+                    >
+                        Ver ruta
+                    </button>
+                </td>
+            `;
+
+            tbody.appendChild(
+                tr
+            );
+
+        }
+    );
+
+}
+
+
+async function verRutaDia(
+    imei,
+    nombre,
+    fecha
+) {
+
+    document
+    .getElementById(
+        "detalleRuta"
+    )
+    .style.display =
+        "block";
+
+    document
+    .getElementById(
+        "tituloRuta"
+    )
+    .textContent =
+        nombre
+        +
+        " - "
+        +
+        fecha;
+
+    document
+    .getElementById(
+        "rutaKm"
+    )
+    .textContent =
+        "Cargando...";
+
+    document
+    .getElementById(
+        "detalleRuta"
+    )
+    .scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    try {
+
+        const datos =
+            await fetchJSON(
+                "/api/ruta-dia/"
+                +
+                encodeURIComponent(
+                    imei
+                )
+                +
+                "?fecha="
+                +
+                encodeURIComponent(
+                    fecha
+                )
+            );
+
+        renderRuta(
+            datos
+        );
+
+    }
+    catch (error) {
+
+        alert(
+            "Error cargando ruta: "
+            +
+            error.message
+        );
+
+    }
+
+}
+
+
+function asegurarMapaRuta() {
+
+    if (
+        mapaRuta
+    ) {
+        return;
+    }
+
+    if (
+        typeof L === "undefined"
+    ) {
+        return;
+    }
+
+    mapaRuta =
+        L.map(
+            "mapaRuta"
+        ).setView(
+            [23.6345, -102.5528],
+            5
+        );
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution:
+                "© OpenStreetMap"
+        }
+    ).addTo(
+        mapaRuta
+    );
+
+}
+
+
+function limpiarRutaMapa() {
+
+    if (
+        !mapaRuta
+    ) {
+        return;
+    }
+
+    if (
+        capaRuta
+    ) {
+        mapaRuta.removeLayer(
+            capaRuta
+        );
+        capaRuta = null;
+    }
+
+    if (
+        marcadorInicioRuta
+    ) {
+        mapaRuta.removeLayer(
+            marcadorInicioRuta
+        );
+        marcadorInicioRuta = null;
+    }
+
+    if (
+        marcadorFinRuta
+    ) {
+        mapaRuta.removeLayer(
+            marcadorFinRuta
+        );
+        marcadorFinRuta = null;
+    }
+
+}
+
+
+function renderRuta(
+    datos
+) {
+
+    asegurarMapaRuta();
+    limpiarRutaMapa();
+
+    const puntosRaw =
+        Array.isArray(
+            datos.puntos
+        )
+        ?
+        datos.puntos
+        :
+        [];
+
+    const puntos =
+        puntosRaw
+        .map(
+            function (p) {
+                return [
+                    parseFloat(p.lat),
+                    parseFloat(p.lng)
+                ];
+            }
+        )
+        .filter(
+            function (p) {
+                return (
+                    !isNaN(p[0])
+                    &&
+                    !isNaN(p[1])
+                    &&
+                    p[0] !== 0
+                    &&
+                    p[1] !== 0
+                );
+            }
+        );
+
+    document
+    .getElementById(
+        "rutaKm"
+    )
+    .textContent =
+        Number(
+            datos.kilometros
+            ||
+            0
+        ).toFixed(2)
+        +
+        " km";
+
+    document
+    .getElementById(
+        "rutaMaxVel"
+    )
+    .textContent =
+        Number(
+            datos.maxVelocidad
+            ||
+            0
+        ).toFixed(1)
+        +
+        " km/h";
+
+    document
+    .getElementById(
+        "rutaPromVel"
+    )
+    .textContent =
+        Number(
+            datos.velocidadPromedioPuntos
+            ||
+            0
+        ).toFixed(1)
+        +
+        " km/h";
+
+    document
+    .getElementById(
+        "rutaPuntos"
+    )
+    .textContent =
+        puntosRaw.length;
+
+    document
+    .getElementById(
+        "rutaViajes"
+    )
+    .textContent =
+        Array.isArray(
+            datos.viajes
+        )
+        ?
+        datos.viajes.length
+        :
+        0;
+
+    renderViajes(
+        datos.viajes
+        ||
+        []
+    );
+
+    if (
+        mapaRuta
+    ) {
+
+        setTimeout(
+            function () {
+                mapaRuta.invalidateSize();
+            },
+            100
+        );
+
+    }
+
+    if (
+        !mapaRuta
+        ||
+        !puntos.length
+    ) {
+        return;
+    }
+
+    capaRuta =
+        L.polyline(
+            puntos,
+            {
+                weight: 5,
+                opacity: 0.85
+            }
+        ).addTo(
+            mapaRuta
+        );
+
+    marcadorInicioRuta =
+        L.marker(
+            puntos[0]
+        )
+        .addTo(
+            mapaRuta
+        )
+        .bindPopup(
+            "Inicio"
+        );
+
+    marcadorFinRuta =
+        L.marker(
+            puntos[
+                puntos.length - 1
+            ]
+        )
+        .addTo(
+            mapaRuta
+        )
+        .bindPopup(
+            "Fin"
+        );
+
+    mapaRuta.fitBounds(
+        capaRuta.getBounds(),
+        {
+            padding:
+                [25, 25]
+        }
+    );
+
+}
+
+
+function renderViajes(
+    viajes
+) {
+
+    const contenedor =
+        document.getElementById(
+            "listaViajes"
+        );
+
+    contenedor.innerHTML =
+        "";
+
+    if (
+        !viajes.length
+    ) {
+
+        contenedor.innerHTML =
+            '<div class="muted">'
+            +
+            'No se registraron viajes.'
+            +
+            '</div>';
+
+        return;
+    }
+
+    viajes.forEach(
+        function (viaje, indice) {
+
+            const metros =
+                Number(
+                    viaje.distance
+                    ||
+                    0
+                );
+
+            const segundos =
+                Number(
+                    viaje.runTimeSecond
+                    ??
+                    viaje.elapsed
+                    ??
+                    0
+                );
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+            div.className =
+                "viaje";
+
+            div.innerHTML = `
+                <strong>
+                    Viaje ${indice + 1}
+                </strong>
+                <br>
+                Inicio:
+                ${
+                    viaje.startTime
+                    ?
+                    horaLocal(
+                        viaje.startTime
+                    )
+                    :
+                    "-"
+                }
+                <br>
+                Fin:
+                ${
+                    viaje.endTime
+                    ?
+                    horaLocal(
+                        viaje.endTime
+                    )
+                    :
+                    "-"
+                }
+                <br>
+                Distancia:
+                ${(metros / 1000).toFixed(2)} km
+                <br>
+                Duracion:
+                ${segundosAHoras(segundos)}
+                <br>
+                Promedio:
+                ${Number(viaje.avgSpeed || 0).toFixed(1)} km/h
+            `;
+
+            contenedor.appendChild(
+                div
+            );
+
+        }
+    );
+
+}
+
+
+// ======================================================
+// SEGURIDAD HTML
+// ======================================================
+
+function escapeHtml(
+    valor
+) {
+
+    return String(
+        valor
+        ??
+        ""
+    )
+    .replace(
+        /&/g,
+        "&amp;"
+    )
+    .replace(
+        /</g,
+        "&lt;"
+    )
+    .replace(
+        />/g,
+        "&gt;"
+    )
+    .replace(
+        /"/g,
+        "&quot;"
+    )
+    .replace(
+        /'/g,
+        "&#039;"
+    );
+
+}
+
+
+function escapeJs(
+    valor
+) {
+
+    return String(
+        valor
+        ??
+        ""
+    )
+    .replace(
+        /\\/g,
+        "\\\\"
+    )
+    .replace(
+        /'/g,
+        "\\'"
+    )
+    .replace(
+        /\r/g,
+        ""
+    )
+    .replace(
+        /\n/g,
+        "\\n"
+    );
+
+}
+
+
+// ======================================================
+// BUSCADOR
+// ======================================================
+
+document
+.getElementById(
+    "buscar"
+)
+.addEventListener(
+    "input",
+    function () {
+
+        const texto =
+            this.value
+            .toLowerCase();
+
+        limpiarSeleccionMonitor();
+
+        const filtrados =
+            dispositivos.filter(
+                function (gps) {
+
+                    return (
+                        JSON.stringify(
+                            gps
+                        )
+                        .toLowerCase()
+                        .includes(
+                            texto
+                        )
+                    );
+
+                }
+            );
+
+        mostrarLista(
+            filtrados
+        );
+
+    }
+);
+
+
+// ======================================================
+// INICIO
+// ======================================================
+
+async function iniciar() {
+
+    const hoy =
+        new Date();
+
+    const year =
+        hoy.getFullYear();
+
+    const month =
+        String(
+            hoy.getMonth() + 1
+        ).padStart(
+            2,
+            "0"
+        );
+
+    const day =
+        String(
+            hoy.getDate()
+        ).padStart(
+            2,
+            "0"
+        );
+
+    document
+    .getElementById(
+        "fechaKilometraje"
+    )
+    .value =
+        year
+        +
+        "-"
+        +
+        month
+        +
+        "-"
+        +
+        day;
+
+    await probarAPI();
+    await cargarDispositivos();
+    try { await cargarUbicaciones(); }
+    catch (_) {
+        const status = document.getElementById("monitorRefreshStatus");
+        status.textContent = "No se pudo actualizar la ubicación."; status.hidden = false;
+    }
+    if (navigator.onLine) monitorPolling.start();
+
+    setInterval(
+        function () {
+
+            if (
+                !dispositivoSeleccionado
+            ) {
+                return;
+            }
+
+            const ubicacion =
+                ubicaciones.find(
+                    function (item) {
+                        return (
+                            item.imei
+                            ===
+                            dispositivoSeleccionado.imei
+                        );
+                    }
+                );
+
+            if (
+                ubicacion
+            ) {
+                actualizarResumenFrecuencia(
+                    ubicacion
+                );
+            }
+
+        },
+        5000
+    );
+
+}
+
+
+iniciar();
+
+</script>
+
+<script id="googleMapsConfig" type="application/json">{{ google_maps_api_key | tojson }}</script>
+<script src="/static/google-map-layer.js?v=responsive-google-20261214"></script>
+<script src="/static/flotas.js"></script>
+<script src="/static/monitor-fleets.js"></script>
+<script src="/static/route-layers.js?v=responsive-google-20261214"></script>
+<script src="/static/recorridos.js"></script>
+
+<script src="/static/pwa.js"></script>
+<script src="/static/hp-navigation.js?v=responsive-google-20261214"></script>
+</body>
+</html>

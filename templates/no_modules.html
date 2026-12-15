@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><script src="/static/hp-theme.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171c20"><title>Acceso | Logística HP</title>
+  <link rel="manifest" href="/manifest.json"><link rel="icon" type="image/svg+xml" href="/static/icons/logistica-hp.svg">
+  <link rel="apple-touch-icon" href="/static/icons/logistica-hp-180.png">
+  <link rel="stylesheet" href="/static/hp-shell.css"><link rel="stylesheet" href="/static/hp-navigation.css?v=responsive-google-20261214">
+  <link rel="stylesheet" href="/static/pwa-design.css"><link rel="stylesheet" href="/static/brand-identity.css?v=logo-20261214">
+  <link rel="stylesheet" href="/static/settings-menu.css?v=users-20261214"><link rel="stylesheet" href="/static/users.css?v=users-20261214">
+</head>
+<body class="hp-app hp-users">
+  {% include 'hp_nav.html' %}
+  <div id="hpStatus" role="status" hidden></div>
+<main class="users-page"><section class="users-card"><h1>{% if forbidden %}No tienes acceso a este módulo{% else %}Aún no tienes módulos habilitados{% endif %}</h1><p>Solicita al administrador que revise los permisos de tu rol.</p>{% if forbidden and app_start_url != '/sin-modulos' %}<a href="{{ app_start_url }}">Ir a mis módulos</a>{% endif %}</section></main><script src="/static/hp-shell.js"></script></body></html>

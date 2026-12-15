@@ -1,0 +1,36 @@
+Marcadores de vehículos
+
+Imágenes creadas con la herramienta integrada de imágenes a partir de la
+referencia proporcionada. Son ilustraciones del modelo, con fondo transparente.
+
+Asignación por IMEI, respetando la numeración registrada en Tracksolid:
+U-01 / IMEI_DE_TU_VEHICULO: L200 blanca, azul.
+U-02 / IMEI_DE_TU_VEHICULO: L200 blanca, azul.
+U-03 / IMEI_DE_TU_VEHICULO: Outlander negra, rojo.
+U-05 / IMEI_DE_TU_VEHICULO: Ignis oscuro, morado.
+U-06 / IMEI_DE_TU_VEHICULO: L200 blanca, verde.
+U-07 / IMEI_DE_TU_VEHICULO: Hilux blanca, naranja.
+
+La etiqueta permanece horizontal y el vehículo gira según el rumbo GPS.
+La franja indica el estado GPS: verde en movimiento; amarillo ralentí
+(velocidad 0 y ACC encendido); rojo estacionado (velocidad 0 y ACC apagado);
+gris oscuro sin conexión. No representa posiciones históricas.
+El letrero conserva el color de identificación de la unidad.
+El punto pequeño muestra movimiento, detenido o sin conexión.
+Los mismos modelos se usan en la reproducción de recorridos.
+
+Prompt de edición compartido:
+Produce ONE isolated [vehicle], in the SAME realistic miniature top-down car
+marker style as the attached reference. Exact orthographic overhead view,
+perfectly straight vertical, front facing UP/NORTH and rear toward bottom.
+ONLY one vehicle, no labels, no colored trail, no text, no shadow outside
+vehicle, no background. Genuine transparent alpha background. Centered tight
+framing with a small margin. Entire car and mirrors visible. Rendered 30px
+wide by 56px tall as a GPS map marker. Preserve distinct recognizable body
+type. Do not reproduce the sheet or multiple rotations.
+
+Vehículos solicitados:
+l200.png: white Mitsubishi L200 double cab pickup with a dark closed bed cover.
+outlander.png: black Mitsubishi Outlander SUV.
+ignis.png: dark charcoal Suzuki Ignis compact small hatchback.
+hilux.png: white Toyota Hilux double cab pickup with a black open cargo bed.
