@@ -11,7 +11,8 @@ context.fetch=async()=>({ok:true,json:async()=>({documentos:[{unidad:'U-01',tarj
 (async()=>{
  await docs.load('initial');
  assert(element.innerHTML.includes('00123'));
- assert(element.innerHTML.includes('https://example.com/card.pdf?a=1&amp;b=2'));
+ assert(element.innerHTML.includes('/api/documentos-vehiculos/U-01/tarjeta/pdf'));
+ assert(!element.innerHTML.includes('https://example.com/card.pdf'));
  assert(element.innerHTML.includes('data-document-open'));
  assert(element.innerHTML.includes('aria-haspopup="dialog"'));
  assert(!element.innerHTML.includes('target="_blank"'));

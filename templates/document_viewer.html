@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Documento del vehículo</title>
+  <link rel="stylesheet" href="/static/pdf-viewer.css">
+</head>
+<body data-pdf-url="{{ pdf_url }}">
+  <nav class="pdf-toolbar" aria-label="Controles del documento">
+    <span id="pdfPages">Documento PDF</span>
+    <div><button id="pdfSmaller" aria-label="Alejar documento" disabled>−</button><span id="pdfZoom">Ajustado</span><button id="pdfLarger" aria-label="Acercar documento" disabled>+</button><button id="pdfFit" disabled>Ajustar</button></div>
+  </nav>
+  <p id="pdfStatus" role="status">Cargando PDF…</p>
+  <main id="pdfCanvasPages" aria-label="Páginas del documento"></main>
+  <script type="module" src="/static/pdf-viewer.js"></script>
+</body>
+</html>

@@ -1,12 +1,14 @@
 """Documentos por unidad, obtenidos mediante la conexión privada de Google."""
 import os
 import re
+import io
 from pathlib import Path
 from urllib.parse import urlsplit
 
 import requests
-from flask import jsonify, request
+from flask import abort, jsonify, request, render_template, send_file
 from control_vehicular import DashboardSource, SourceError, DEFAULT_URL
+from sharepoint_pdf import SharePointPDF, SharePointError
 
 
 def safe_document_url(value):
@@ -56,6 +58,39 @@ def fetch_documents(url, token):
 def register_vehicle_documents(app):
     source = DashboardSource(Path(app.root_path)/'data'/'documents-cache', fetcher=fetch_documents, table_key='documentos')
     app.extensions['documents_source'] = source
+    pdf_source = SharePointPDF(app.root_path)
+    app.extensions['sharepoint_pdf'] = pdf_source
+
+    def connection():
+        url = os.getenv('HP_USERS_API_URL','').strip() or os.getenv('CONTROL_VEHICULAR_API_URL','').strip() or DEFAULT_URL
+        token = os.getenv('HP_USERS_API_TOKEN','').strip() or os.getenv('CONTROL_VEHICULAR_API_TOKEN','').strip()
+        return url, token
+
+    @app.get('/api/documentos-vehiculos/<unit>/<kind>/visor')
+    def document_viewer(unit,kind):
+        if not re.fullmatch(r'U-\d{2,}',unit) or kind not in {'tarjeta','poliza'}:
+            abort(404)
+        return render_template('document_viewer.html',pdf_url=f'/api/documentos-vehiculos/{unit}/{kind}/pdf')
+
+    @app.get('/api/documentos-vehiculos/<unit>/<kind>/pdf')
+    def document_pdf(unit,kind):
+        if not re.fullmatch(r'U-\d{2,}',unit) or kind not in {'tarjeta','poliza'}:
+            abort(404)
+        data, metadata = source.get(*connection(),refresh=True)
+        if data is None:
+            return jsonify(error='No se pudo consultar el documento de la unidad.'),503
+        row = next((row for row in data['documentos'] if row['unidad']==unit),None)
+        if not row or not row.get(kind+'_url'):
+            abort(404)
+        try:
+            content,name = pdf_source.read(row[kind+'_url'])
+        except SharePointError as error:
+            return jsonify(error=str(error)),error.status
+        response=send_file(io.BytesIO(content),mimetype='application/pdf',download_name=name,
+                           as_attachment=request.args.get('descargar')=='1',conditional=True,max_age=0)
+        response.headers['Cache-Control']='no-store, private'
+        response.headers['X-Content-Type-Options']='nosniff'
+        return response
 
     @app.get('/api/documentos-vehiculos')
     def vehicle_documents():

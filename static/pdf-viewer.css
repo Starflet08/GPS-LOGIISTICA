@@ -1,0 +1,15 @@
+:root { font:14px/1.5 system-ui,sans-serif; color:#263440; background:#e5e9ec; }
+* { box-sizing:border-box; }
+body { margin:0; }
+.pdf-toolbar { position:sticky; top:0; z-index:2; min-height:50px; padding:5px 12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 14px; background:#f8fafc; border-bottom:1px solid #ccd5dd; }
+.pdf-toolbar>div { display:flex; align-items:center; gap:8px; }
+.pdf-toolbar button { min-width:40px; min-height:40px; padding:4px 10px; border:1px solid #c5d0da; border-radius:7px; background:#fff; color:#27313a; font:600 14px system-ui; cursor:pointer; }
+.pdf-toolbar button:disabled { cursor:default; opacity:.5; }
+.pdf-toolbar button:focus-visible { outline:2px solid #8b2852; outline-offset:2px; }
+#pdfZoom { min-width:58px; text-align:center; font-size:12px; }
+#pdfStatus { margin:20px; text-align:center; }
+#pdfStatus.error { padding:16px; border:1px solid #e6a7ac; background:#fff5f5; color:#912c35; border-radius:8px; }
+#pdfCanvasPages { padding:14px 10px 24px; display:flex; flex-direction:column; align-items:center; gap:16px; min-width:100%; width:max-content; }
+.pdf-page { flex:none; background:#fff; box-shadow:0 2px 8px #23384929; }
+.pdf-page canvas { display:block; }
+@media(max-width:480px) { .pdf-toolbar { padding:4px 8px; } #pdfCanvasPages { padding:10px 4px; } }

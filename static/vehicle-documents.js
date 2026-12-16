@@ -4,6 +4,9 @@
     let ready=false, stale=false, busy=false;
     const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const unit=value=>window.HPFuel.unit(value);
+    function pdfUrl(id,kind) {
+        return '/api/documentos-vehiculos/'+encodeURIComponent(unit(id))+'/'+kind+'/pdf';
+    }
     function safeUrl(value) {
         try { const u=new URL(value); return u.protocol==='https:' && !u.username && !u.password ? u.href : ''; }
         catch (_) { return ''; }
@@ -17,7 +20,7 @@
         return `<dl class="hp-documents-list">${fields.map(([title,key])=>{
             const number=String(row[key] || '').trim(), url=safeUrl(row[key+'_url']);
             const value=number ? escape(number) : ready?'Sin registro':'Consultando…';
-            return `<div class="hp-document"><dt>${title}</dt><dd>${url ? `<a href="${escape(url)}" data-document-open data-document-title="${escape(title+' · '+id+' · '+(number || 'Documento'))}" referrerpolicy="no-referrer" aria-haspopup="dialog" aria-label="${title}: ${escape(number || 'Abrir documento')}. Ver documento" title="Ver documento en esta página">${number?value:'Ver documento'}</a>` : value}</dd></div>`;
+            return `<div class="hp-document"><dt>${title}</dt><dd>${url ? `<a href="${pdfUrl(id,key)}" data-document-open data-document-title="${escape(title+' · '+id+' · '+(number || 'Documento'))}" aria-haspopup="dialog" aria-label="${title}: ${escape(number || 'Abrir documento')}. Ver documento" title="Ver documento en esta página">${number?value:'Ver documento'}</a>` : value}</dd></div>`;
         }).join('')}</dl>${stale?'<p class="hp-documents-note">Documentos sin actualizar</p>':''}`;
     }
     function render(container=document) {
@@ -25,13 +28,14 @@
     }
     let viewer, opener;
     function openDocument(link) {
-        const url=safeUrl(link.href);
-        if(!url)return;
+        const target=new URL(link.href,window.location.origin);
+        if(target.origin!==window.location.origin || !/^\/api\/documentos-vehiculos\/U-\d{2,}\/(tarjeta|poliza)\/pdf$/.test(target.pathname))return;
+        const url=target.pathname;
         if(!viewer) {
             viewer=document.createElement('dialog');
             viewer.className='hp-document-viewer';
             viewer.setAttribute('aria-labelledby','hpDocumentTitle');
-            viewer.innerHTML='<div class="hp-document-window"><header class="hp-document-toolbar"><h2 id="hpDocumentTitle"></h2><div class="hp-document-actions"><a class="hp-document-download" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Descargar / abrir original ↗</a><button type="button" class="hp-document-close" aria-label="Cerrar documento" autofocus>Cerrar ×</button></div></header><p class="hp-document-loading" role="status">Cargando documento…</p><iframe class="hp-document-frame" title="Vista previa del documento" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe><p class="hp-document-help">Si el documento no aparece o Microsoft solicita iniciar sesión, usa «Descargar / abrir original» para acceder con tu cuenta.</p></div>';
+            viewer.innerHTML='<div class="hp-document-window"><header class="hp-document-toolbar"><h2 id="hpDocumentTitle"></h2><div class="hp-document-actions"><a class="hp-document-download" download>Descargar PDF</a><button type="button" class="hp-document-close" aria-label="Cerrar documento" autofocus>Cerrar ×</button></div></header><p class="hp-document-loading" role="status">Cargando documento…</p><iframe class="hp-document-frame" title="Vista previa del documento" referrerpolicy="same-origin"></iframe></div>';
             document.body.append(viewer);
             viewer.querySelector('.hp-document-close').addEventListener('click',()=>viewer.close());
             viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close();});
@@ -40,15 +44,17 @@
                 document.documentElement.classList.remove('hp-document-open');
                 if(opener?.isConnected)opener.focus({preventScroll:true});
             });
-            viewer.querySelector('iframe').addEventListener('load',()=>{viewer.querySelector('.hp-document-loading').hidden=true;});
+            window.addEventListener('message',event=>{
+                if(event.origin===window.location.origin && event.source===viewer.querySelector('iframe').contentWindow && ['hp-pdf-rendered','hp-pdf-error'].includes(event.data?.type))viewer.querySelector('.hp-document-loading').hidden=true;
+            });
         }
         opener=link;
         const title=link.dataset.documentTitle || 'Documento del vehículo';
         viewer.querySelector('h2').textContent=title;
-        viewer.querySelector('.hp-document-download').href=url;
+        viewer.querySelector('.hp-document-download').href=url+'?descargar=1';
         viewer.querySelector('.hp-document-loading').hidden=false;
         viewer.querySelector('iframe').title=title;
-        viewer.querySelector('iframe').src=url;
+        viewer.querySelector('iframe').src=url.replace(/\/pdf$/,'/visor');
         if(!viewer.open)viewer.showModal();
         document.documentElement.classList.add('hp-document-open');
     }

@@ -1,0 +1,4 @@
+PDF.js 6.5.438
+Source: https://registry.npmjs.org/pdfjs-dist/6.5.438
+License: Apache-2.0
+Integrity: sha512-vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==

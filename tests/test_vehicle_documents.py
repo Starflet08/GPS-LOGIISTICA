@@ -41,5 +41,29 @@ class DocumentTests(unittest.TestCase):
             self.assertTrue(get.call_args.kwargs['force'])
             self.assertIn('no-store',response.headers['Cache-Control'])
 
+    def test_pdf_requires_access_uses_only_registered_link_and_supports_download(self):
+        source=app.extensions['documents_source']
+        pdf=app.extensions['sharepoint_pdf']
+        client=app.test_client()
+        path='/api/documentos-vehiculos/U-01/tarjeta/pdf'
+        self.assertEqual(client.get(path).status_code,401)
+        with client.session_transaction() as session:session.update(hp_user='documents-test@example.com',hp_role='unknown')
+        self.assertEqual(client.get(path).status_code,403)
+        with client.session_transaction() as session:session['hp_role']='administrador'
+        rows={'documentos':[{'unidad':'U-01','tarjeta_url':'https://example.com/private.pdf'}]}
+        with patch.object(source,'get',return_value=(rows,{})),patch.object(pdf,'read',return_value=(b'%PDF-1.7\nprivate','card.pdf')) as read:
+            response=client.get(path+'?url=https://untrusted.invalid')
+            self.assertEqual(response.status_code,200)
+            self.assertEqual(response.mimetype,'application/pdf')
+            self.assertIn('inline',response.headers['Content-Disposition'])
+            self.assertIn('no-store',response.headers['Cache-Control'])
+            read.assert_called_with('https://example.com/private.pdf')
+            self.assertEqual(client.get('/api/documentos-vehiculos/U-02/tarjeta/pdf').status_code,404)
+            self.assertEqual(client.get('/api/documentos-vehiculos/U-01/otro/pdf').status_code,404)
+            self.assertIn('attachment',client.get(path+'?descargar=1').headers['Content-Disposition'])
+            viewer=client.get('/api/documentos-vehiculos/U-01/tarjeta/visor')
+            self.assertEqual(viewer.status_code,200)
+            self.assertIn('pdf-viewer.js',viewer.get_data(as_text=True))
+
 
 if __name__=='__main__':unittest.main()

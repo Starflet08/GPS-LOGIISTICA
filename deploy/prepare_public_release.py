@@ -34,6 +34,9 @@ def main():
             target.write_text(text,encoding='utf-8')
     path = OUT/'control_vehicular.py'
     path.write_text(re.sub(r'^DEFAULT_URL = .*$', 'DEFAULT_URL = ""', path.read_text(encoding='utf-8'), flags=re.M),encoding='utf-8')
+    path = OUT/'sharepoint_pdf.py'
+    if path.exists():
+        path.write_text(re.sub(r'^DEPLOYMENT = .*$', 'DEPLOYMENT = {}', path.read_text(encoding='utf-8'), flags=re.M),encoding='utf-8')
     path = OUT/'templates/index.html'
     text = path.read_text(encoding='utf-8')
     text = re.sub(r'(function estiloMarcadorUnidad\(gps\)\s*\{\s*const catalogo = )\{.*?\n    \};',r'\1{}; // Personaliza los estilos con tu configuración privada.',text,flags=re.S)

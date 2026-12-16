@@ -70,8 +70,12 @@ Documentos de unidades: CONTROL_DOCUMENTACION vincula el económico (C) con
 la tarjeta de circulación (J, enlace enriquecido N) y póliza (P, enlace T).
 La consulta privada documentos_leer conserva los enlaces originales; los números
 abren una ventana modal en la misma página con vista previa y cierre por botón,
-Escape o fondo. El enlace Descargar / abrir original conserva el acceso al
-archivo si SharePoint requiere iniciar sesión o bloquea el visor incrustado. Se muestran
+Escape o fondo. Microsoft Graph obtiene el PDF con Sites.Selected y lectura
+del sitio; el servidor se autentica con data/sharepoint/app.crt y app.key mediante
+una aserción PS256. La llave y los tokens permanecen privados en el servidor.
+Los PDF solo se sirven a sesiones con acceso a GPS o Control, sin caché de navegador
+ni de la PWA, y se visualizan con PDF.js 6.5.438 alojado en la aplicación. El botón
+Descargar PDF obtiene el mismo archivo sin abrir SharePoint. Se muestran
 en la flotilla, las tarjetas de actividad y la ficha GPS. No se copian archivos ni
 se modifican permisos de los documentos. Se actualiza al entrar, cada minuto y
 mediante Actualizar. Los textos de actividad respetan los colores del tema.
