@@ -57,7 +57,7 @@ class DocumentTests(unittest.TestCase):
             self.assertEqual(response.mimetype,'application/pdf')
             self.assertIn('inline',response.headers['Content-Disposition'])
             self.assertIn('no-store',response.headers['Cache-Control'])
-            read.assert_called_with('https://example.com/private.pdf')
+            read.assert_called_with('https://example.com/private.pdf',record_key='U-01/tarjeta')
             self.assertEqual(client.get('/api/documentos-vehiculos/U-02/tarjeta/pdf').status_code,404)
             self.assertEqual(client.get('/api/documentos-vehiculos/U-01/otro/pdf').status_code,404)
             self.assertIn('attachment',client.get(path+'?descargar=1').headers['Content-Disposition'])

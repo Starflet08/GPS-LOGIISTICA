@@ -83,7 +83,7 @@ def register_vehicle_documents(app):
         if not row or not row.get(kind+'_url'):
             abort(404)
         try:
-            content,name = pdf_source.read(row[kind+'_url'])
+            content,name = pdf_source.read(row[kind+'_url'],record_key=unit+'/'+kind)
         except SharePointError as error:
             return jsonify(error=str(error)),error.status
         response=send_file(io.BytesIO(content),mimetype='application/pdf',download_name=name,

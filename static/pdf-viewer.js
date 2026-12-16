@@ -57,7 +57,7 @@ try {
     const response=await fetch(document.body.dataset.pdfUrl,{cache:'no-store',credentials:'same-origin'});
     if(!response.ok){const problem=await response.json().catch(()=>({}));throw new Error(problem.error || 'No se pudo cargar el documento. Comprueba tu sesión y vuelve a intentarlo.');}
     const bytes=new Uint8Array(await response.arrayBuffer());
-    pdf=await getDocument({data:bytes,isEvalSupported:false,useSystemFonts:true}).promise;
+    pdf=await getDocument({data:bytes,isEvalSupported:false,useSystemFonts:true,useWasm:false,wasmUrl:'/static/vendor/pdfjs/'}).promise;
     document.getElementById('pdfPages').textContent=pdf.numPages+(pdf.numPages===1?' página':' páginas');
     controls.forEach(button=>button.disabled=false);
     document.getElementById('pdfSmaller').addEventListener('click',()=>{zoom=Math.max(.5,zoom-.25);display();});

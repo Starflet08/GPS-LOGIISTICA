@@ -9,6 +9,7 @@ import subprocess
 import threading
 import time
 import uuid
+import unicodedata
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
@@ -95,7 +96,41 @@ class SharePointPDF:
                 return result
         raise SharePointError('La carpeta contiene demasiados documentos para esta consulta.')
 
-    def resolve(self, source_url):
+    def find_named_pdf(self, name):
+        """Recupera un enlace roto solo si el nombre registrado coincide de forma única."""
+        matches=[]
+        def normalized(value):
+            return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFD',value).casefold())
+        folder=quote(self.config.get('folder',''),safe='/')
+        if not folder or not name.lower().endswith('.pdf'):
+            raise SharePointError('No existe una referencia de archivo para recuperar este enlace.',404)
+        drives=self.collection('/sites/'+quote(self.config['site'],safe=',')+'/drives?$select=id')
+        for drive in drives:
+            prefix='/drives/'+quote(drive['id'],safe='')
+            try:
+                root=self.graph(prefix+'/root:/'+folder+'?$select=id')
+            except SharePointError as error:
+                if error.status==404:continue
+                raise
+            pending=[root['id']];visited=set()
+            while pending:
+                folder_id=pending.pop()
+                if folder_id in visited:continue
+                visited.add(folder_id)
+                if len(visited)>100:
+                    raise SharePointError('No se pudo identificar el archivo dentro de la carpeta.',404)
+                items=self.collection(prefix+'/items/'+quote(folder_id,safe='')+'/children?$select=id,name,file,folder')
+                for item in items:
+                    if 'folder' in item:pending.append(item['id'])
+                    elif item.get('file') and normalized(item.get('name',''))==normalized(name):
+                        matches.append({'drive':drive['id'],'id':item['id'],'name':item['name']})
+        if not matches:
+            raise SharePointError('El enlace no funciona y el archivo registrado no se encontró en la carpeta autorizada.',404)
+        if len(matches)>1:
+            raise SharePointError('Hay varios PDF con el nombre registrado. Actualiza el enlace en la hoja.',409)
+        return matches[0]
+
+    def resolve(self, source_url, fallback_name=None):
         parsed = urlsplit(source_url)
         if parsed.scheme != 'https' or parsed.hostname != self.config['host'] or parsed.username or parsed.password:
             raise SharePointError('Este enlace no pertenece al sitio autorizado de SharePoint.',400)
@@ -104,7 +139,13 @@ class SharePointPDF:
             if cached and cached[0] > time.monotonic():
                 return cached[1]
         # Se consulta metadata de solo lectura; no se canjean enlaces ni se amplían permisos.
-        data = self.graph('/shares/u!'+b64(source_url.encode())+'/driveItem?$select=id,name,file,parentReference,webUrl')
+        try:
+            data = self.graph('/shares/u!'+b64(source_url.encode())+'/driveItem?$select=id,name,file,parentReference,webUrl')
+        except SharePointError as error:
+            if error.status!=404 or not fallback_name:raise
+            result=self.find_named_pdf(fallback_name)
+            with self.lock:self.resolved[source_url]=(time.monotonic()+300,result)
+            return result
         drive = data.get('parentReference',{}).get('driveId')
         if not drive or not data.get('id') or not data.get('file') or not str(data.get('name','')).lower().endswith('.pdf'):
             raise SharePointError('El enlace no corresponde a un archivo PDF.',415)
@@ -116,8 +157,9 @@ class SharePointPDF:
             self.resolved[source_url] = (time.monotonic()+300,result)
         return result
 
-    def read(self, source_url):
-        item = self.resolve(source_url)
+    def read(self, source_url, record_key=None):
+        fallback_name=self.config.get('fallback_names',{}).get(record_key)
+        item = self.resolve(source_url,fallback_name=fallback_name)
         endpoint = 'https://graph.microsoft.com/v1.0/drives/'+quote(item['drive'],safe='')+'/items/'+quote(item['id'],safe='')+'/content'
         headers = {'Authorization':'Bearer '+self.token()}
         try:
